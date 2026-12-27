@@ -1,12 +1,14 @@
 # CompleteTone — Part I: Engine development roadmap
 
 **Date:** December 24, 2026; revised December 26, 2026  
-**Status:** Planning roadmap with approved checkpoint 0.3 acceptance amendments; not blanket authorization to implement.  
+**Status:** Planning roadmap with approved checkpoints 0.3–0.4 design and toolchain decisions; not blanket authorization to implement.  
 **Scope:** Engine only. Parts II (Linux application) and III (Android application) remain pending separate review.
 
-Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. Language, dependencies and concrete API contracts remain undecided.
+Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. C++20 and initial toolchain policy are selected at 0.4; production backend dependencies and concrete API contracts remain undecided.
 
 ## Agreed revisions
+
+- [Checkpoint 0.4](checkpoints/0.4-language-and-toolchain-evaluation.md) records the approved C++20 toolchain, version targets, build/dependency and runtime distribution policies, testing strategy, ownership/concurrency and real-time audio safety requirements, and Phase 1 implementation handoff. Minimum toolchains and platform targets remain subject to actual dependency/feasibility qualification. Backend selection is still pending; 0.5 establishes candidate viability, 0.11 tests and selects the tagging backend, and 0.12 determines additional tagging scope. The schedule and quality gates are unchanged.
 
 - [Checkpoint 0.3](checkpoints/0.3-established-api-design-review.md) establishes binding public API design principles and independent engineering and API qualification gates. The underlying music engine, particularly reliable and faithful audio playback, remains the primary objective; API design must not displace engineering work or weaken performance, reliability or integrity. The development sequence is unchanged.
 
