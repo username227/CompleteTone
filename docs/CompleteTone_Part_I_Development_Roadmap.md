@@ -1,16 +1,17 @@
 # CompleteTone — Part I: Engine development roadmap
 
 **Date:** December 24, 2026; revised December 27, 2026  
-**Status:** Planning roadmap with approved checkpoints 0.3–0.6 API, toolchain, dependency-shortlist and module architecture decisions; not blanket authorization to implement.  
+**Status:** Planning roadmap with approved checkpoints 0.3–0.7 API, toolchain, dependency-shortlist, module architecture and public-contract decisions; not blanket authorization to implement.  
 **Scope:** Engine only. Parts II (Linux application) and III (Android application) remain pending separate review.
 
-Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. C++20 and initial toolchain policy are selected at 0.4; production backend dependencies and concrete API contracts remain undecided.
+Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. C++20 and initial toolchain policy are selected at 0.4; public API conventions are agreed at 0.7. Production backend dependencies and concrete module API signatures/implementations remain undecided.
 
 ## Agreed revisions
 
 - [Checkpoint 0.4](checkpoints/0.4-language-and-toolchain-evaluation.md) records the approved C++20 toolchain, version targets, build/dependency and runtime distribution policies, testing strategy, ownership/concurrency and real-time audio safety requirements, and Phase 1 implementation handoff. Minimum toolchains and platform targets remain subject to actual dependency/feasibility qualification. Backend selection is still pending; 0.5 establishes candidate viability, 0.11 qualifies and selects the metadata, database, decoder and output backends, and 0.12 determines additional tagging scope. The schedule and quality gates are unchanged.
 - [Checkpoint 0.5](checkpoints/0.5-dependency-evaluation.md) records the candidate preferences, exclusions, platform and licensing constraints, standalone qualification strategy, and source-first engine distribution policy. Official precompiled engine binaries are not required; detailed build and independent integration instructions are required.
 - [Checkpoint 0.6](checkpoints/0.6-module-architecture.md) records the twelve public modules in five tiers, their dependency boundaries, neutral Foundation, shared private database/track-data/backend components, direct inter-module public APIs and event subscriptions, individual/selected-combined/full engine consumption, common track/identity and artwork-reference architecture, optional multiple album memberships and weighted/dynamic shuffle. It supersedes earlier tentative module inventories and mandatory artwork-caching assumptions; exact contracts and implementations remain for subsequent checkpoints.
+- [Checkpoint 0.7](checkpoints/0.7-public-api-conventions-and-versioning.md) records agreed public API conventions, optional capability discovery/disablement, caller-supplied collection adapters, live/fixed dynamic shuffle, ownership, safe concurrent editing and incremental scanning/reconciliation, asynchronous work and event dispatch, errors/defaults, semantic versioning, user-data protection, component consumption and documentation. It clarifies that fixed shuffle membership does not freeze metadata, absent optional weights use equal weighting when none are valid, and ordinary empty vs nonexistent metadata are equivalent (KEEP preserves, REMOVE/empty SET remove). One engine repository with selective CMake builds; no separate module repositories. Exact public types, signatures, implementation and qualification remain for the assigned checkpoints.
 
 - [Checkpoint 0.3](checkpoints/0.3-established-api-design-review.md) establishes binding public API design principles and independent engineering and API qualification gates. The underlying music engine, particularly reliable and faithful audio playback, remains the primary objective; API design must not displace engineering work or weaken performance, reliability or integrity. The development sequence is unchanged.
 
@@ -18,8 +19,9 @@ Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_
 - Portable embedded playback-group metadata is a central objective, not merely a folder-shuffle enhancement. A recorded composition must be playable as a single unit across folders, discs and albums without moving files. Distinguish different recordings of the same work. Publish the convention independently of the engine. Exact tag name, identifier and ordering conventions remain open.
 - Support optional multi-album logical memberships of a single physical file without overwriting standard embedded tags. Membership-specific metadata/artwork is Library-managed and not automatically portable. Never merge/delete files or reassign ambiguous missing-track identities merely because metadata or audio matches.
 - Store artwork references only in the catalog; retrieve embedded and same-folder image sources on demand. Optional thumbnail caching and internet artwork searches belong to consumer applications, not a mandatory engine cache/service.
-- Shuffle supports configurable weighting (including ratings or supplied weights), strict minimum-repetition separation, optional equivalent-recording awareness, finite generated sequences for Queue and continuous dynamic direct playback from Shuffle without Queue. Playback preselects/prepares the next track before the current one ends; actual playback history is distinct from advance selection.
+- Shuffle supports configurable weighting (including ratings or supplied weights), strict minimum-repetition separation, optional equivalent-recording awareness, finite generated sequences for Queue and continuous dynamic direct playback from Shuffle without Queue. Playback preselects/prepares the next track before the current one ends; actual playback history is distinct from advance selection. Continuous sessions offer live or fixed collection membership, with current metadata/weights, source locations and availability in both; live additions become eligible without resetting history. Our applications expose both modes. A finite sequence delivered to Queue is not regenerated by metadata/library changes. Support simple caller collections and adapters without a mandatory Library; documented sensible defaults for missing metadata, including equal weights if no valid weights are available, without relaxing strict constraints.
 - No arbitrary engine-level queue count or size limit. Applications may impose their own policies; our applications should have no arbitrary limit by default. Resource limits and failures must be handled gracefully.
+- Library management and playback coexist: suspend, release conflicting access, edit and resume from the saved position for coordinated tag writing of the currently played file; do not unnecessarily pause for unrelated files. Use incremental (default), targeted and full scans; detect changes using reliable file/folder attributes and notifications, reconcile only affected work where practical, and prevent stale scans overwriting confirmed edits. User data, media and non-reconstructible associations must be protected even during early API/schema development.
 - Keep the core platform-independent. Linux and Android audio/storage integrations must remain outside the portable algorithm/foundation dependency boundary. Prefer one shared portable output integration using the selected library rather than separate native implementations; platform-specific reference tests and justified optional capabilities may be included. No mandatory PipeWire, PulseAudio, ALSA or Android-specific dependency in the portable foundation and unrelated modules.
 
 - Tagging development follows three ordered steps: document Mp3tag without selecting features; test and select an established tagging backend; only then compare its capabilities with Mp3tag and approve additional features. Do not implement a custom low-level tagging engine. CompleteTone provides an independent public metadata API above the selected backend.
@@ -50,8 +52,8 @@ Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_
 | 0.4 | Evaluate programming languages and toolchains, including viable tagging backends |
 | 0.5 | Evaluate established tagging backend candidates, database and portable audio dependencies, licensing and platform compatibility |
 | 0.6 | Define twelve public module boundaries, shared internal components, common data/audio/identity and API relationships, and optional dependency/combined-library architecture |
-| 0.7 | Establish public API conventions, compatibility/versioning, independently consumable module integration, provider and notification/lifetime contracts, and capability discovery |
-| 0.8 | Design common track, metadata, source, stable identity, ownership/synchronization, logical album-membership/occurrence model and artwork references |
+| 0.7 | Establish public API conventions, capability discovery/optional disablement, consumer-supplied collections and providers, ownership/notifications, sync/async/result contracts, live/fixed shuffle and concurrent edit/scan requirements, compatibility/versioning and independent user-data protection |
+| 0.8 | Design common track, arbitrary/multi-value metadata (ordinary empty/missing equivalence), source, stable identity, caller/provider access, ownership/synchronization and incremental updates, logical album-membership/occurrence model and artwork references |
 | 0.9 | Design portable playback-group metadata convention, recorded-performance identity and ordering; distinguish optional equivalent-recording identity from entries/files and logical album memberships |
 | 0.10 | Establish benchmark methodology and quantitative targets, including comparable tagging performance and integrity tests, objective playback/audio fidelity, continuity, reliability and resource-efficiency validation |
 | 0.11 | Prototype high-risk requirements: Android compilation, storage access, safe tagging, gapless playback and native signal-path feasibility, audio recovery and independent module consumption; test and select established metadata, database, decoding and portable output backends based on results |
@@ -59,9 +61,9 @@ Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_
 
 **Completion criteria:** Agreed technical stack, module boundaries, public API principles and validated high-risk feasibility; unresolved fundamental risks explicitly addressed.
 
-**0.10 acceptance (methodology, not performance claims):** Establish reproducible fixtures, baselines, measurement units, environments, repetitions, reporting conventions and agreed quantitative pass/fail criteria before evaluating implementation results. In addition to the existing metadata benchmarks, define independent tests for decoded PCM/reference comparison and signal integrity; native sample rate, bit depth and channel handling and unavoidable output adaptation; exact gapless boundaries (including encoder delay/padding where applicable), discontinuities, missing/duplicated frames and timing; ReplayGain and clipping policy; seek accuracy, state transitions and failure recovery; startup/transition latency, underruns, sustained CPU/memory/I/O and NAS buffering. Distinguish strict unprocessed/bit-perfect paths from intentionally sample-altering options, decoded PCM correctness from hardware-output capabilities, and deterministic test-backend measurements from real-device measurements. Include 0.6 qualification cases: independent/combined dependency boundaries, metadata/artwork reference storage cost, conservative missing-file reassociation and false positives, multi-album context and preservation, weighted-selection correctness/statistics and repetition constraints for dynamic versus finite sequences, prefetch and actual-playback reporting. Specify fixture provenance (original/generated or authorized material), test settings, devices, storage/cache conditions and limitations. Do not invent measured results or hard numerical thresholds before the methodology review; record justified targets and any applicable platform limits. Define objective listening/measurement methods where appropriate; listening supplements rather than replaces reproducible signal analysis. Preserve original audio and metadata; destructive tests use disposable copies.
+**0.10 acceptance (methodology, not performance claims):** Establish reproducible fixtures, baselines, measurement units, environments, repetitions, reporting conventions and agreed quantitative pass/fail criteria before evaluating implementation results. In addition to the existing metadata benchmarks, define independent tests for decoded PCM/reference comparison and signal integrity; native sample rate, bit depth and channel handling and unavoidable output adaptation; exact gapless boundaries (including encoder delay/padding where applicable), discontinuities, missing/duplicated frames and timing; ReplayGain and clipping policy; seek accuracy, state transitions and failure recovery; startup/transition latency, underruns, sustained CPU/memory/I/O and NAS buffering. Distinguish strict unprocessed/bit-perfect paths from intentionally sample-altering options, decoded PCM correctness from hardware-output capabilities, and deterministic test-backend measurements from real-device measurements. Include 0.6 qualification cases: independent/combined dependency boundaries, metadata/artwork reference storage cost, conservative missing-file reassociation and false positives, multi-album context and preservation, weighted-selection correctness/statistics and repetition constraints for dynamic versus finite sequences, prefetch and actual-playback reporting. Include 0.7 acceptance cases: representative direct and adapted collection consumption, live/fixed membership and fresh metadata/source updates, missing-weight defaults, incremental scan/reconciliation and conflict scenarios, safe current-file edit coordination, missing/empty metadata semantics, cancellation, preservation of user data and concurrency/dispatch lifecycle. Define targeted representative methodology proportionate to the implementation stage. Specify fixture provenance (original/generated or authorized material), test settings, devices, storage/cache conditions and limitations. Do not invent measured results or hard numerical thresholds before the methodology review; record justified targets and any applicable platform limits. Define objective listening/measurement methods where appropriate; listening supplements rather than replaces reproducible signal analysis. Preserve original audio and metadata; destructive tests use disposable copies.
 
-**0.11 acceptance (feasibility, not production implementation):** Use small, reproducible prototypes and the 0.10 methodology to demonstrate supported decoding and native-format signal-path feasibility, gapless sequencing, representative seek/transition and error/recovery behavior, and headless independent module consumption. Exercise representative formats, mixed sample rates/channel configurations, local storage and network/NAS conditions as relevant; compile for intended platforms and validate actual reference audio output where practical. Identify decoder delay/padding, device-format negotiation, buffering, platform adaptation and external DSP coexistence restrictions; do not claim bit-perfect output on unsupported hardware or with sample-altering processing active. Report observed output, failures, resource and latency measurements, test environment, untested conditions and risks. Fundamental playback or integrity risks require a documented resolution or explicitly approved scope change before architecture approval; a clean example API or successful build alone does not establish feasibility. Backend selection remains based on the agreed 0.5 candidate scope and 0.10 methodology, not on API preference alone. Use standalone equivalent metadata and database workloads, FFmpeg decoder qualification, and comparable SDL3/miniaudio PCM output prototypes; investigate reserve candidates only if justified by results. Demonstrate representative independent modules and selected combinations with the same underlying implementations, direct API/subscription/provider integration without the full Engine, and selected system/pinned dependency and static/shared linkage feasibility; no need to implement the entire engine or test every possible combination during 0.11.
+**0.11 acceptance (feasibility, not production implementation):** Use small, reproducible prototypes and the 0.10 methodology to demonstrate supported decoding and native-format signal-path feasibility, gapless sequencing, representative seek/transition and error/recovery behavior, and headless independent module consumption. Exercise representative formats, mixed sample rates/channel configurations, local storage and network/NAS conditions as relevant; compile for intended platforms and validate actual reference audio output where practical. Identify decoder delay/padding, device-format negotiation, buffering, platform adaptation and external DSP coexistence restrictions; do not claim bit-perfect output on unsupported hardware or with sample-altering processing active. Report observed output, failures, resource and latency measurements, test environment, untested conditions and risks. Fundamental playback or integrity risks require a documented resolution or explicitly approved scope change before architecture approval; a clean example API or successful build alone does not establish feasibility. Backend selection remains based on the agreed 0.5 candidate scope and 0.10 methodology, not on API preference alone. Use standalone equivalent metadata and database workloads, FFmpeg decoder qualification, and comparable SDL3/miniaudio PCM output prototypes; investigate reserve candidates only if justified by results. Demonstrate representative independent modules and selected combinations with the same underlying implementations, direct API/subscription/provider integration without the full Engine, and selected system/pinned dependency and static/shared linkage feasibility; no need to implement the entire engine or test every possible combination during 0.11. Exercise high-risk 0.7 contracts where relevant to these prototypes (safe writes during playback, caller-owned collection/provider interoperability and representative independent/combined builds), not the complete later implementation.
 
 **Tagging decision sequence:** Checkpoint 0.2 records capabilities only. Checkpoints 0.4–0.5 establish candidate viability; 0.10 defines equivalent test fixtures and methodology; 0.11 tests candidates (including local SSD and NAS performance, format coverage, custom and multi-value tags, Unicode, artwork, metadata/audio preservation, memory, portability, licensing and API quality) and selects an existing backend. Integrity is mandatory. At 0.12, distinguish useful capabilities already supported by the backend, inexpensive additions, substantial additions requiring individual justification, and out-of-scope features. Approve only those additions justified by CompleteTone’s primary playback and library-management purpose.
 
@@ -72,12 +74,12 @@ Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_
 | 1.1 | Repository structure and build system |
 | 1.2 | Automated Linux and Android builds |
 | 1.3 | Unit, integration and regression test infrastructure |
-| 1.4 | Foundation track identifiers, data/audio/reference definitions and controlled shared track-data infrastructure |
+| 1.4 | Foundation track identifiers, data/audio/reference definitions, caller collection/provider contracts and controlled shared track-data infrastructure |
 | 1.5 | Typed metadata fields and arbitrary custom metadata |
-| 1.6 | Error handling and diagnostic logging |
-| 1.7 | Threading, asynchronous operations, progress/cancellation, ownership/snapshots and observer/event conventions |
-| 1.8 | Independent module and selected-combined/full-engine installation/linking infrastructure, centralized conditional dependencies and source/system build paths |
-| 1.9 | Public API documentation infrastructure |
+| 1.6 | Structured results/errors, capability discovery and optional integration/disablement, diagnostic logging and actual-operation state conventions |
+| 1.7 | Threading, synchronous/asynchronous operations where practical, progress/completion/safe cancellation, ownership/revisions/snapshots and observer/event/dispatcher contracts (ordering, resync, lifetime) |
+| 1.8 | Single-repository selective CMake builds and independent module/selected-combined/full-engine installation/linking, centralized conditional dependencies and source/system/offline build paths |
+| 1.9 | Public API documentation infrastructure, common readable typed conventions and version/capability contract documentation |
 | 1.10 | Initial CLI and benchmark application |
 | 1.11 | External consumer test infrastructure |
 | 1.12 | Foundation audit, including portable dependency boundaries |
@@ -92,10 +94,10 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 |---|---|
 | 2.1 | Media Recognition API: technical-only or complete metadata reading, no editor or decoder requirement |
 | 2.2 | Audio format and tag-standard support |
-| 2.3 | Metadata normalization and multi-value fields |
+| 2.3 | Metadata normalization and multi-value fields; ordinary missing/empty equivalence, preserve valid zero and native details necessary for integrity |
 | 2.4 | Custom metadata reading and writing |
-| 2.5 | Separate Metadata Editor: safe basic writes, preserve unrelated fields/audio, update confirmed track state and emit change events; report partial/failure outcomes |
-| 2.6 | Batch metadata reading and basic batch field assignment |
+| 2.5 | Separate Metadata Editor: safe basic writes, explicit KEEP/REMOVE/SET (empty SET removes; KEEP preserves), preserve unrelated fields/audio, update confirmed track state and emit change events; report partial/failure outcomes and support coordinated writes without a mandatory playback dependency |
+| 2.6 | Batch metadata reading and basic batch field assignment; progress and safe cancellation with actual per-item outcomes |
 | 2.7 | Artwork reference discovery, embedded/external on-demand access and extraction; no mandatory image cache |
 | 2.8 | Portable playback-group tag reading and writing across supported formats |
 | 2.9 | Cross-format and third-party interoperability tests using disposable fixtures |
@@ -111,12 +113,12 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 3.2 | Music directory discovery and portable storage-access boundary |
 | 3.3 | Recursive filesystem scanning |
 | 3.4 | Metadata extraction and indexing |
-| 3.5 | Incremental scanning and change detection |
+| 3.5 | Incremental (default), targeted and full scanning; file attributes, structural changes and reliable notifications; reconcile changes during scanning without unnecessary restarts or stale overwrites |
 | 3.6 | Stable IDs, unavailable records/references, conservative relocation/reappearance/reassociation and deletion handling; avoid false-positive matches and destructive deduplication |
 | 3.7 | Multiple library locations |
 | 3.8 | Artwork references and on-demand resolution (embedded and external, including optional membership-specific artwork); no mandatory engine cache/blob storage |
-| 3.9 | Database migrations, recovery and index rebuild without discarding non-reconstructible associations, optional logical memberships or user state |
-| 3.10 | Asynchronous scanning and progress reporting |
+| 3.9 | Safe database migrations, recovery and index rebuild without discarding non-reconstructible associations, optional logical memberships or user state, including during early development |
+| 3.10 | Asynchronous scanning, progress, safe cancellation and concurrent library operations; synchronous access where practical |
 | 3.11 | Direct QNAP benchmark with actual music collection |
 | 3.12 | Library API and performance audit |
 
@@ -138,7 +140,7 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 4.10 | Multiple selections and compound filter expressions |
 | 4.11 | Saved filter configurations |
 | 4.12 | Large-library performance testing |
-| 4.13 | External consumer validation and API audit |
+| 4.13 | External consumer validation of direct/adapted collections, missing/empty fields and API audit |
 
 **Completion criteria:** Expressive organization for ordinary and classical libraries, using generic metadata mechanisms.
 
@@ -146,7 +148,7 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 
 | Checkpoint | Objective |
 |---|---|
-| 5.1 | Independent shuffle API accepting consumer-supplied tracks, weights and optional history/equivalence; finite sequence and continuous session interfaces without Queue/Library/database |
+| 5.1 | Independent shuffle API accepting direct consumer-supplied tracks and straightforward external collection adapters/providers, weights and optional history/equivalence; finite sequence and continuous session interfaces without Queue/Library/database |
 | 5.2 | Standard track shuffle |
 | 5.3 | Album shuffle |
 | 5.4 | Artist and album-artist shuffle |
@@ -156,15 +158,15 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 5.8 | Configurable multi-level within-group sorting |
 | 5.9 | Nested grouping and shuffle |
 | 5.10 | Shuffle scopes and filtered collections |
-| 5.11 | Shuffle cycles and weighted ordering/weighted recurring selection; configurable weights (ratings, supplied values, other criteria), minimum repetition separation by count/time and optional recording equivalence; explicit unsatisfiable-constraint results |
-| 5.12 | Dynamic unqueued session and finite sequence generation using shared algorithms; selection reservation versus actual playback reporting, shuffle state serialization/restoration |
+| 5.11 | Shuffle cycles and weighted ordering/weighted recurring selection; configurable weights (ratings, supplied values, other criteria), equal weighting when no valid weights are available, minimum repetition separation by count/time and optional recording equivalence; explicit unsatisfiable-constraint results |
+| 5.12 | Live/fixed-membership dynamic unqueued sessions with current metadata/weights/availability/source updates and live additions without reset, plus finite sequence generation using shared algorithms; reservation versus actual playback, session state serialization/restoration |
 | 5.13 | Cross-folder, cross-disc and cross-album recorded-composition grouping; distinguish separate recordings and handle singleton groups |
-| 5.14 | Edge cases, deterministic and statistical correctness testing, strict repetition constraints, grouping, impossible requests, dynamic updates and prepared-but-unplayed selections |
+| 5.14 | Edge cases, deterministic and statistical correctness, strict repetition/grouping, missing metadata and impossible requests, live additions vs fixed membership, current metadata, relocation/availability and prepared-but-unplayed selections |
 | 5.15 | QNAP performance benchmarks |
 | 5.16 | Publishable standalone metadata convention and interoperability documentation |
 | 5.17 | Independent consumer application and API audit |
 
-**Completion criteria:** Standalone shuffle library with Musicolet baseline modes, portable recorded-composition grouping, weighted and constrained shuffle, finite predetermined sequences and continuous dynamic selection, independently usable without database, scanner, Queue, audio or GUI. Distinguish selection from actual play, and static planned order/time from actual elapsed listening after user edits/skips. Playback integration/preparation/continuity tested in Phase 7; queue ingestion tested in Phase 6.
+**Completion criteria:** Standalone shuffle library with Musicolet baseline modes, portable recorded-composition grouping, weighted and constrained shuffle, finite predetermined sequences and continuous dynamic selection, independently usable without database, scanner, Queue, audio or GUI. Distinguish selection from actual play, and static planned order/time from actual elapsed listening after user edits/skips. Both live and fixed dynamic modes use current metadata/references; live mode admits new eligible tracks without losing previous shuffle state. Playback integration/preparation/continuity tested in Phase 7; queue ingestion tested in Phase 6. Our applications expose both dynamic collection modes in Parts II/III.
 
 ## Phase 6 — Unlimited independent queues and playlists
 
@@ -181,7 +183,7 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 6.9 | Playlist import and export |
 | 6.10 | Dynamic playlists based on saved filters (provisional) |
 | 6.11 | Queue and playlist state serialization and optional Persistence integration; no mandatory Library or database for in-memory queues |
-| 6.12 | Library-change handling and queue change notifications for subscribed consumers, including active vs inactive queues |
+| 6.12 | Library-change handling and queue change notifications for subscribed consumers, active vs inactive queues, preserve stored finite sequence unless explicitly changed |
 | 6.13 | Efficient track and logical membership/occurrence references rather than duplicated metadata; permit deliberate repeated entries |
 | 6.14 | Lazy loading of inactive queues and bounded resource use |
 | 6.15 | Stress tests for large individual queues and many saved queues, including persistence and graceful resource exhaustion |
@@ -199,12 +201,12 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 7.4 | Play, pause, stop and seek |
 | 7.5 | Single-source, Queue-based and direct continuous unqueued Shuffle playback; Playback obtains sequences/next tracks from the selected provider through public APIs |
 | 7.6 | Previous, next and repeat behavior |
-| 7.7 | Gapless playback, advance selection/decoder preparation and buffering for queued and dynamic sources; handle skips, invalidated advance selections and actual-play notifications |
+| 7.7 | Gapless playback, advance selection/decoder preparation and buffering for queued and live/fixed dynamic sources; skips, invalidated advance selections and actual-play notifications |
 | 7.8 | ReplayGain support |
 | 7.9 | Volume and balance controls |
 | 7.10 | Playback speed and other supported audio options (provisional) |
 | 7.11 | Playback events and progress reporting |
-| 7.12 | Audio error handling and recovery |
+| 7.12 | Audio error handling and recovery; optional public coordination for safe current-file metadata edits (suspend/release, edit, reopen/resume saved position when appropriate) and unaffected unrelated playback |
 | 7.13 | Platform-independent test backend for sequencing, timing, transitions and errors |
 | 7.14 | Qualify the shared portable output integration on Linux; validate system audio and ViPER4Linux coexistence |
 | 7.15 | Qualify the same portable output integration on Android; validate device, routing and native-format feasibility |
@@ -224,11 +226,11 @@ Implement separate **Media Recognition** (technical format/properties and read-o
 | 8.3 | Recently played and recently added collections |
 | 8.4 | Favorites and engine-managed ratings (provisional scope); weighted Shuffle accepts supplied ratings/weights independently |
 | 8.5 | Bookmarks and saved playback positions |
-| 8.6 | Complete session serialization including optional independent queue and direct dynamic shuffle state, source references and restoration |
+| 8.6 | Complete session serialization including optional independent queue and direct dynamic shuffle state (live/fixed membership mode and applicable identities/history), source references and restoration |
 | 8.7 | Application shutdown and restart restoration |
 | 8.8 | Unexpected termination recovery |
 | 8.9 | Persistent configuration management |
-| 8.10 | Data migration and compatibility testing |
+| 8.10 | Data versioning, safe migration, recovery and compatibility testing; protect irreplaceable user data independently of early API maturity |
 | 8.11 | State management API audit |
 
 **Completion criteria:** Core listening sessions, queues, history and playback state survive application restart and recover appropriately after unexpected termination.
@@ -265,13 +267,13 @@ The operations below are provisional candidates, not commitments. Implement only
 | 9.6 | Full QNAP library benchmarks |
 | 9.7 | Synthetic 100,000-track scalability testing |
 | 9.8 | Memory and resource optimization |
-| 9.9 | Thread safety, ownership, stale-update reconciliation, subscription lifecycle and real-time concurrency audit |
+| 9.9 | Thread safety, ownership, incremental/stale-update reconciliation, subscription/dispatcher lifecycle, cancellation and concurrency audit including safe concurrent tagging/playback |
 | 9.10 | Metadata/database integrity, track identity/reappearance, optional album memberships and artwork-reference storage audit |
 | 9.11 | Dependency and licensing audit |
 | 9.12 | Android portability and platform-independent core qualification |
 | 9.13 | External developer documentation and compiled examples |
 | 9.14 | Installation and packaging validation |
-| 9.15 | Public API compatibility and versioning review |
+| 9.15 | Public API/source/ABI/behavior compatibility and semantic versioning review, documented support limits; user-data compatibility and migration validation independent of API stability |
 | 9.16 | Engine release qualification, including independent engineering and API gates and final playback/audio fidelity and reliability audit |
 
 **Completion criteria:** Documented, independently installable engine suitable for public release and third-party consumption; approved core requirements satisfied and optional omissions disclosed.
@@ -319,4 +321,4 @@ Measure cold/warm caches, initial and incremental scanning, search, sorting, gro
 
 ## Outstanding decisions and limitations
 
-The checkpoint sequencing and granularity are proposed, not individually approved technical contracts. The language, toolchain, compatibility strategy, source-first build/distribution policy and twelve-module architecture are recorded in 0.4–0.6. The exact tag convention, ordering semantics, selected dependency versions and backend choices, supported format matrix, platform integration details, API signatures and measurable performance thresholds remain open for their assigned checkpoints. Dynamic playlists, full engine-managed ratings/favorites and playback speed remain provisional pending their scope reviews; weighted shuffle using supplied ratings/weights and optional nonportable album memberships are approved capabilities, with concrete policies still pending. The Musicolet inventory (0.1) is complete and documented in `docs/checkpoints/0.1-musicolet-functional-audit.md`. The Mp3tag inventory (0.2) is complete in [its checkpoint](checkpoints/0.2-mp3tag-functional-inventory.md); backend benchmarks, selection and subsequent gap analysis remain pending. Checkpoint 0.3 is complete in [its design review](checkpoints/0.3-established-api-design-review.md). No implementation or tests are claimed. No calendar deadlines are assigned. Parts II and III are unchanged and are not approved by this document.
+The checkpoint sequencing and granularity are proposed, not individually approved technical contracts. The language, toolchain, source-first build/distribution policy, twelve-module architecture and public API conventions/compatibility strategy are recorded in 0.4–0.7. Checkpoint 0.7 is complete in [its decision record](checkpoints/0.7-public-api-conventions-and-versioning.md); the next scheduled checkpoint is 0.8. The exact tag convention, ordering semantics, selected dependency versions and backend choices, supported format matrix, platform integration details, API signatures and measurable performance thresholds remain open for their assigned checkpoints. Dynamic playlists, full engine-managed ratings/favorites and playback speed remain provisional pending their scope reviews; weighted shuffle using supplied ratings/weights and optional nonportable album memberships are approved capabilities, with concrete policies still pending. The Musicolet inventory (0.1) is complete and documented in `docs/checkpoints/0.1-musicolet-functional-audit.md`. The Mp3tag inventory (0.2) is complete in [its checkpoint](checkpoints/0.2-mp3tag-functional-inventory.md); backend benchmarks, selection and subsequent gap analysis remain pending. Checkpoint 0.3 is complete in [its design review](checkpoints/0.3-established-api-design-review.md). No implementation or tests are claimed. No calendar deadlines are assigned. Parts II and III are unchanged and are not approved by this document.
