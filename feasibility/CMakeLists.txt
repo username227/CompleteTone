@@ -23,3 +23,25 @@ if(BUILD_TESTING)
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_infrastructure.py"
                 --ffmpeg "${FFMPEG_EXECUTABLE}" --reader "$<TARGET_FILE:ct_fixture_read>")
 endif()
+
+option(CT_FEASIBILITY_TAGLIB "Build the standalone TagLib 2.x evaluation" OFF)
+if(CT_FEASIBILITY_TAGLIB)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(TAGLIB REQUIRED IMPORTED_TARGET taglib>=2.0.2)
+    add_executable(ct_taglib_probe taglib/probe.cpp)
+    target_link_libraries(ct_taglib_probe PRIVATE ct_feasibility_support PkgConfig::TAGLIB)
+    set_target_properties(ct_taglib_probe PROPERTIES CXX_EXTENSIONS OFF)
+    target_compile_definitions(ct_taglib_probe PRIVATE
+        CT_COMPILER="${CMAKE_CXX_COMPILER_ID}-${CMAKE_CXX_COMPILER_VERSION}"
+        CT_BUILD_CONFIG="$<CONFIG>")
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(ct_taglib_probe PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(BUILD_TESTING)
+        find_program(FFPROBE_EXECUTABLE NAMES ffprobe REQUIRED)
+        add_test(NAME feasibility_taglib_integrity
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/evaluate.py"
+                    --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
+                    --probe "$<TARGET_FILE:ct_taglib_probe>")
+    endif()
+endif()

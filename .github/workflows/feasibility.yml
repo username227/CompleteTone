@@ -30,9 +30,19 @@ jobs:
       - name: Install test prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3 ffmpeg ${{ matrix.package }}
+          sudo apt-get install -y cmake ninja-build python3 ffmpeg pkg-config libutfcpp-dev zlib1g-dev ${{ matrix.package }}
+      - name: Build reference TagLib 2.0.2
+        run: |
+          curl --fail --location --retry 3 https://taglib.org/releases/taglib-2.0.2.tar.gz -o "$RUNNER_TEMP/taglib.tar.gz"
+          echo "0de288d7fe34ba133199fd8512f19cc1100196826eafcb67a33b224ec3a59737  $RUNNER_TEMP/taglib.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/taglib.tar.gz" -C "$RUNNER_TEMP"
+          cmake -S "$RUNNER_TEMP/taglib-2.0.2" -B "$RUNNER_TEMP/taglib-build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DWITH_ZLIB=ON -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/taglib-install" -DCMAKE_INSTALL_LIBDIR=lib
+          cmake --build "$RUNNER_TEMP/taglib-build" --parallel 2
+          cmake --install "$RUNNER_TEMP/taglib-build"
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/taglib-install/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$RUNNER_TEMP/taglib-install/lib" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_TAGLIB=ON
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -41,9 +51,13 @@ jobs:
         run: |
           python3 feasibility/tools/generate_fixtures.py build/feasibility/corpus
           python3 feasibility/tools/run_benchmark.py --storage 'GitHub runner workspace' --access local --cache uncontrolled --revision "$GITHUB_SHA" --output build/feasibility/smoke.json -- build/feasibility/ct_fixture_read build/feasibility/corpus/tagged.flac
+      - name: TagLib exploratory benchmark evidence
+        run: |
+          python3 feasibility/taglib/evaluate.py --probe build/feasibility/ct_taglib_probe --output build/feasibility/taglib-evidence --count 10 --storage 'GitHub runner temporary workspace' --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         with:
           name: feasibility-${{ matrix.compiler }}
           path: |
             build/feasibility/smoke.json
             build/feasibility/corpus/manifest.json
+            build/feasibility/taglib-evidence/

@@ -86,3 +86,8 @@ compare equivalent operations and report variation and omissions.
 The smoke test checks correctness and valid reporting, not performance targets.
 CI runs compiler-specific builds and retains a smoke report and manifest per lane.
 CI timings do not establish competitive performance, audio-path or device fitness.
+
+## Optional TagLib evaluation
+
+For checkpoint 0.11.2, see [TagLib feasibility](taglib/README.md). It is
+opt-in and does not introduce a dependency for the base fixture infrastructure.

@@ -19,9 +19,13 @@ def run(command, *, storage, access, cache, revision):
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise ValueError(f"invalid measurement: {key}")
     peak = None
+    cpu_user = cpu_system = input_blocks = output_blocks = None
     if sys.platform.startswith("linux") or sys.platform == "darwin":
         import resource
-        raw = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        raw = usage.ru_maxrss
+        cpu_user, cpu_system = usage.ru_utime, usage.ru_stime
+        input_blocks, output_blocks = usage.ru_inblock, usage.ru_oublock
         peak = raw * (1024 if sys.platform.startswith("linux") else 1)
     return {
         "schema_version": 1,
@@ -33,6 +37,10 @@ def run(command, *, storage, access, cache, revision):
         "command": command,
         "measurement": measurement,
         "child_process_peak_rss_bytes": peak,
+        "child_cpu_user_seconds": cpu_user,
+        "child_cpu_system_seconds": cpu_system,
+        "child_input_block_operations": input_blocks,
+        "child_output_block_operations": output_blocks,
         "peak_rss_scope": "child process lifetime, not operation-specific" if peak is not None else None,
     }
 
