@@ -1,0 +1,49 @@
+name: Feasibility infrastructure
+
+on:
+  push:
+    branches: ['feasibility/**']
+  pull_request:
+    paths:
+      - 'feasibility/**'
+      - '.github/workflows/feasibility.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc-12
+            cxx: g++-12
+            package: g++-12
+          - compiler: clang-15
+            cxx: clang++-15
+            package: clang-15
+    name: ${{ matrix.compiler }} / Release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build python3 ffmpeg ${{ matrix.package }}
+      - name: Configure
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+      - name: Build
+        run: cmake --build build/feasibility --parallel
+      - name: Verify fixtures and reporting
+        run: ctest --test-dir build/feasibility --output-on-failure
+      - name: Generate baseline smoke report
+        run: |
+          python3 feasibility/tools/generate_fixtures.py build/feasibility/corpus
+          python3 feasibility/tools/run_benchmark.py --storage 'GitHub runner workspace' --access local --cache uncontrolled --revision "$GITHUB_SHA" --output build/feasibility/smoke.json -- build/feasibility/ct_fixture_read build/feasibility/corpus/tagged.flac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feasibility-${{ matrix.compiler }}
+          path: |
+            build/feasibility/smoke.json
+            build/feasibility/corpus/manifest.json
