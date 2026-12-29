@@ -70,7 +70,7 @@ the runtime linker to that build, and configure a fresh feasibility build with
 Run the advanced evaluator with `--expect-empty-patched`. Do **not** assume
 the patch is in an ordinary system TagLib install or the production selection.
 
-### Manual external applications (not yet executed)
+### Manual external applications (Mp3tag qualification completed)
 
 On separate copies of the exported `interop-fixtures` (keep originals and
 `expected.json` untouched), use Mp3tag or Picard to change only TITLE to
@@ -85,8 +85,10 @@ python3 feasibility/taglib/verify_interop.py \
 ```
 
 The verifier reports exact semantic/raw-value and audio differences and
-returns nonzero on loss. The tested Mutagen library round-trip is independent
-evidence; it does not establish Picard or Mp3tag application behavior.
+returns nonzero on loss. The owner subsequently tested Mp3tag 3.37.1 via Wine
+on Arch Linux; see the [completion and interoperability record](../../docs/checkpoints/0.11.3-completion-and-mp3tag-interoperability.md). The actual edit was `External Edit`, so supply `--title 'External Edit'` for those copies. All checked nonempty tags, embedded pictures, audio and portable associations survived; empty FLAC occurrences were removed. A native ID3v2.4 retest passed after the initial version conversion. The strict oracle remains unchanged; it does not waive raw empty-value loss, legacy-tag additions or version changes. Picard application behavior remains untested. The Mutagen library round-trip is separate evidence.
+
+Production handoff: reusable native, checked I/O, padding/reconstruction, and optional artwork implementation candidates require integration and qualification. Python fixture generators/verification/benchmarks are test infrastructure, not production runtime dependencies.
 
 ## Checked writes and retained padding (0.11.3 follow-up)
 
