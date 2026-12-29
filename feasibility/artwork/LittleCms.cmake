@@ -1,0 +1,20 @@
+# One private static, checksum-pinned color-management dependency.
+include(FetchContent)
+set(CT_LCMS_ARCHIVE "" CACHE FILEPATH "Optional offline Little CMS 2.19 archive")
+set(_lcms_url "https://codeload.github.com/mm2/Little-CMS/tar.gz/refs/tags/lcms2.19")
+if(CT_LCMS_ARCHIVE)
+    set(_lcms_url "${CT_LCMS_ARCHIVE}")
+endif()
+set(LCMS2_BUILD_SHARED OFF CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_STATIC ON CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LCMS2_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LCMS2_WITH_JPEG OFF CACHE BOOL "" FORCE)
+set(LCMS2_WITH_TIFF OFF CACHE BOOL "" FORCE)
+set(LCMS2_WITH_ZLIB OFF CACHE BOOL "" FORCE)
+set(LCMS2_WITH_FASTFLOAT OFF CACHE BOOL "" FORCE)
+set(LCMS2_WITH_THREADED_PLUGIN OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(ct_lcms URL "${_lcms_url}"
+    URL_HASH SHA256=6acc3eb5fac194acc85331194133ad1d4a60419dad16b3bc225a7d27380a5b3a
+    TLS_VERIFY ON TIMEOUT 90 DOWNLOAD_NAME lcms2.19.tar.gz)
+FetchContent_MakeAvailable(ct_lcms)

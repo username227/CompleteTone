@@ -94,7 +94,8 @@ def main():
         # Include texture so the selected cover really shrinks.
         texture=Image.effect_noise((1600,1000),35).convert("RGB")
         im=Image.blend(im,texture,.4)
-        b=io.BytesIO(); im.save(b,format="PNG"); image=b.getvalue()
+        icc=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+        b=io.BytesIO(); im.save(b,format="PNG",icc_profile=icc); image=b.getvalue()
         for name,src in sources.items():
             folder=disposable(root/name); path=folder/src.name;shutil.copyfile(src,path)
             populate(path,image)
@@ -107,9 +108,9 @@ def main():
             data,mime,size,depth=optimized(args.probe,source_pic)
             check(size==(800,500) and len(data)<len(image),"selected optimization did not shrink")
             new_pic=folder/"selected.jpg";new_pic.write_bytes(data)
-            def render(target,desc=DESC):
+            def render(target,desc=DESC,reclaim=True):
                 out=subprocess.run([args.native,"--plan-picture",str(target.parent),str(target),desc,
-                                    str(TYPE),mime,str(size[0]),str(size[1]),str(depth),str(new_pic)],
+                                    str(TYPE),mime,str(size[0]),str(size[1]),str(depth),str(new_pic)]+(["--reclaim"] if reclaim else []),
                                    check=True,capture_output=True)
                 line,payload=out.stdout.split(b"\n",1)
                 start,replace,length=map(int,line.split())
@@ -122,21 +123,32 @@ def main():
             check(not missing["committed"] and hash_file(path)==original_hash,"missing selection mutated original")
             # A failed optimizer yields no candidate or native edit.
             bad=folder/"profile.png"
-            icc=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
-            im.save(bad,icc_profile=icc)
+            im.save(bad,icc_profile=b"invalid profile")
             rejected=subprocess.run([args.probe,str(bad),"800","800","85"],capture_output=True)
             check(rejected.returncode!=0 and not rejected.stdout and hash_file(path)==original_hash,"profile refusal changed file")
             fault=edit(args,path,[],render_plan=render,expected_snapshot=expect,fault="sync")
             check(not fault["committed"] and hash_file(path)==original_hash,"fault damaged original")
             result=edit(args,path,[],render_plan=render,expected_snapshot=expect)
-            check(result["committed"],f"{name}: {result}")
+            check(result["committed"] and result["strategy"]=="replace",f"{name}: {result}")
             check(semantic(snapshot(path))==expect(before),"unexpected picture or tag change")
             check(extracted(path)==data and audio_signature(args.ffmpeg,args.ffprobe,path)==audio,"payload changed")
+            remaining=(snapshot(path)["padding_bytes"] if name=="flac" else ID3(path,translate=False)._padding)
+            check(remaining==(4096 if name=="flac" else 1024),"incorrect retained reserve")
+            check(path.stat().st_size<original_size and original_size-path.stat().st_size>len(image)-len(data)-8192,
+                  "explicit optimization failed to reclaim file space")
+            compacted_size=path.stat().st_size
+            stable=edit(args,path,["After compaction"])
+            check(stable["committed"] and stable["strategy"]=="in_place" and path.stat().st_size==compacted_size,
+                  "reasonable buffer failed subsequent normal edit")
+            # No picture change on ordinary edit after compaction.
+            check(extracted(path)==data and audio_signature(args.ffmpeg,args.ffprobe,path)==audio,
+                  "post-compaction edit altered picture/audio")
             results[name]={"original_image_bytes":len(image),"optimized_image_bytes":len(data),
                            "ordinary_edit_preserved_pictures":True,"other_tags_and_pictures_preserved":True,
                            "audio_preserved":True,"failure_preserved_original":True,
                            "strategy":result["strategy"],"missing_selection_refused":True,
-                           "file_bytes_before":original_size,"file_bytes_after":path.stat().st_size}
+                           "file_bytes_before":original_size,"file_bytes_after":compacted_size,
+                           "padding_bytes":remaining,"subsequent_normal_edit_in_place":True}
             # A newly supplied transparent cover grows an initially tiny
             # selected picture. Exercise direct reconstruction rather than
             # just shrinking inside retained padding.
@@ -155,9 +167,13 @@ def main():
             prior=snapshot(target); original_hash=hash_file(target)
             audio=audio_signature(args.ffmpeg,args.ffprobe,target)
             def grow_expect(old):return expectation(old,target,data,mime,size,depth)
-            fault=edit(args,target,[],render_plan=render,expected_snapshot=grow_expect,fault="publish")
+            # A growth request cannot accidentally engage shrink-only compaction.
+            refuse=edit(args,target,[],render_plan=render,expected_snapshot=grow_expect)
+            check(not refuse["committed"] and hash_file(target)==original_hash,"reclaim accepted growing picture")
+            grow_render=lambda p:render(p,reclaim=False)
+            fault=edit(args,target,[],render_plan=grow_render,expected_snapshot=grow_expect,fault="publish")
             check(not fault["committed"] and hash_file(target)==original_hash,"growth failure changed source")
-            result=edit(args,target,[],render_plan=render,expected_snapshot=grow_expect)
+            result=edit(args,target,[],render_plan=grow_render,expected_snapshot=grow_expect)
             check(result["committed"] and result["strategy"]=="replace",f"growth path failed: {result}")
             check(semantic(snapshot(target))==grow_expect(prior) and extracted(target)==data
                   and audio_signature(args.ffmpeg,args.ffprobe,target)==audio,"growth metadata/audio changed")

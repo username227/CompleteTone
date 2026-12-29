@@ -9,6 +9,7 @@ struct Options {
     int max_width = 800;
     int max_height = 800;
     int jpeg_quality = 85; // Experimental setting, not a production default.
+    std::size_t max_bytes = 0; // 0: no user byte cap; retain selected quality.
 };
 struct Encoded {
     std::vector<std::uint8_t> bytes;

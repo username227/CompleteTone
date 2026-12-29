@@ -10,6 +10,7 @@
 #include <taglib/tstringlist.h>
 #include <taglib/tfilestream.h>
 #include <limits>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -121,10 +122,84 @@ private:
     [[noreturn]] static void unexpected() { throw std::runtime_error("unsupported multi-operation plan"); }
 };
 
+// Explicit optimization only: edit the padding of TagLib's *rendered*
+// insertion, not the original file or any frame/block payload. The independent
+// preview oracle still validates all unrelated metadata before any write.
+// Only the simple layouts rendered by the fixture probe are qualified.
+static void reclaim_picture_padding(PlanStream& stream, bool flac) {
+    auto& b=stream.data;
+    if(b.size()>32*1024*1024)throw std::runtime_error("compaction fixture metadata size limit");
+    auto byte=[&](size_t i)->unsigned {
+        if(i>=b.size())throw std::runtime_error("truncated rendered metadata");
+        return static_cast<unsigned char>(b[static_cast<int>(i)]);
+    };
+    auto zero=[&](size_t first){
+        for(size_t i=first;i<b.size();++i)if(byte(i)!=0)
+            throw std::runtime_error("nonzero rendered padding");
+    };
+    if(!stream.planned)throw std::runtime_error("missing picture insertion");
+    if(flac){
+        if(stream.start!=4)throw std::runtime_error("unsupported FLAC layout");
+        size_t p=0;
+        while(p<b.size()){
+            if(b.size()-p<4)throw std::runtime_error("short FLAC block");
+            unsigned flag=byte(p),type=flag&127;
+            size_t n=(byte(p+1)<<16)|(byte(p+2)<<8)|byte(p+3);
+            if(n>b.size()-p-4)throw std::runtime_error("invalid FLAC block size");
+            if(type==1){
+                if(!(flag&128)||p+4+n!=b.size())
+                    throw std::runtime_error("unsupported FLAC padding layout");
+                zero(p+4);
+                constexpr unsigned reserve=4096;
+                b.resize(static_cast<unsigned>(p+4+reserve),0);
+                b[static_cast<int>(p+1)]=0;
+                b[static_cast<int>(p+2)]=char(reserve>>8);
+                b[static_cast<int>(p+3)]=char(reserve&255);
+                return;
+            }
+            if(flag&128)throw std::runtime_error("missing terminal FLAC padding");
+            p+=4+n;
+        }
+        throw std::runtime_error("missing FLAC padding");
+    }
+    if(stream.start!=0||b.size()<10||byte(0)!='I'||byte(1)!='D'||byte(2)!='3'||
+       (byte(3)!=3&&byte(3)!=4)||byte(5)!=0)throw std::runtime_error("unsupported ID3 padding layout");
+    auto syncsafe=[&](size_t p){
+        size_t n=0;
+        for(size_t j=0;j<4;++j){
+            if(byte(p+j)&128)throw std::runtime_error("invalid syncsafe size");
+            n=(n<<7)|byte(p+j);
+        }
+        return n;
+    };
+    if(syncsafe(6)!=b.size()-10)throw std::runtime_error("ID3 length mismatch");
+    size_t p=10;
+    while(p<b.size()&&byte(p)!=0){
+        if(b.size()-p<10)throw std::runtime_error("truncated ID3 frame");
+        for(size_t j=0;j<4;++j){
+            unsigned c=byte(p+j);
+            if(!((c>='A'&&c<='Z')||(c>='0'&&c<='9')))
+                throw std::runtime_error("invalid ID3 frame ID");
+        }
+        size_t n=byte(3)==4?syncsafe(p+4):
+            (std::uint32_t(byte(p+4))<<24)|(byte(p+5)<<16)|(byte(p+6)<<8)|byte(p+7);
+        if(n>b.size()-p-10)throw std::runtime_error("invalid ID3 frame size");
+        p+=10+n;
+    }
+    zero(p);
+    constexpr size_t reserve=1024;
+    size_t n=p+reserve-10;
+    if(n>0x0fffffff)throw std::runtime_error("ID3 size limit");
+    b.resize(static_cast<unsigned>(p+reserve),0);
+    for(int j=9;j>=6;--j){b[j]=char(n&127);n>>=7;}
+}
+
 // Fixture-only picture replacement plan. No file writes or optimizer dependency.
 // The caller independently validates the exact selected picture and metadata.
 static void plan_picture(int argc, char** argv) {
-    if (argc != 11) throw std::runtime_error("invalid picture plan arguments");
+    if (argc != 11 && argc != 12) throw std::runtime_error("invalid picture plan arguments");
+    bool compact=argc==12;
+    if(compact && std::string(argv[11])!="--reclaim")throw std::runtime_error("invalid picture option");
     disposable(argv[2], argv[3]);
     const String desc(argv[4], String::UTF8);
     const int type = std::stoi(argv[5]);
@@ -156,6 +231,7 @@ static void plan_picture(int argc, char** argv) {
             }
         }
         if (!selected) throw std::runtime_error("picture not found");
+        if(compact&&bytes.size()>=selected->data().size())throw std::runtime_error("reclaim requires a smaller selected picture");
         selected->setMimeType(mime); selected->setData(bytes);
         selected->setWidth(width); selected->setHeight(height);
         selected->setColorDepth(depth); selected->setNumColors(0);
@@ -176,11 +252,17 @@ static void plan_picture(int argc, char** argv) {
             }
         }
         if (!selected) throw std::runtime_error("picture not found");
+        if(compact&&bytes.size()>=selected->picture().size())throw std::runtime_error("reclaim requires a smaller selected picture");
         selected->setMimeType(mime); selected->setPicture(bytes);
         if (!f.save(TagLib::MPEG::File::ID3v2, TagLib::File::StripNone,
                     version==3?TagLib::ID3v2::v3:TagLib::ID3v2::v4, TagLib::File::DoNotDuplicate))
             throw std::runtime_error("MP3 save failed");
     } else throw std::runtime_error("unsupported picture plan format");
+    if(compact){
+        reclaim_picture_padding(stream,ext==".flac");
+        if(stream.data.size()>stream.replace)
+            throw std::runtime_error("cannot reclaim space while retaining minimum buffer");
+    }
     stream.emit();
 }
 

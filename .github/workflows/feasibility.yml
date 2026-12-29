@@ -20,16 +20,19 @@ jobs:
         include:
           - compiler: gcc-12
             cxx: g++-12
+            cc: gcc-12
             package: g++-12
             patches: "OFF"
             variant: reference
           - compiler: clang-15
             cxx: clang++-15
+            cc: clang-15
             package: clang-15
             patches: "OFF"
             variant: reference
           - compiler: gcc-12
             cxx: g++-12
+            cc: gcc-12
             package: g++-12
             patches: "ON"
             variant: experimental-integrity-patches
@@ -56,7 +59,7 @@ jobs:
           echo "PKG_CONFIG_PATH=$RUNNER_TEMP/taglib-install/lib/pkgconfig" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$RUNNER_TEMP/taglib-install/lib" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -86,13 +89,13 @@ jobs:
       - name: Standalone artwork configuration and qualification
         if: matrix.patches == 'ON'
         run: |
-          cmake -S feasibility/artwork -B build/artwork-standalone -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          cmake -S feasibility/artwork -B build/artwork-standalone -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }}
           cmake --build build/artwork-standalone --parallel 2
           ctest --test-dir build/artwork-standalone --output-on-failure
           ldd build/artwork-standalone/ct_artwork_probe | tee build/artwork-standalone/dependencies.txt
-          ! grep -Ei 'libtag|libav(codec|format|util)|libsw(scale|resample)' build/artwork-standalone/dependencies.txt
+          ! grep -Ei 'libtag|libav(codec|format|util)|libsw(scale|resample)|liblcms|libjpeg|libpng' build/artwork-standalone/dependencies.txt
       - name: Artwork quality and refusal evidence
-        run: python3 feasibility/artwork/evaluate.py --probe build/feasibility/artwork/ct_artwork_probe --output build/feasibility/artwork-evidence
+        run: python3 feasibility/artwork/evaluate.py --probe build/feasibility/artwork/ct_artwork_probe --profiles build/feasibility/artwork/ct_artwork_profile_fixture --output build/feasibility/artwork-evidence
       - name: Embedded artwork integrity evidence
         if: matrix.patches == 'ON'
         run: python3 feasibility/artwork/embedding.py --probe build/feasibility/artwork/ct_artwork_probe --native build/feasibility/ct_taglib_native_probe --output build/feasibility/artwork-embedding-evidence
