@@ -65,8 +65,15 @@ jobs:
         run: |
           bash feasibility/decoder/build-pinned.sh "$RUNNER_TEMP/ffmpeg-pinned"
           echo "PKG_CONFIG_PATH=$RUNNER_TEMP/ffmpeg-pinned/install/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
+      - name: Build isolated exact AAC fixture CLI
+        env:
+          CC: ${{ matrix.cc }}
+          CT_FFMPEG_JOBS: 4
+        run: |
+          bash feasibility/decoder/build-aac-fixture-cli.sh "$RUNNER_TEMP/ffmpeg-aac-fixtures" "$RUNNER_TEMP/ffmpeg-pinned/ffmpeg.tar.gz"
+          echo "CT_AAC_FIXTURE_FFMPEG=$RUNNER_TEMP/ffmpeg-aac-fixtures/FFmpeg-n7.1.6/ffmpeg" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_DECODER=ON -DCT_DECODER_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib" -DCT_FEASIBILITY_SQLITE=ON -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_DECODER=ON -DCT_DECODER_AAC_FFMPEG="$CT_AAC_FIXTURE_FFMPEG" -DCT_DECODER_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib" -DCT_FEASIBILITY_SQLITE=ON -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -120,7 +127,7 @@ jobs:
       - name: FFmpeg decoder extended evidence
         if: matrix.patches == 'ON'
         run: |
-          python3 feasibility/decoder/evaluate.py --probe build/feasibility/decoder/ct_decoder_probe --library-dir "$RUNNER_TEMP/ffmpeg-pinned/install/lib" --output build/feasibility/decoder-evidence.json
+          python3 feasibility/decoder/evaluate.py --probe build/feasibility/decoder/ct_decoder_probe --library-dir "$RUNNER_TEMP/ffmpeg-pinned/install/lib" --aac-ffmpeg "$CT_AAC_FIXTURE_FFMPEG" --output build/feasibility/decoder-evidence.json
           LD_LIBRARY_PATH="$RUNNER_TEMP/ffmpeg-pinned/install/lib:$LD_LIBRARY_PATH" ldd build/feasibility/decoder/ct_decoder_probe | tee build/feasibility/decoder-dependencies.txt
           ! grep -Ei 'libtag|libsqlite|libSDL|libavdevice|libavfilter|libswscale' build/feasibility/decoder-dependencies.txt
       - uses: actions/upload-artifact@v4

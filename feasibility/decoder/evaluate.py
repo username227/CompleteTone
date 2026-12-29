@@ -263,8 +263,13 @@ def check_fixture(probe, ff, root, rec, lossy, quick, cli_version, require_nativ
     return result
 
 
-def run_suite(probe,ff,root,quick):
+def run_suite(probe,ff,root,quick,aac_ff=None):
     cli_version=call([ff,"-version"]).stdout.decode().splitlines()[0].split()[2]
+    aac_ff=aac_ff or ff
+    aac_cli_version=call([aac_ff,"-version"]).stdout.decode().splitlines()[0].split()[2]
+    muxer_help=call([aac_ff,"-hide_banner","-h","muxer=mp4"]).stdout
+    check(b"-movie_timescale" in muxer_help,
+          "Exact AAC fixtures require MP4 movie_timescale support; supply --aac-ffmpeg with a compatible CLI")
     info=json.loads(call([probe,"version"],env=PROBE_ENV).stdout)
     n=44100+137 if quick else 44100*3+137
     base=source(root,"s16",44100,2,"s16",16,n)
@@ -294,14 +299,16 @@ def run_suite(probe,ff,root,quick):
         (base,"mp3-cbr.mp3","libmp3lame",["-b:a","192k"],True,False),
         (base,"mp3-vbr.mp3","libmp3lame",["-q:a","2"],True,False),
         (base,"aac-lc.m4a","aac",["-b:a","192k"],True,False),
-        (base,"aac-exact-timescale.m4a","aac",["-b:a","192k","-movie_timescale","44100"],True,False),
+        (base,"aac-exact-timescale.m4a","aac",["-b:a","192k","-movie_timescale","44100","-f","mp4"],True,False),
         (base,"aac-raw.aac","aac",["-b:a","192k"],True,False),
         (base,"vorbis-44.ogg","libvorbis",["-q:a","5"],True,False),
         (opus,"opus-48.opus","libopus",["-b:a","128k"],True,False),
     ]
     results=[]
     for rec,name,enc,opts,lossy,fast in specs:
-        fixture=encode(ff,root,rec,name,enc,*opts)
+        exact_aac=name.startswith("aac-exact-")
+        fixture=encode(aac_ff if exact_aac else ff,root,rec,name,enc,*opts)
+        fixture["encoder_cli_version"]=aac_cli_version if exact_aac else cli_version
         results.append(check_fixture(probe,ff,root,fixture,lossy,quick,cli_version,fast))
         print(f"checked {name}",file=sys.stderr,flush=True)
     # Sustained high-resolution baseline: generated 192 kHz 24-bit stereo,
@@ -332,11 +339,11 @@ def run_suite(probe,ff,root,quick):
     split_lossy={}
     for label,extension,codec,opts in (
         ("mp3","mp3","libmp3lame",["-b:a","192k"]),
-        ("aac","m4a","aac",["-b:a","192k","-movie_timescale","44100"])):
+        ("aac","m4a","aac",["-b:a","192k","-movie_timescale","44100","-f","mp4"])):
         counts=[]
         for i,(a,b) in enumerate([(0,split),(split,base["frames"])]):
             part={**base,"source":f"part{i}.raw","frames":b-a}
-            fixture=encode(ff,root,part,f"{label}-split{i}.{extension}",codec,*opts)
+            fixture=encode(aac_ff if label=="aac" else ff,root,part,f"{label}-split{i}.{extension}",codec,*opts)
             m,_=native(probe,root,fixture["file"],f"{label}-split{i}.pcm")
             check(m["frames"]==b-a,f"{label}: split presentation count")
             counts.append(m["frames"])
@@ -375,7 +382,7 @@ def run_suite(probe,ff,root,quick):
                 e[method]["report"].pop("configuration",None)
     if sustained:
         for m in sustained["runs"]: m.pop("configuration",None)
-    return {"native_build":info,"cli_version":cli_version,"platform":platform.platform(),
+    return {"native_build":info,"cli_version":cli_version,"aac_exact_fixture_cli_version":aac_cli_version,"platform":platform.platform(),
             "storage":"disposable local workspace; medium/cache uncontrolled",
             "fixtures":results,"sustained":sustained,"lossless_split_exact":True,"lossy_split_counts":split_lossy,"optional_codec":optional,"error_cases":errors,"reopen_after_error":True}
 
@@ -384,6 +391,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--probe",required=True,type=lambda x:str(Path(x).resolve()))
     p.add_argument("--ffmpeg",default="ffmpeg")
+    p.add_argument("--aac-ffmpeg",help="Optional separate CLI for creating exact-timescale AAC fixtures only")
     p.add_argument("--quick",action="store_true")
     p.add_argument("--library-dir",type=Path,help="isolated native probe runtime directory (Linux); not applied to reference CLI")
     p.add_argument("--output",type=Path)
@@ -394,7 +402,7 @@ def main():
         PROBE_ENV["LD_LIBRARY_PATH"]=str(a.library_dir.resolve())+os.pathsep+PROBE_ENV.get("LD_LIBRARY_PATH","")
     with tempfile.TemporaryDirectory(prefix="ct-decoder-") as d:
         root=Path(d);(root/".ct-decoder-fixture").write_text(MARKER)
-        report=run_suite(a.probe,a.ffmpeg,root,a.quick)
+        report=run_suite(a.probe,a.ffmpeg,root,a.quick,a.aac_ffmpeg)
     report["quick"]=a.quick
     if a.output:
         a.output.parent.mkdir(parents=True,exist_ok=True)

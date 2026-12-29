@@ -13,6 +13,25 @@ libvorbis and libopus encoders. Optional independent MP3 comparison uses
 the system mpg123 shared library; other independent comparisons use the
 CLI's libvorbis and libopus decoders. Neither is an engine dependency.
 
+The exact AAC/MP4 fixtures need the MP4 muxer's `-movie_timescale`
+option. Older test hosts (Ubuntu 22.04's FFmpeg 4.4) lack this option.
+After building the pinned libraries, use the same verified archive to
+build a separate minimal test-only encoder if the system CLI lacks it:
+
+```sh
+bash feasibility/decoder/build-aac-fixture-cli.sh build/ffmpeg-aac-fixtures \
+  build/ffmpeg-pinned/ffmpeg.tar.gz
+```
+
+Set `-DCT_DECODER_AAC_FFMPEG="$PWD/build/ffmpeg-aac-fixtures/FFmpeg-n7.1.6/ffmpeg"`
+when configuring CMake, or pass `--aac-ffmpeg` with that executable to
+both quick and extended evaluator runs. The system CLI is still used for
+all other fixture generation and all CLI reference decoding. The separate
+CLI has statically linked FFmpeg components and is not linked into the
+probe or distributed with the engine. The exact AAC frame-count assertions
+and the default-timescale AAC comparison remain unchanged; the report
+records both CLI versions.
+
 ```sh
 bash feasibility/decoder/build-pinned.sh build/ffmpeg-pinned
 export PKG_CONFIG_PATH="$PWD/build/ffmpeg-pinned/install/lib/pkgconfig"
