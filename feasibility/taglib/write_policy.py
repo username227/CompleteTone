@@ -244,7 +244,8 @@ def replacement_edit(path, fd, st, attr, insertion, fault, preserve_mtime, resul
                 result["cleanup_error"] = str(exc)
 
 
-def edit(args, path, values, fault=None, preserve_mtime=False, reserve_space=True, op="set", key=TITLE):
+def edit(args, path, values, fault=None, preserve_mtime=False, reserve_space=True, op="set", key=TITLE,
+         render_plan=None, expected_snapshot=None):
     """Private fixture probe; per-item outcome is truthful even on refusal."""
     fd = None
     result = {"committed": False, "published": False}
@@ -253,11 +254,11 @@ def edit(args, path, values, fault=None, preserve_mtime=False, reserve_space=Tru
         fd, st = open_target(path)
         verify_source(path, fd, st)
         attr = attributes(fd)
-        insertion = plan(args.native, path, op, key, values)
+        insertion = render_plan(path) if render_plan else plan(args.native, path, op, key, values)
         start, replace, new = insertion
         check(start+replace <= st.st_size and max(start+replace, start+len(new))
               <= MAX_TEST_METADATA, "fixture plan out of bounds")
-        result["preview_bytes"] = preview(path, fd, insertion, op, key, values)
+        result["preview_bytes"] = preview(path, fd, insertion, op, key, values, expected_snapshot)
         verify_source(path, fd, st)
         if replace == len(new):
             inplace_edit(path, fd, st, attr, insertion, fault, preserve_mtime, result)

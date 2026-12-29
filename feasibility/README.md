@@ -91,3 +91,10 @@ CI timings do not establish competitive performance, audio-path or device fitnes
 
 For checkpoint 0.11.2, see [TagLib feasibility](taglib/README.md). It is
 opt-in and does not introduce a dependency for the base fixture infrastructure.
+
+### Optional artwork optimization (0.11.3)
+
+The private, fixture-only stb evaluator is disabled by default. Enable
+`CT_FEASIBILITY_ARTWORK=ON` or configure `feasibility/artwork` by itself.
+See [artwork feasibility](artwork/README.md) for pinned dependency,
+qualification and limitations; no mandatory image or audio runtime is added.

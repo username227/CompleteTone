@@ -105,7 +105,7 @@ def plan(native, path, op, key, values):
     return start, replace, data
 
 
-def preview(path, fd, insertion, op, key, values):
+def preview(path, fd, insertion, op, key, values, expected_snapshot=None):
     # Read only the old metadata prefix, then inspect the original/rendered
     # metadata independently. This oracle is fixture-specific, not an engine
     # parser; TagLib is the only source of new serialized metadata.
@@ -128,7 +128,8 @@ def preview(path, fd, insertion, op, key, values):
             return 10 + length
         check(id3_end(prefix) == len(prefix) and id3_end(after) == len(after),
               "ID3 plan is not metadata-only")
-    check(semantic(rendered) == expected(original, path, op, key, list(values)),
+    check(semantic(rendered) == (expected_snapshot(original) if expected_snapshot else
+                                 expected(original, path, op, key, list(values))),
           "rendered metadata loses or changes unrelated data")
     return len(prefix)
 

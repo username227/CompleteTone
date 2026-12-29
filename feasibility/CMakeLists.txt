@@ -74,3 +74,15 @@ if(CT_FEASIBILITY_TAGLIB)
                     --native "$<TARGET_FILE:ct_taglib_native_probe>" ${advanced_flags})
     endif()
 endif()
+
+option(CT_FEASIBILITY_ARTWORK "Build optional standalone artwork optimization experiment" OFF)
+if(CT_FEASIBILITY_ARTWORK)
+    add_subdirectory(artwork)
+    if(BUILD_TESTING AND CT_FEASIBILITY_TAGLIB AND CT_FEASIBILITY_EXPECT_CHECKED_IO AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_test(NAME feasibility_artwork_embedding
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/artwork/embedding.py"
+                --probe "$<TARGET_FILE:ct_artwork_probe>"
+                --native "$<TARGET_FILE:ct_taglib_native_probe>"
+                --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}")
+    endif()
+endif()

@@ -39,7 +39,7 @@ jobs:
       - name: Install test prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3 python3-mutagen ffmpeg pkg-config libutfcpp-dev zlib1g-dev ${{ matrix.package }}
+          sudo apt-get install -y cmake ninja-build python3 python3-mutagen python3-pil ffmpeg pkg-config libutfcpp-dev zlib1g-dev ${{ matrix.package }}
       - name: Build reference TagLib 2.0.2
         run: |
           curl --fail --location --retry 3 https://taglib.org/releases/taglib-2.0.2.tar.gz -o "$RUNNER_TEMP/taglib.tar.gz"
@@ -56,7 +56,7 @@ jobs:
           echo "PKG_CONFIG_PATH=$RUNNER_TEMP/taglib-install/lib/pkgconfig" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$RUNNER_TEMP/taglib-install/lib" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -83,6 +83,19 @@ jobs:
           trap 'if mountpoint -q "$mount_dir"; then sudo umount "$mount_dir"; fi; rmdir "$mount_dir"' EXIT
           sudo mount -t tmpfs -o "size=4M,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$mount_dir"
           python3 feasibility/taglib/write_policy.py --native build/feasibility/ct_taglib_native_probe --output build/feasibility/write-policy-evidence --isolated-full-fs "$mount_dir"
+      - name: Standalone artwork configuration and qualification
+        if: matrix.patches == 'ON'
+        run: |
+          cmake -S feasibility/artwork -B build/artwork-standalone -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          cmake --build build/artwork-standalone --parallel 2
+          ctest --test-dir build/artwork-standalone --output-on-failure
+          ldd build/artwork-standalone/ct_artwork_probe | tee build/artwork-standalone/dependencies.txt
+          ! grep -Ei 'libtag|libav(codec|format|util)|libsw(scale|resample)' build/artwork-standalone/dependencies.txt
+      - name: Artwork quality and refusal evidence
+        run: python3 feasibility/artwork/evaluate.py --probe build/feasibility/artwork/ct_artwork_probe --output build/feasibility/artwork-evidence
+      - name: Embedded artwork integrity evidence
+        if: matrix.patches == 'ON'
+        run: python3 feasibility/artwork/embedding.py --probe build/feasibility/artwork/ct_artwork_probe --native build/feasibility/ct_taglib_native_probe --output build/feasibility/artwork-embedding-evidence
       - uses: actions/upload-artifact@v4
         with:
           name: feasibility-${{ matrix.compiler }}-${{ matrix.variant }}
@@ -93,3 +106,6 @@ jobs:
             build/feasibility/advanced-evidence/
             build/feasibility/io-safety-evidence/
             build/feasibility/write-policy-evidence/
+            build/feasibility/artwork-evidence/
+            build/feasibility/artwork-embedding-evidence/
+            build/artwork-standalone/dependencies.txt

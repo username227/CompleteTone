@@ -1,5 +1,7 @@
 // Checkpoint 0.11.3: targeted native operations, never a production editor.
 #include <taglib/flacfile.h>
+#include <taglib/flacpicture.h>
+#include <taglib/attachedpictureframe.h>
 #include <taglib/xiphcomment.h>
 #include <taglib/mpegfile.h>
 #include <taglib/id3v2tag.h>
@@ -119,6 +121,69 @@ private:
     [[noreturn]] static void unexpected() { throw std::runtime_error("unsupported multi-operation plan"); }
 };
 
+// Fixture-only picture replacement plan. No file writes or optimizer dependency.
+// The caller independently validates the exact selected picture and metadata.
+static void plan_picture(int argc, char** argv) {
+    if (argc != 11) throw std::runtime_error("invalid picture plan arguments");
+    disposable(argv[2], argv[3]);
+    const String desc(argv[4], String::UTF8);
+    const int type = std::stoi(argv[5]);
+    const String mime(argv[6], String::UTF8);
+    const int width = std::stoi(argv[7]), height = std::stoi(argv[8]), depth = std::stoi(argv[9]);
+    if (desc.isEmpty() || type < 0 || type > 20 || width < 1 || width > 4096 ||
+        height < 1 || height > 4096 || (depth != 24 && depth != 32) ||
+        (mime != "image/jpeg" && mime != "image/png"))
+        throw std::runtime_error("invalid picture parameters");
+    disposable(argv[2], argv[10]);
+    std::ifstream input(argv[10], std::ios::binary | std::ios::ate);
+    const auto size = input.tellg();
+    if (!input || size <= 0 || size > 16*1024*1024-4096)
+        throw std::runtime_error("picture size limit");
+    TagLib::ByteVector bytes(static_cast<unsigned int>(size));
+    input.seekg(0);
+    if (!input.read(bytes.data(), size)) throw std::runtime_error("picture read failure");
+    PlanStream stream(argv[3]);
+    const auto ext=fs::path(argv[3]).extension();
+    if (ext == ".flac") {
+        TagLib::FLAC::File f(&stream, false);
+        if (!f.isValid() || f.readOnly() || !f.hasXiphComment() || f.hasID3v1Tag() || f.hasID3v2Tag())
+            throw std::runtime_error("unsupported FLAC for picture plan");
+        TagLib::FLAC::Picture* selected=nullptr;
+        for (auto* p:f.pictureList()) {
+            if (p->description()==desc && int(p->type())==type) {
+                if (selected) throw std::runtime_error("ambiguous picture selection");
+                selected=p;
+            }
+        }
+        if (!selected) throw std::runtime_error("picture not found");
+        selected->setMimeType(mime); selected->setData(bytes);
+        selected->setWidth(width); selected->setHeight(height);
+        selected->setColorDepth(depth); selected->setNumColors(0);
+        if (!f.save()) throw std::runtime_error("FLAC save failed");
+    } else if (ext == ".mp3") {
+        TagLib::MPEG::File f(&stream, false);
+        if (!f.isValid() || f.readOnly() || !f.hasID3v2Tag() || f.hasID3v1Tag() || f.hasAPETag())
+            throw std::runtime_error("unsupported MP3 for picture plan");
+        auto* tag=f.ID3v2Tag();
+        const auto version=tag->header()->majorVersion();
+        if (version!=3 && version!=4) throw std::runtime_error("unsupported ID3 version");
+        TagLib::ID3v2::AttachedPictureFrame* selected=nullptr;
+        for (auto* frame:tag->frameList("APIC")) {
+            auto* p=dynamic_cast<TagLib::ID3v2::AttachedPictureFrame*>(frame);
+            if (p && p->description()==desc && int(p->type())==type) {
+                if (selected) throw std::runtime_error("ambiguous picture selection");
+                selected=p;
+            }
+        }
+        if (!selected) throw std::runtime_error("picture not found");
+        selected->setMimeType(mime); selected->setPicture(bytes);
+        if (!f.save(TagLib::MPEG::File::ID3v2, TagLib::File::StripNone,
+                    version==3?TagLib::ID3v2::v3:TagLib::ID3v2::v4, TagLib::File::DoNotDuplicate))
+            throw std::runtime_error("MP3 save failed");
+    } else throw std::runtime_error("unsupported picture plan format");
+    stream.emit();
+}
+
 static void apply(const char* path) {
     // For fault injection only: use TagLib's original physical insert with
     // the exact serialization plan supplied by the parent process.
@@ -139,6 +204,9 @@ static void apply(const char* path) {
 
 int main(int argc, char** argv) {
     try {
+        if (argc > 1 && std::string(argv[1]) == "--plan-picture") {
+            plan_picture(argc, argv); return 0;
+        }
         if (argc == 4 && std::string(argv[1]) == "--apply") {
             disposable(argv[2], argv[3]);
             apply(argv[3]);
