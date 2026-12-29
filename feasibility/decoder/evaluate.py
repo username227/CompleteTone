@@ -189,7 +189,21 @@ def check_fixture(probe, ff, root, rec, lossy, quick, cli_version, require_nativ
     if not lossy:
         expected=(root/rec["source"]).read_bytes()
         check(fmt==rec["fmt"], f"{tag}: lossless representation changed: {fmt} != {rec['fmt']}")
-        check(meta["source_bits_reported"]==rec["bits"],f"{tag}: incorrect reported source precision")
+        declared_bits=rec["bits"]
+        if rec["encoder"]=="wavpack":
+            # WavPack block header bytes 24..27 store flags; low two
+            # bits encode sample storage width in bytes minus one. Older
+            # FFmpeg fixture encoders can store 24-bit-effective input as
+            # 32-bit WavPack. Check the actual header independently, not
+            # the requested encoder option or the candidate decoder.
+            with (root/tag).open("rb") as f:
+                header=f.read(32)
+            check(len(header)==32 and header[:4]==b"wvpk","invalid WavPack fixture header")
+            declared_bits=((int.from_bytes(header[24:28],"little")&3)+1)*8
+            check(declared_bits>=rec["bits"],"WavPack fixture lost declared precision")
+        check(meta["source_bits_reported"]==declared_bits,
+              f"{tag}: reported source precision {meta['source_bits_reported']} != encoded {declared_bits}")
+        result["encoded_source_bits"]=declared_bits
         check(data==expected, f"{tag}: lossless PCM differs from independent source")
         check(meta["frames"]==rec["frames"], f"{tag}: incorrect sample count")
         result["exact_source_pcm"]=True

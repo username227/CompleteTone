@@ -2,6 +2,7 @@
 # Native configure/Make build; no implicit downloads by an opted-out module.
 set -euo pipefail
 if [[ $# != 1 && $# != 2 ]]; then echo "usage: $0 NEW_BUILD_DIRECTORY [verified archive]" >&2; exit 2; fi
+mkdir -p "$(dirname "$1")"
 mkdir "$1"
 root=$(realpath "$1")
 archive="$root/ffmpeg.tar.gz"
