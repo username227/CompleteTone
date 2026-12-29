@@ -1,0 +1,1817 @@
+{
+  "schema_version": 1,
+  "storage": "Executor temporary local filesystem; physical device unknown",
+  "revision": "80696f1 + checkpoint 0.11.4 working tree",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_sqlite_version": "3.55.0",
+  "cpu_count": 9,
+  "method": "synthetic deterministic records; FULL synchronous; no OS cache flush; fresh DB per configuration; first prepared query then warm repetitions; integrity gates not ms thresholds",
+  "experiments": [
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 10000,
+        "batch_size": 500,
+        "mode": "wal",
+        "indexed": true,
+        "import_ms": 290.612,
+        "user_data_ms": 28.3463,
+        "root1": {
+          "run": 1,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 10,
+          "elapsed_ms": 142.127,
+          "observed_wal_peak_bytes": 4284832
+        },
+        "root2": {
+          "run": 2,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 10,
+          "elapsed_ms": 148.468,
+          "observed_wal_peak_bytes": 5302472
+        },
+        "database_bytes": 7499776,
+        "wal_bytes": 0,
+        "page_count": 1831,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8327680,
+        "sqlite_connection_cache_bytes": 7982792,
+        "cpu_seconds": 0.431495,
+        "peak_rss_bytes": 12857344
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.042194,
+            "median_ms": 0.00672,
+            "max_ms": 0.032509,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 19,
+            "hash": "2686996759818210496",
+            "first_ms": 1.01722,
+            "median_ms": 0.539965,
+            "max_ms": 0.68896,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 50,
+            "hash": "738417268595521165",
+            "first_ms": 0.066901,
+            "median_ms": 0.012078,
+            "max_ms": 0.015313,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 7.81472,
+            "median_ms": 0.921852,
+            "max_ms": 1.09837,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 0.155414,
+            "median_ms": 0.037106,
+            "max_ms": 0.04595,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "16019978106337967592",
+            "first_ms": 0.041793,
+            "median_ms": 0.009664,
+            "max_ms": 0.010225,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.050817,
+            "median_ms": 0.001603,
+            "max_ms": 0.002163,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 333,
+            "hash": "12820064645274001770",
+            "first_ms": 0.169837,
+            "median_ms": 0.035574,
+            "max_ms": 0.052289,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 1034,
+            "hash": "5851267716780104641",
+            "first_ms": 2.35831,
+            "median_ms": 0.835232,
+            "max_ms": 0.879699,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 1004,
+            "hash": "14973292893242744642",
+            "first_ms": 0.531893,
+            "median_ms": 0.5363,
+            "max_ms": 0.578544,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "13066757525618588357",
+            "first_ms": 2.47479,
+            "median_ms": 1.30479,
+            "max_ms": 1.3801,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.135174,
+            "median_ms": 0.045839,
+            "max_ms": 0.047041,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 10000,
+            "hash": "15115147350813608997",
+            "first_ms": 2.08726,
+            "median_ms": 1.31809,
+            "max_ms": 1.34828,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 3.00553,
+        "batch_title_restore_ms": 2.0266,
+        "batch_custom_update_ms": 4.7539,
+        "database_bytes": 7544832,
+        "wal_bytes": 0,
+        "page_count": 1842,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 8375472,
+        "sqlite_connection_cache_bytes": 8030664,
+        "cpu_seconds": 0.171736,
+        "peak_rss_bytes": 11878400
+      },
+      "validated_counts": {
+        "track": 10000,
+        "tag": 87268,
+        "album_context": 11000,
+        "artwork_ref": 11000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 10000,
+        "preference": 500
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 40000,
+        "batch_size": 500,
+        "mode": "wal",
+        "indexed": true,
+        "import_ms": 1189.12,
+        "user_data_ms": 47.1377,
+        "root1": {
+          "run": 1,
+          "visited": 20000,
+          "parsed": 20000,
+          "skipped": 0,
+          "batches": 40,
+          "elapsed_ms": 578.048,
+          "observed_wal_peak_bytes": 6114112
+        },
+        "root2": {
+          "run": 2,
+          "visited": 20000,
+          "parsed": 20000,
+          "skipped": 0,
+          "batches": 40,
+          "elapsed_ms": 611.046,
+          "observed_wal_peak_bytes": 8079352
+        },
+        "database_bytes": 28651520,
+        "wal_bytes": 0,
+        "page_count": 6995,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8982880,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 1.72093,
+        "peak_rss_bytes": 13611008
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.043475,
+            "median_ms": 0.006721,
+            "max_ms": 0.007521,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 76,
+            "hash": "11129660728268894143",
+            "first_ms": 6.05246,
+            "median_ms": 2.32686,
+            "max_ms": 2.55839,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 200,
+            "hash": "10341928004176291279",
+            "first_ms": 0.309828,
+            "median_ms": 0.068643,
+            "max_ms": 0.096796,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 35,
+            "hash": "2160012748758209379",
+            "first_ms": 26.3503,
+            "median_ms": 9.23944,
+            "max_ms": 10.0124,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 35,
+            "hash": "2160012748758209379",
+            "first_ms": 1.09351,
+            "median_ms": 0.261415,
+            "max_ms": 0.352622,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "9663048171560447741",
+            "first_ms": 0.033701,
+            "median_ms": 0.009765,
+            "max_ms": 0.069825,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.017927,
+            "median_ms": 0.001663,
+            "max_ms": 0.002194,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 1333,
+            "hash": "3690125692937146728",
+            "first_ms": 0.334656,
+            "median_ms": 0.141574,
+            "max_ms": 0.216638,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 4034,
+            "hash": "10382643009879654015",
+            "first_ms": 4.24501,
+            "median_ms": 3.30599,
+            "max_ms": 3.44253,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 4004,
+            "hash": "13470027796778058878",
+            "first_ms": 2.31139,
+            "median_ms": 2.48542,
+            "max_ms": 5.15094,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "15819212769668436235",
+            "first_ms": 1.86536,
+            "median_ms": 1.30711,
+            "max_ms": 1.91137,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.060521,
+            "median_ms": 0.043196,
+            "max_ms": 0.058388,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 40000,
+            "hash": "15048829501502900005",
+            "first_ms": 5.89722,
+            "median_ms": 5.66448,
+            "max_ms": 6.84933,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 3.3265,
+        "batch_title_restore_ms": 2.37801,
+        "batch_custom_update_ms": 6.76388,
+        "database_bytes": 28696576,
+        "wal_bytes": 0,
+        "page_count": 7006,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 9026144,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 0.633594,
+        "peak_rss_bytes": 12484608
+      },
+      "validated_counts": {
+        "track": 40000,
+        "tag": 349076,
+        "album_context": 44000,
+        "artwork_ref": 44000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 40000,
+        "preference": 2000
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 100000,
+        "batch_size": 500,
+        "mode": "wal",
+        "indexed": true,
+        "import_ms": 3382.1,
+        "user_data_ms": 121.149,
+        "root1": {
+          "run": 1,
+          "visited": 50000,
+          "parsed": 50000,
+          "skipped": 0,
+          "batches": 100,
+          "elapsed_ms": 1469.73,
+          "observed_wal_peak_bytes": 8314192
+        },
+        "root2": {
+          "run": 2,
+          "visited": 50000,
+          "parsed": 50000,
+          "skipped": 0,
+          "batches": 100,
+          "elapsed_ms": 1912.35,
+          "observed_wal_peak_bytes": 8314192
+        },
+        "database_bytes": 72695808,
+        "wal_bytes": 0,
+        "page_count": 17748,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8982880,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 4.64493,
+        "peak_rss_bytes": 13574144
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.057306,
+            "median_ms": 0.00688,
+            "max_ms": 0.007812,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 280,
+            "hash": "11080174093371322324",
+            "first_ms": 19.6351,
+            "median_ms": 5.91544,
+            "max_ms": 6.48942,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 500,
+            "hash": "2306021742568250445",
+            "first_ms": 0.372913,
+            "median_ms": 0.142696,
+            "max_ms": 0.217999,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 88,
+            "hash": "15536291486845112514",
+            "first_ms": 31.6067,
+            "median_ms": 23.9514,
+            "max_ms": 26.2441,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 88,
+            "hash": "15536291486845112514",
+            "first_ms": 2.74022,
+            "median_ms": 2.08556,
+            "max_ms": 2.53273,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "9663048171560447741",
+            "first_ms": 0.027842,
+            "median_ms": 0.009925,
+            "max_ms": 0.010335,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.012809,
+            "median_ms": 0.001682,
+            "max_ms": 0.002103,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 3333,
+            "hash": "18045643857667617924",
+            "first_ms": 0.519535,
+            "median_ms": 0.368867,
+            "max_ms": 0.416749,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 10034,
+            "hash": "5658478762823705931",
+            "first_ms": 9.29759,
+            "median_ms": 8.48222,
+            "max_ms": 8.66502,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 10004,
+            "hash": "3861864979370573046",
+            "first_ms": 5.44646,
+            "median_ms": 5.29746,
+            "max_ms": 7.34908,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "15819212769668436235",
+            "first_ms": 2.07551,
+            "median_ms": 1.30609,
+            "max_ms": 1.3748,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.05932,
+            "median_ms": 0.043526,
+            "max_ms": 0.061853,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 100000,
+            "hash": "3859720869654314277",
+            "first_ms": 14.5304,
+            "median_ms": 13.9448,
+            "max_ms": 13.9787,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 2.77582,
+        "batch_title_restore_ms": 1.90116,
+        "batch_custom_update_ms": 2.67198,
+        "database_bytes": 72740864,
+        "wal_bytes": 0,
+        "page_count": 17759,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 9030824,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 1.48406,
+        "peak_rss_bytes": 12476416
+      },
+      "validated_counts": {
+        "track": 100000,
+        "tag": 872688,
+        "album_context": 110000,
+        "artwork_ref": 110000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 100000,
+        "preference": 5000
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 250000,
+        "batch_size": 500,
+        "mode": "wal",
+        "indexed": true,
+        "import_ms": 8628.22,
+        "user_data_ms": 234.954,
+        "root1": {
+          "run": 1,
+          "visited": 125000,
+          "parsed": 125000,
+          "skipped": 0,
+          "batches": 250,
+          "elapsed_ms": 4177.93,
+          "observed_wal_peak_bytes": 8314192
+        },
+        "root2": {
+          "run": 2,
+          "visited": 125000,
+          "parsed": 125000,
+          "skipped": 0,
+          "batches": 250,
+          "elapsed_ms": 4450.28,
+          "observed_wal_peak_bytes": 8314192
+        },
+        "database_bytes": 183427072,
+        "wal_bytes": 0,
+        "page_count": 44782,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8982880,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 11.7151,
+        "peak_rss_bytes": 13598720
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.058808,
+            "median_ms": 0.00668,
+            "max_ms": 0.007822,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 655,
+            "hash": "13461481962434511417",
+            "first_ms": 42.9023,
+            "median_ms": 18.9351,
+            "max_ms": 23.7955,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 1250,
+            "hash": "1403727863879198266",
+            "first_ms": 1.87262,
+            "median_ms": 0.457661,
+            "max_ms": 0.56987,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 219,
+            "hash": "6491250299936746325",
+            "first_ms": 78.5209,
+            "median_ms": 67.6911,
+            "max_ms": 71.2498,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 219,
+            "hash": "6491250299936746325",
+            "first_ms": 7.44118,
+            "median_ms": 6.47605,
+            "max_ms": 6.74804,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "9663048171560447741",
+            "first_ms": 0.030856,
+            "median_ms": 0.009624,
+            "max_ms": 0.010356,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.014131,
+            "median_ms": 0.001683,
+            "max_ms": 0.002134,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 8333,
+            "hash": "16205312033690068546",
+            "first_ms": 2.00956,
+            "median_ms": 1.02253,
+            "max_ms": 1.33692,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 25034,
+            "hash": "9213098961131203305",
+            "first_ms": 24.2631,
+            "median_ms": 24.5753,
+            "max_ms": 26.1999,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 25004,
+            "hash": "9936247381242702761",
+            "first_ms": 17.1387,
+            "median_ms": 18.1165,
+            "max_ms": 18.1924,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "15819212769668436235",
+            "first_ms": 1.81644,
+            "median_ms": 1.29476,
+            "max_ms": 1.32257,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.057907,
+            "median_ms": 0.042625,
+            "max_ms": 0.042955,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 250000,
+            "hash": "15679215894405342245",
+            "first_ms": 39.8121,
+            "median_ms": 36.005,
+            "max_ms": 43.8392,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 2.27873,
+        "batch_title_restore_ms": 1.953,
+        "batch_custom_update_ms": 5.87868,
+        "database_bytes": 183472128,
+        "wal_bytes": 0,
+        "page_count": 44793,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 9026144,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 3.80622,
+        "peak_rss_bytes": 12505088
+      },
+      "validated_counts": {
+        "track": 250000,
+        "tag": 2181723,
+        "album_context": 275000,
+        "artwork_ref": 275000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 250000,
+        "preference": 12500
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 40000,
+        "batch_size": 500,
+        "mode": "wal",
+        "indexed": false,
+        "import_ms": 470.052,
+        "user_data_ms": 29.3581,
+        "root1": {
+          "run": 1,
+          "visited": 20000,
+          "parsed": 20000,
+          "skipped": 0,
+          "batches": 40,
+          "elapsed_ms": 232.942,
+          "observed_wal_peak_bytes": 4363112
+        },
+        "root2": {
+          "run": 2,
+          "visited": 20000,
+          "parsed": 20000,
+          "skipped": 0,
+          "batches": 40,
+          "elapsed_ms": 237.098,
+          "observed_wal_peak_bytes": 4363112
+        },
+        "database_bytes": 16617472,
+        "wal_bytes": 0,
+        "page_count": 4057,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8977184,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 0.652188,
+        "peak_rss_bytes": 13455360
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 11.5366,
+            "median_ms": 2.25212,
+            "max_ms": 2.781,
+            "plan": [
+              "SCAN track",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "title_substring": {
+            "rows": 76,
+            "hash": "11129660728268894143",
+            "first_ms": 2.66425,
+            "median_ms": 2.65018,
+            "max_ms": 2.93937,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 200,
+            "hash": "10341928004176291279",
+            "first_ms": 32.1796,
+            "median_ms": 13.7658,
+            "max_ms": 14.9643,
+            "plan": [
+              "SCAN a",
+              "SEARCH t USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "USE TEMP B-TREE FOR DISTINCT"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 35,
+            "hash": "2160012748758209379",
+            "first_ms": 19.4871,
+            "median_ms": 17.3163,
+            "max_ms": 21.1449,
+            "plan": [
+              "SCAN a",
+              "SEARCH g USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "USE TEMP B-TREE FOR DISTINCT"
+            ]
+          },
+          "compound": {
+            "rows": 35,
+            "hash": "2160012748758209379",
+            "first_ms": 12.5467,
+            "median_ms": 13.8058,
+            "max_ms": 15.2095,
+            "plan": [
+              "SCAN a",
+              "SEARCH c USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "USE TEMP B-TREE FOR DISTINCT"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "9663048171560447741",
+            "first_ms": 14.7586,
+            "median_ms": 11.5601,
+            "max_ms": 16.6476,
+            "plan": [
+              "SCAN tag",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 2.11689,
+            "median_ms": 1.55864,
+            "max_ms": 2.17389,
+            "plan": [
+              "SCAN album_context",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "secondary_album": {
+            "rows": 1333,
+            "hash": "3690125692937146728",
+            "first_ms": 2.61143,
+            "median_ms": 1.51392,
+            "max_ms": 1.88218,
+            "plan": [
+              "SCAN album_context"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 4034,
+            "hash": "10382643009879654015",
+            "first_ms": 16.7651,
+            "median_ms": 12.9189,
+            "max_ms": 15.6433,
+            "plan": [
+              "SCAN album_context",
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 4004,
+            "hash": "13470027796778058878",
+            "first_ms": 7.89009,
+            "median_ms": 8.90282,
+            "max_ms": 14.151,
+            "plan": [
+              "SCAN album_context",
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "15819212769668436235",
+            "first_ms": 2.78313,
+            "median_ms": 1.32681,
+            "max_ms": 4.1638,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.09294,
+            "median_ms": 0.042895,
+            "max_ms": 0.043866,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 40000,
+            "hash": "15048829501502900005",
+            "first_ms": 10.4145,
+            "median_ms": 8.61478,
+            "max_ms": 12.642,
+            "plan": [
+              "SCAN history",
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          }
+        },
+        "batch_title_update_ms": 1.10158,
+        "batch_title_restore_ms": 0.722732,
+        "batch_custom_update_ms": 2.02385,
+        "database_bytes": 16637952,
+        "wal_bytes": 0,
+        "page_count": 4062,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 10837008,
+        "sqlite_connection_cache_bytes": 8635592,
+        "cpu_seconds": 0.973092,
+        "peak_rss_bytes": 14241792
+      },
+      "validated_counts": {
+        "track": 40000,
+        "tag": 349076,
+        "album_context": 44000,
+        "artwork_ref": 44000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 40000,
+        "preference": 2000
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 10000,
+        "batch_size": 500,
+        "mode": "delete",
+        "indexed": true,
+        "import_ms": 254.09,
+        "user_data_ms": 23.9761,
+        "root1": {
+          "run": 1,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 10,
+          "elapsed_ms": 118.776,
+          "observed_wal_peak_bytes": 0
+        },
+        "root2": {
+          "run": 2,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 10,
+          "elapsed_ms": 135.298,
+          "observed_wal_peak_bytes": 0
+        },
+        "database_bytes": 7499776,
+        "wal_bytes": 0,
+        "page_count": 1831,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8327184,
+        "sqlite_connection_cache_bytes": 7982800,
+        "cpu_seconds": 0.38602,
+        "peak_rss_bytes": 12812288
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.048664,
+            "median_ms": 0.008794,
+            "max_ms": 0.010626,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 19,
+            "hash": "2686996759818210496",
+            "first_ms": 1.15929,
+            "median_ms": 0.599615,
+            "max_ms": 0.669891,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 50,
+            "hash": "738417268595521165",
+            "first_ms": 0.066361,
+            "median_ms": 0.014722,
+            "max_ms": 0.017797,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 2.31373,
+            "median_ms": 1.02459,
+            "max_ms": 1.25962,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 0.11296,
+            "median_ms": 0.040882,
+            "max_ms": 0.055374,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "16019978106337967592",
+            "first_ms": 0.030906,
+            "median_ms": 0.012008,
+            "max_ms": 0.012669,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.017837,
+            "median_ms": 0.003345,
+            "max_ms": 0.056065,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 333,
+            "hash": "12820064645274001770",
+            "first_ms": 0.063235,
+            "median_ms": 0.036726,
+            "max_ms": 0.040942,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 1034,
+            "hash": "5851267716780104641",
+            "first_ms": 1.25784,
+            "median_ms": 0.907791,
+            "max_ms": 1.06081,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 1004,
+            "hash": "14973292893242744642",
+            "first_ms": 0.507236,
+            "median_ms": 0.60875,
+            "max_ms": 0.663972,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "13066757525618588357",
+            "first_ms": 1.83888,
+            "median_ms": 1.26587,
+            "max_ms": 1.4154,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.089976,
+            "median_ms": 0.045068,
+            "max_ms": 0.058137,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 10000,
+            "hash": "15115147350813608997",
+            "first_ms": 1.56715,
+            "median_ms": 1.42528,
+            "max_ms": 1.71645,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 1.79029,
+        "batch_title_restore_ms": 1.42443,
+        "batch_custom_update_ms": 2.11022,
+        "database_bytes": 7544832,
+        "wal_bytes": 0,
+        "page_count": 1842,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 8374976,
+        "sqlite_connection_cache_bytes": 8030672,
+        "cpu_seconds": 0.147277,
+        "peak_rss_bytes": 11866112
+      },
+      "validated_counts": {
+        "track": 10000,
+        "tag": 87268,
+        "album_context": 11000,
+        "artwork_ref": 11000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 10000,
+        "preference": 500
+      }
+    },
+    {
+      "population": {
+        "sqlite_version": "3.55.0",
+        "sqlite_source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+        "threadsafe": 1,
+        "compile_options": [
+          "ATOMIC_INTRINSICS=1",
+          "COMPILER=gcc-14.2.0",
+          "DEFAULT_AUTOVACUUM",
+          "DEFAULT_CACHE_SIZE=-2000",
+          "DEFAULT_FILE_FORMAT=4",
+          "DEFAULT_FOREIGN_KEYS",
+          "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+          "DEFAULT_MMAP_SIZE=0",
+          "DEFAULT_PAGE_SIZE=4096",
+          "DEFAULT_PCACHE_INITSZ=20",
+          "DEFAULT_RECURSIVE_TRIGGERS",
+          "DEFAULT_SECTOR_SIZE=4096",
+          "DEFAULT_SYNCHRONOUS=2",
+          "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+          "DEFAULT_WAL_SYNCHRONOUS=2",
+          "DEFAULT_WORKER_THREADS=0",
+          "DIRECT_OVERFLOW_READ",
+          "DQS=0",
+          "MALLOC_SOFT_LIMIT=1024",
+          "MAX_ATTACHED=10",
+          "MAX_COLUMN=2000",
+          "MAX_COMPOUND_SELECT=500",
+          "MAX_DEFAULT_PAGE_SIZE=8192",
+          "MAX_EXPR_DEPTH=1000",
+          "MAX_FUNCTION_ARG=1000",
+          "MAX_LENGTH=1000000000",
+          "MAX_LIKE_PATTERN_LENGTH=50000",
+          "MAX_MMAP_SIZE=0x1000000000",
+          "MAX_PAGE_COUNT=0xfffffffe",
+          "MAX_PAGE_SIZE=65536",
+          "MAX_SCHEMA=10000000",
+          "MAX_SQL_LENGTH=1000000000",
+          "MAX_TRIGGER_DEPTH=1000",
+          "MAX_VARIABLE_NUMBER=32766",
+          "MAX_VDBE_OP=250000000",
+          "MAX_WORKER_THREADS=8",
+          "MUTEX_PTHREADS",
+          "OMIT_LOAD_EXTENSION",
+          "SYSTEM_MALLOC",
+          "TEMP_STORE=1",
+          "THREADSAFE=1"
+        ],
+        "tracks": 10000,
+        "batch_size": 100,
+        "mode": "wal",
+        "indexed": true,
+        "import_ms": 264.728,
+        "user_data_ms": 25.0198,
+        "root1": {
+          "run": 1,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 50,
+          "elapsed_ms": 118.574,
+          "observed_wal_peak_bytes": 4812192
+        },
+        "root2": {
+          "run": 2,
+          "visited": 5000,
+          "parsed": 5000,
+          "skipped": 0,
+          "batches": 50,
+          "elapsed_ms": 146.139,
+          "observed_wal_peak_bytes": 4981112
+        },
+        "database_bytes": 7499776,
+        "wal_bytes": 0,
+        "page_count": 1831,
+        "page_size": 4096,
+        "freelist_pages": 0,
+        "sqlite_memory_peak_bytes": 8327680,
+        "sqlite_connection_cache_bytes": 7982792,
+        "cpu_seconds": 0.392582,
+        "peak_rss_bytes": 12804096
+      },
+      "benchmark": {
+        "queries": {
+          "title_prefix": {
+            "rows": 100,
+            "hash": "2497270604691253093",
+            "first_ms": 0.078979,
+            "median_ms": 0.00662,
+            "max_ms": 0.007501,
+            "plan": [
+              "SEARCH track USING COVERING INDEX track_title (title>? AND title<?)"
+            ]
+          },
+          "title_substring": {
+            "rows": 19,
+            "hash": "2686996759818210496",
+            "first_ms": 1.06465,
+            "median_ms": 0.54316,
+            "max_ms": 0.646226,
+            "plan": [
+              "SCAN track"
+            ]
+          },
+          "artist": {
+            "rows": 50,
+            "hash": "738417268595521165",
+            "first_ms": 0.061303,
+            "median_ms": 0.011046,
+            "max_ms": 0.015293,
+            "plan": [
+              "SEARCH t USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "compound_genre_first": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 2.22291,
+            "median_ms": 0.922263,
+            "max_ms": 1.08886,
+            "plan": [
+              "SEARCH g USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH c EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "compound": {
+            "rows": 9,
+            "hash": "15599125008188765787",
+            "first_ms": 0.11252,
+            "median_ms": 0.03324,
+            "max_ms": 0.040902,
+            "plan": [
+              "SEARCH c USING COVERING INDEX tag_raw_lookup (field_id=? AND raw=?)",
+              "SEARCH g EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)",
+              "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)",
+              "SEARCH p EXISTS USING PRIMARY KEY (track_id=? AND field_id=?)"
+            ]
+          },
+          "numeric_sort": {
+            "rows": 200,
+            "hash": "16019978106337967592",
+            "first_ms": 0.025148,
+            "median_ms": 0.010466,
+            "max_ms": 0.010797,
+            "plan": [
+              "SEARCH tag USING COVERING INDEX tag_num_lookup (field_id=? AND num>?)"
+            ]
+          },
+          "album_members": {
+            "rows": 10,
+            "hash": "10958519967827880644",
+            "first_ms": 0.017036,
+            "median_ms": 0.001612,
+            "max_ms": 0.002043,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=? AND album_artist=? AND year=?)"
+            ]
+          },
+          "secondary_album": {
+            "rows": 333,
+            "hash": "12820064645274001770",
+            "first_ms": 0.059981,
+            "median_ms": 0.035564,
+            "max_ms": 0.056075,
+            "plan": [
+              "SEARCH album_context USING COVERING INDEX album_lookup (name=?)",
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          },
+          "album_group_counts": {
+            "rows": 1034,
+            "hash": "5851267716780104641",
+            "first_ms": 1.06317,
+            "median_ms": 0.842732,
+            "max_ms": 1.07412,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "album_name_counts": {
+            "rows": 1004,
+            "hash": "14973292893242744642",
+            "first_ms": 0.502789,
+            "median_ms": 0.53,
+            "max_ms": 0.564273,
+            "plan": [
+              "SCAN album_context USING COVERING INDEX album_lookup"
+            ]
+          },
+          "queue_restore": {
+            "rows": 20000,
+            "hash": "13066757525618588357",
+            "first_ms": 1.66549,
+            "median_ms": 1.34881,
+            "max_ms": 1.45355,
+            "plan": [
+              "SEARCH q USING PRIMARY KEY (queue_id=?)",
+              "SEARCH t USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          },
+          "playlist": {
+            "rows": 1000,
+            "hash": "140939808694417964",
+            "first_ms": 0.076165,
+            "median_ms": 0.042885,
+            "max_ms": 0.081443,
+            "plan": [
+              "SEARCH playlist_item USING PRIMARY KEY (playlist_id=?)"
+            ]
+          },
+          "history_counts": {
+            "rows": 10000,
+            "hash": "15115147350813608997",
+            "first_ms": 1.69802,
+            "median_ms": 1.33084,
+            "max_ms": 1.49029,
+            "plan": [
+              "SCAN history USING COVERING INDEX history_track"
+            ]
+          }
+        },
+        "batch_title_update_ms": 1.73254,
+        "batch_title_restore_ms": 1.6427,
+        "batch_custom_update_ms": 2.53089,
+        "database_bytes": 7544832,
+        "wal_bytes": 0,
+        "page_count": 1842,
+        "page_size": 4096,
+        "freelist_pages": 4,
+        "sqlite_memory_peak_bytes": 8375472,
+        "sqlite_connection_cache_bytes": 8030664,
+        "cpu_seconds": 0.155692,
+        "peak_rss_bytes": 11841536
+      },
+      "validated_counts": {
+        "track": 10000,
+        "tag": 87268,
+        "album_context": 11000,
+        "artwork_ref": 11000,
+        "queue_item": 20000,
+        "playlist_item": 1000,
+        "history": 10000,
+        "preference": 500
+      }
+    }
+  ],
+  "recovery": {
+    "kill_before_commit": true,
+    "committed_records_visible": 25,
+    "writer_busy_reported": true,
+    "resume_with_changed_new_removed_forced": {
+      "run": 2,
+      "visited": 100,
+      "parsed": 78,
+      "skipped": 22,
+      "batches": 4,
+      "elapsed_ms": 1.56387,
+      "observed_wal_peak_bytes": 346112
+    },
+    "failed_enumeration_preserved_records": true,
+    "snapshot_consistency": true,
+    "independent_history_write": true,
+    "kill_after_commit": true,
+    "second_resume": {
+      "run": 6,
+      "visited": 100,
+      "parsed": 0,
+      "skipped": 100,
+      "batches": 4,
+      "elapsed_ms": 0.433985,
+      "observed_wal_peak_bytes": 642752
+    },
+    "writer_gate_startup_to_commit_ms": 2.096004999998513,
+    "integrity_after_kills": true
+  },
+  "contracts": {
+    "contracts": true,
+    "queue_reordering": true,
+    "occurrences_preserved": true,
+    "migration": true
+  },
+  "page_limit_and_rollback": {
+    "database_page_limit_sqlite_full": true,
+    "partial_transaction_rolled_back": true,
+    "rollback_journal_reader_blocks_commit": true,
+    "integrity": true
+  },
+  "concurrency": {
+    "starting_tracks": 40000,
+    "reader_operations": 40,
+    "writer_operations": 20,
+    "reader_operations_observed_while_scan_alive": 7,
+    "writer_operations_observed_while_scan_alive": 3,
+    "reader_median_ms": 1.1068510000313836,
+    "reader_max_ms": 2.1837369999957446,
+    "writer_median_ms": 0.017156000012619188,
+    "writer_max_ms": 104.05607500001679,
+    "scan": {
+      "run": 3,
+      "visited": 28000,
+      "parsed": 8000,
+      "skipped": 20000,
+      "batches": 112,
+      "elapsed_ms": 365.099,
+      "observed_wal_peak_bytes": 10168192
+    },
+    "integrity": true
+  }
+}

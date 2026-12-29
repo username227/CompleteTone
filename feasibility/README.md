@@ -98,3 +98,10 @@ The private, fixture-only stb evaluator is disabled by default. Enable
 `CT_FEASIBILITY_ARTWORK=ON` or configure `feasibility/artwork` by itself.
 See [artwork feasibility](artwork/README.md) for pinned dependency,
 qualification and limitations; no mandatory image or audio runtime is added.
+
+### Optional SQLite database feasibility (0.11.4)
+
+Enable `CT_FEASIBILITY_SQLITE=ON` or configure `feasibility/sqlite` independently.
+The pinned static amalgamation uses synthetic records only; the experiment is
+not the production Library. See [SQLite feasibility](sqlite/README.md) for
+reproduction, recovery checks, and the optional DuckDB comparison.

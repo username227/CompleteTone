@@ -1,0 +1,221 @@
+{
+  "duckdb_version": "1.4.4",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "method": "one DuckDB thread, identical query semantics and results, Python row materialization for both; SQLite full indexed native fixture, DuckDB columnar tables and selected simple indexes; different durability/schema coverage; excludes import/write/Android comparison; cache uncontrolled",
+  "experiments": [
+    {
+      "tracks": 40000,
+      "sqlite_runtime": "3.55.0",
+      "sqlite_native_fixture_version": "3.55.0",
+      "sqlite_ms": {
+        "title_prefix": {
+          "first_ms": 0.7047640000337196,
+          "median_ms": 0.0326690000065355,
+          "max_ms": 0.03979999996772676,
+          "rows": 100
+        },
+        "title_substring": {
+          "first_ms": 3.772647000005236,
+          "median_ms": 4.650423000043702,
+          "max_ms": 6.8769039999097,
+          "rows": 76
+        },
+        "artist": {
+          "first_ms": 0.42290800001865136,
+          "median_ms": 0.16614000003301044,
+          "max_ms": 0.35099000001537206,
+          "rows": 200
+        },
+        "compound": {
+          "first_ms": 1.7376440000589355,
+          "median_ms": 0.7244140000466359,
+          "max_ms": 1.731824999978926,
+          "rows": 35
+        },
+        "numeric_sort": {
+          "first_ms": 0.11865900000884722,
+          "median_ms": 0.049133999937112094,
+          "max_ms": 0.10335700005725812,
+          "rows": 200
+        },
+        "album_group_counts": {
+          "first_ms": 6.6976539999359375,
+          "median_ms": 4.631914000015058,
+          "max_ms": 4.9120670000775135,
+          "rows": 4034
+        },
+        "queue_restore": {
+          "first_ms": 6.547778000026483,
+          "median_ms": 5.8978069999966465,
+          "max_ms": 6.6638819999980115,
+          "rows": 20000
+        },
+        "history_counts": {
+          "first_ms": 14.254035000021759,
+          "median_ms": 12.552424999967116,
+          "max_ms": 19.430620999969506,
+          "rows": 40000
+        }
+      },
+      "duckdb_ms": {
+        "title_prefix": {
+          "first_ms": 3.7035330000207978,
+          "median_ms": 1.42934799998784,
+          "max_ms": 2.5289690000818155,
+          "rows": 100
+        },
+        "title_substring": {
+          "first_ms": 1.748379999980898,
+          "median_ms": 1.623171000005641,
+          "max_ms": 1.6350590000229204,
+          "rows": 76
+        },
+        "artist": {
+          "first_ms": 5.381164999903376,
+          "median_ms": 5.119339999964723,
+          "max_ms": 11.663472000009278,
+          "rows": 200
+        },
+        "compound": {
+          "first_ms": 11.818647000040983,
+          "median_ms": 12.080222000008689,
+          "max_ms": 17.694713999958367,
+          "rows": 35
+        },
+        "numeric_sort": {
+          "first_ms": 2.513114999942445,
+          "median_ms": 2.34617299997808,
+          "max_ms": 2.512994999960938,
+          "rows": 200
+        },
+        "album_group_counts": {
+          "first_ms": 3.945868999949198,
+          "median_ms": 4.349477999994633,
+          "max_ms": 4.824675999998362,
+          "rows": 4034
+        },
+        "queue_restore": {
+          "first_ms": 4.804144999980053,
+          "median_ms": 6.092989999956444,
+          "max_ms": 6.603632000064863,
+          "rows": 20000
+        },
+        "history_counts": {
+          "first_ms": 11.910805999946206,
+          "median_ms": 10.682090000045719,
+          "max_ms": 29.89933900005326,
+          "rows": 40000
+        }
+      },
+      "sqlite_fixture_bytes": 28651520,
+      "duckdb_subset_bytes": 16003072
+    },
+    {
+      "tracks": 100000,
+      "sqlite_runtime": "3.55.0",
+      "sqlite_native_fixture_version": "3.55.0",
+      "sqlite_ms": {
+        "title_prefix": {
+          "first_ms": 0.17994199993154325,
+          "median_ms": 0.03370100000665843,
+          "max_ms": 0.03541400008089113,
+          "rows": 100
+        },
+        "title_substring": {
+          "first_ms": 7.534457000019756,
+          "median_ms": 7.249117000014849,
+          "max_ms": 10.239641999987725,
+          "rows": 280
+        },
+        "artist": {
+          "first_ms": 1.2290360000406508,
+          "median_ms": 0.5239810000148282,
+          "max_ms": 0.5752890000394473,
+          "rows": 500
+        },
+        "compound": {
+          "first_ms": 2.7477899999439614,
+          "median_ms": 1.8430730000318363,
+          "max_ms": 2.2606229999837524,
+          "rows": 88
+        },
+        "numeric_sort": {
+          "first_ms": 0.14094300001943338,
+          "median_ms": 0.04715099998975347,
+          "max_ms": 0.05283999996663624,
+          "rows": 200
+        },
+        "album_group_counts": {
+          "first_ms": 11.513004999983423,
+          "median_ms": 12.327304999985245,
+          "max_ms": 13.065659000062624,
+          "rows": 10034
+        },
+        "queue_restore": {
+          "first_ms": 6.239501999971253,
+          "median_ms": 6.120783000028496,
+          "max_ms": 6.481066999981522,
+          "rows": 20000
+        },
+        "history_counts": {
+          "first_ms": 33.2245109999576,
+          "median_ms": 31.16280800009008,
+          "max_ms": 66.9286170000305,
+          "rows": 100000
+        }
+      },
+      "duckdb_ms": {
+        "title_prefix": {
+          "first_ms": 3.0250780000642408,
+          "median_ms": 2.0158949999995457,
+          "max_ms": 2.0558340000889075,
+          "rows": 100
+        },
+        "title_substring": {
+          "first_ms": 3.552614000000176,
+          "median_ms": 3.44420099997933,
+          "max_ms": 3.473034999956326,
+          "rows": 280
+        },
+        "artist": {
+          "first_ms": 6.036574999939148,
+          "median_ms": 6.0045969999009685,
+          "max_ms": 6.2060010000095645,
+          "rows": 500
+        },
+        "compound": {
+          "first_ms": 15.110137999954532,
+          "median_ms": 14.832037000019227,
+          "max_ms": 16.081353999993553,
+          "rows": 88
+        },
+        "numeric_sort": {
+          "first_ms": 4.3303890000743195,
+          "median_ms": 4.0198599999712314,
+          "max_ms": 4.350229000010586,
+          "rows": 200
+        },
+        "album_group_counts": {
+          "first_ms": 7.79177599997638,
+          "median_ms": 7.529189000024417,
+          "max_ms": 8.508247999998275,
+          "rows": 10034
+        },
+        "queue_restore": {
+          "first_ms": 4.98425600005703,
+          "median_ms": 5.429768999988482,
+          "max_ms": 5.800218999979734,
+          "rows": 20000
+        },
+        "history_counts": {
+          "first_ms": 17.61399800000163,
+          "median_ms": 17.586897000001045,
+          "max_ms": 21.629491999988204,
+          "rows": 100000
+        }
+      },
+      "sqlite_fixture_bytes": 72695808,
+      "duckdb_subset_bytes": 35926016
+    }
+  ]
+}

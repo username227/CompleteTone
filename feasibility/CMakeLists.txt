@@ -86,3 +86,8 @@ if(CT_FEASIBILITY_ARTWORK)
                 --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}")
     endif()
 endif()
+
+option(CT_FEASIBILITY_SQLITE "Build standalone pinned SQLite feasibility experiment" OFF)
+if(CT_FEASIBILITY_SQLITE)
+    add_subdirectory(sqlite)
+endif()
