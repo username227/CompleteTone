@@ -37,11 +37,26 @@ if(CT_FEASIBILITY_TAGLIB)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(ct_taglib_probe PRIVATE -Wall -Wextra -Wpedantic)
     endif()
+    add_executable(ct_taglib_native_probe taglib/native_probe.cpp)
+    target_link_libraries(ct_taglib_native_probe PRIVATE ct_feasibility_support PkgConfig::TAGLIB)
+    set_target_properties(ct_taglib_native_probe PROPERTIES CXX_EXTENSIONS OFF)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(ct_taglib_native_probe PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    option(CT_FEASIBILITY_EXPECT_EMPTY_PATCH "Assert experimental Xiph parser patch is active" OFF)
     if(BUILD_TESTING)
         find_program(FFPROBE_EXECUTABLE NAMES ffprobe REQUIRED)
         add_test(NAME feasibility_taglib_integrity
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/evaluate.py"
                     --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
                     --probe "$<TARGET_FILE:ct_taglib_probe>")
+        set(advanced_flags)
+        if(CT_FEASIBILITY_EXPECT_EMPTY_PATCH)
+            list(APPEND advanced_flags --expect-empty-patched)
+        endif()
+        add_test(NAME feasibility_taglib_advanced
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/advanced.py"
+                    --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
+                    --native "$<TARGET_FILE:ct_taglib_native_probe>" ${advanced_flags})
     endif()
 endif()

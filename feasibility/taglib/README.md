@@ -40,3 +40,50 @@ recorded exploratory limitation only; unrelated nonempty raw values,
 embedded pictures and encoded/decoded audio must remain unchanged. This is
 not a waiver of the production integrity requirement. See the
 [checkpoint record](../../docs/checkpoints/0.11.2-taglib-feasibility.md).
+
+## 0.11.3 advanced experiments
+
+Install **Mutagen** as a test-only Python dependency (Arch `python-mutagen`,
+Ubuntu `python3-mutagen`; local reference 1.47.0). This is an independent
+fixture/read/write reference and is not an engine dependency. The advanced
+test needs it when TagLib feasibility tests are enabled.
+
+```sh
+ctest --test-dir build/taglib --output-on-failure
+python3 feasibility/taglib/advanced.py --native build/taglib/ct_taglib_native_probe \
+  --output build/taglib/advanced-evidence --padding-seconds 180
+```
+
+Default padding fixtures use 2 seconds, the 180-second version generates about
+35 MB of encoded FLAC technical noise per file (several temporary copies;
+allow sufficient storage and memory). Tests create and remove their own
+temporary directories. The exported evidence includes small generated FLAC
+and MP3 v2.3/v2.4 fixtures and a read-only oracle manifest.
+
+Experimental TagLib source correction:
+`patches/taglib-2.0.2-retain-empty-xiph.patch` applies only to the
+checksum-verified 2.0.2 release source. It changes parsing of existing empty
+Xiph comments, not explicit edit semantics or disk serialization. Build and
+install that source separately (see the CI workflow), point pkg-config and
+the runtime linker to that build, and configure a fresh feasibility build with
+`-DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=ON`.
+Run the advanced evaluator with `--expect-empty-patched`. Do **not** assume
+the patch is in an ordinary system TagLib install or the production selection.
+
+### Manual external applications (not yet executed)
+
+On separate copies of the exported `interop-fixtures` (keep originals and
+`expected.json` untouched), use Mp3tag or Picard to change only TITLE to
+`External edit`; preserve existing tags/pictures, turn off clearing tags,
+artwork downloads and other unrelated transformations. Record program version,
+settings, tag format and any warning. Do not use a real library or submit a
+recording to a service. Test each program separately:
+
+```sh
+python3 feasibility/taglib/verify_interop.py \
+  build/taglib/advanced-evidence/interop-fixtures /path/to/disposable/edited-copies
+```
+
+The verifier reports exact semantic/raw-value and audio differences and
+returns nonzero on loss. The tested Mutagen library round-trip is independent
+evidence; it does not establish Picard or Mp3tag application behavior.

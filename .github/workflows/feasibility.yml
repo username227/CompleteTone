@@ -21,28 +21,40 @@ jobs:
           - compiler: gcc-12
             cxx: g++-12
             package: g++-12
+            empty_patch: "OFF"
+            variant: reference
           - compiler: clang-15
             cxx: clang++-15
             package: clang-15
-    name: ${{ matrix.compiler }} / Release
+            empty_patch: "OFF"
+            variant: reference
+          - compiler: gcc-12
+            cxx: g++-12
+            package: g++-12
+            empty_patch: "ON"
+            variant: experimental-empty-patch
+    name: ${{ matrix.compiler }} / ${{ matrix.variant }} / Release
     steps:
       - uses: actions/checkout@v4
       - name: Install test prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3 ffmpeg pkg-config libutfcpp-dev zlib1g-dev ${{ matrix.package }}
+          sudo apt-get install -y cmake ninja-build python3 python3-mutagen ffmpeg pkg-config libutfcpp-dev zlib1g-dev ${{ matrix.package }}
       - name: Build reference TagLib 2.0.2
         run: |
           curl --fail --location --retry 3 https://taglib.org/releases/taglib-2.0.2.tar.gz -o "$RUNNER_TEMP/taglib.tar.gz"
           echo "0de288d7fe34ba133199fd8512f19cc1100196826eafcb67a33b224ec3a59737  $RUNNER_TEMP/taglib.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/taglib.tar.gz" -C "$RUNNER_TEMP"
+          if [ "${{ matrix.empty_patch }}" = "ON" ]; then
+            patch -d "$RUNNER_TEMP/taglib-2.0.2" -p1 < feasibility/taglib/patches/taglib-2.0.2-retain-empty-xiph.patch
+          fi
           cmake -S "$RUNNER_TEMP/taglib-2.0.2" -B "$RUNNER_TEMP/taglib-build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DWITH_ZLIB=ON -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/taglib-install" -DCMAKE_INSTALL_LIBDIR=lib
           cmake --build "$RUNNER_TEMP/taglib-build" --parallel 2
           cmake --install "$RUNNER_TEMP/taglib-build"
           echo "PKG_CONFIG_PATH=$RUNNER_TEMP/taglib-install/lib/pkgconfig" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$RUNNER_TEMP/taglib-install/lib" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_TAGLIB=ON
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.empty_patch }}
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -54,10 +66,16 @@ jobs:
       - name: TagLib exploratory benchmark evidence
         run: |
           python3 feasibility/taglib/evaluate.py --probe build/feasibility/ct_taglib_probe --output build/feasibility/taglib-evidence --count 10 --storage 'GitHub runner temporary workspace' --revision "$GITHUB_SHA"
+      - name: Advanced metadata evidence
+        run: |
+          flags=()
+          if [ "${{ matrix.empty_patch }}" = "ON" ]; then flags+=(--expect-empty-patched); fi
+          python3 feasibility/taglib/advanced.py --native build/feasibility/ct_taglib_native_probe "${flags[@]}" --output build/feasibility/advanced-evidence
       - uses: actions/upload-artifact@v4
         with:
-          name: feasibility-${{ matrix.compiler }}
+          name: feasibility-${{ matrix.compiler }}-${{ matrix.variant }}
           path: |
             build/feasibility/smoke.json
             build/feasibility/corpus/manifest.json
             build/feasibility/taglib-evidence/
+            build/feasibility/advanced-evidence/
