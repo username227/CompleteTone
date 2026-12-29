@@ -1,0 +1,70 @@
+--- a/taglib/flac/flacfile.cpp
++++ b/taglib/flac/flacfile.cpp
+@@ -46,7 +46,6 @@
+   enum { FlacXiphIndex = 0, FlacID3v2Index = 1, FlacID3v1Index = 2 };
+ 
+   constexpr long MinPaddingLength = 4096;
+-  constexpr long MaxPaddingLegnth = 1024 * 1024;
+ 
+   constexpr char LastBlockFlag = '\x80';
+ }  // namespace
+@@ -278,19 +277,14 @@
+   offset_t originalLength = d->streamStart - d->flacStart;
+   offset_t paddingLength = originalLength - data.size() - 4;
+ 
+-  if(paddingLength <= 0) {
++  // Keep existing allocation if the metadata fits; do not relocate audio
++  // merely to reclaim padding. Compaction is a separate operation.
++  if(paddingLength < 0)
+     paddingLength = MinPaddingLength;
+-  }
+-  else {
+-    // Padding won't increase beyond 1% of the file size or 1MB.
+-
+-    offset_t threshold = length() / 100;
+-    threshold = std::max<offset_t>(threshold, MinPaddingLength);
+-    threshold = std::min<offset_t>(threshold, MaxPaddingLegnth);
+-
+-    if(paddingLength > threshold)
+-      paddingLength = MinPaddingLength;
+-  }
++  // The single FLAC padding block has a 24-bit length. Refuse rather
++  // than silently overflow when consolidating unusually large padding.
++  if(paddingLength > 0xffffff)
++    return false;
+ 
+   ByteVector paddingHeader = ByteVector::fromUInt(static_cast<unsigned int>(paddingLength));
+   paddingHeader[0] = static_cast<char>(MetadataBlock::Padding | LastBlockFlag);
+--- a/taglib/mpeg/id3v2/id3v2tag.cpp
++++ b/taglib/mpeg/id3v2/id3v2tag.cpp
+@@ -55,7 +55,6 @@
+   const ID3v2::Latin1StringHandler *stringHandler = &defaultStringHandler;
+ 
+   constexpr long MinPaddingSize = 1024;
+-  constexpr long MaxPaddingSize = 1024 * 1024;
+ }  // namespace
+ 
+ class ID3v2::Tag::TagPrivate
+@@ -711,19 +710,10 @@
+   long originalSize = d->header.tagSize();
+   long paddingSize = originalSize - (tagData.size() - Header::size());
+ 
+-  if(paddingSize <= 0) {
++  // Keep existing allocation if the metadata fits; do not relocate audio
++  // merely to reclaim padding. Compaction is a separate operation.
++  if(paddingSize < 0)
+     paddingSize = MinPaddingSize;
+-  }
+-  else {
+-    // Padding won't increase beyond 1% of the file size or 1MB.
+-
+-    offset_t threshold = d->file ? d->file->length() / 100 : 0;
+-    threshold = std::max<offset_t>(threshold, MinPaddingSize);
+-    threshold = std::min<offset_t>(threshold, MaxPaddingSize);
+-
+-    if(paddingSize > threshold)
+-      paddingSize = MinPaddingSize;
+-  }
+ 
+   tagData.resize(static_cast<unsigned int>(tagData.size() + paddingSize), '\0');
+ 

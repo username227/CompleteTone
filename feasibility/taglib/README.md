@@ -87,3 +87,28 @@ python3 feasibility/taglib/verify_interop.py \
 The verifier reports exact semantic/raw-value and audio differences and
 returns nonzero on loss. The tested Mutagen library round-trip is independent
 evidence; it does not establish Picard or Mp3tag application behavior.
+
+## Checked writes and retained padding (0.11.3 follow-up)
+
+The experimental CI variant applies all three patches to the same
+checksum-verified release: empty Xiph fields, checked FileStream I/O and
+preserved padding. Configure an isolated build with
+`-DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=ON -DCT_FEASIBILITY_EXPECT_CHECKED_IO=ON`
+in addition to enabling TagLib. These flags assert the tested behavior;
+they do not apply the patches themselves.
+
+```sh
+python3 feasibility/taglib/io_safety.py --native build/taglib/ct_taglib_native_probe \
+  --output build/taglib/io-safety-evidence --padding-seconds 180
+```
+
+Linux-only fixture experiment: obtain a single insertion plan from TagLib,
+verify its metadata, journal and overwrite equal-length metadata, or stream
+a new layout once if the metadata length changes. Test actual OS short writes,
+recovery of a retained undo record, injected allocation/stream failures and
+independent metadata/audio checks. Ordinary edits do not copy encoded audio.
+The fallback for growth needs temporary space for the replacement; it does
+not first copy the entire original. Keep all tests on newly generated files.
+The implementation is not production storage code. See the
+[write safety follow-up](../../docs/checkpoints/0.11.3-write-safety-followup.md)
+for evidence and outstanding qualification.

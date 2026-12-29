@@ -6,6 +6,8 @@
 #include <taglib/id3v2header.h>
 #include <taglib/textidentificationframe.h>
 #include <taglib/tstringlist.h>
+#include <taglib/tfilestream.h>
+#include <limits>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -28,8 +30,7 @@ static void disposable(const fs::path& root, const fs::path& path) {
         throw std::runtime_error("missing disposable marker");
 }
 
-static void flac_edit(const char* path, const String& key, const StringList& values) {
-    TagLib::FLAC::File f(path, false);
+static void flac_edit(TagLib::FLAC::File& f, const String& key, const StringList& values) {
     if (!f.isValid() || f.readOnly() || !f.hasXiphComment())
         throw std::runtime_error("invalid/read-only FLAC or missing Xiph comments");
     auto* tag = f.xiphComment();
@@ -39,8 +40,7 @@ static void flac_edit(const char* path, const String& key, const StringList& val
     if (!f.save()) throw std::runtime_error("FLAC save failed");
 }
 
-static void mp3_edit(const char* path, const String& key, const StringList& values) {
-    TagLib::MPEG::File f(path, false);
+static void mp3_edit(TagLib::MPEG::File& f, const String& key, const StringList& values) {
     if (!f.isValid() || f.readOnly() || !f.hasID3v2Tag() || f.hasID3v1Tag() ||
         f.hasAPETag()) throw std::runtime_error("only standalone ID3v2 supported by probe");
     auto* tag = f.ID3v2Tag();
@@ -71,9 +71,82 @@ static void mp3_edit(const char* path, const String& key, const StringList& valu
         throw std::runtime_error("MP3 save failed");
 }
 
+// Read the original with TagLib and collect its one rendered insertion,
+// without making a write. Refuse any more complicated serialization pattern
+// (including a second insert, remove, truncate or read after virtual mutation).
+class PlanStream final : public TagLib::FileStream {
+public:
+    explicit PlanStream(const char* path) : FileStream(path) {}
+    bool planned = false;
+    TagLib::offset_t start = 0;
+    size_t replace = 0;
+    TagLib::ByteVector data;
+    void insert(const TagLib::ByteVector& bytes, TagLib::offset_t pos, size_t old) override {
+        if (planned || pos < 0 || pos > FileStream::length() ||
+            old > static_cast<size_t>(FileStream::length() - pos))
+            throw std::runtime_error("unsupported insertion plan");
+        start = pos;
+        replace = old;
+        data = bytes;
+        planned = true;
+    }
+    void writeBlock(const TagLib::ByteVector&) override { unexpected(); }
+    void removeBlock(TagLib::offset_t, size_t) override { unexpected(); }
+    void truncate(TagLib::offset_t) override { unexpected(); }
+    TagLib::ByteVector readBlock(size_t length) override {
+        if (planned) unexpected();
+        return FileStream::readBlock(length);
+    }
+    void seek(TagLib::offset_t pos, Position p = Beginning) override {
+        if (planned) unexpected();
+        FileStream::seek(pos, p);
+    }
+    TagLib::offset_t tell() const override {
+        if (planned) unexpected();
+        return FileStream::tell();
+    }
+    TagLib::offset_t length() override {
+        if (planned) unexpected();
+        return FileStream::length();
+    }
+    void emit() const {
+        if (!planned) throw std::runtime_error("no insertion planned");
+        std::cout << start << ' ' << replace << ' ' << data.size() << '\n';
+        std::cout.write(data.data(), data.size());
+        if (!std::cout) throw std::runtime_error("could not emit insertion plan");
+    }
+private:
+    [[noreturn]] static void unexpected() { throw std::runtime_error("unsupported multi-operation plan"); }
+};
+
+static void apply(const char* path) {
+    // For fault injection only: use TagLib's original physical insert with
+    // the exact serialization plan supplied by the parent process.
+    TagLib::offset_t pos;
+    size_t old, size;
+    if (!(std::cin >> pos >> old >> size) || std::cin.get() != '\n' ||
+        size > std::numeric_limits<unsigned int>::max())
+        throw std::runtime_error("invalid plan");
+    TagLib::ByteVector data(static_cast<unsigned int>(size));
+    if (!std::cin.read(data.data(), size) || std::cin.peek() != EOF)
+        throw std::runtime_error("invalid plan payload");
+    TagLib::FileStream stream(path);
+    if (!stream.isOpen() || stream.readOnly() || pos < 0 || pos > stream.length() ||
+        old > static_cast<size_t>(stream.length() - pos))
+        throw std::runtime_error("invalid insertion range");
+    stream.insert(data, pos, old);
+}
+
 int main(int argc, char** argv) {
     try {
-        if (argc < 5) throw std::runtime_error("usage: native_probe ROOT FILE set|remove KEY [VALUE...]");
+        if (argc == 4 && std::string(argv[1]) == "--apply") {
+            disposable(argv[2], argv[3]);
+            apply(argv[3]);
+            return 0;
+        }
+        bool planning = argc > 1 && std::string(argv[1]) == "--plan";
+        if (planning) { --argc; ++argv; }
+        if (argc < 5) throw std::runtime_error("usage: native_probe [--plan] ROOT FILE set|remove KEY [VALUE...]");
         disposable(argv[1], argv[2]);
         const std::string op = argv[3];
         const std::string raw_key = argv[4];
@@ -94,9 +167,25 @@ int main(int argc, char** argv) {
             throw std::runtime_error("playback group fields are single-valued");
         const String key(raw_key, String::UTF8);
         const auto ext = fs::path(argv[2]).extension();
-        if (ext == ".flac") flac_edit(argv[2], key, values);
-        else if (ext == ".mp3") mp3_edit(argv[2], key, values);
-        else throw std::runtime_error("native edit probe supports FLAC and MP3 only");
+        if (planning) {
+            PlanStream stream(argv[2]);
+            if (ext == ".flac") {
+                TagLib::FLAC::File file(&stream, false);
+                if (file.hasID3v1Tag() || file.hasID3v2Tag())
+                    throw std::runtime_error("mixed FLAC legacy metadata not qualified");
+                flac_edit(file, key, values);
+            } else if (ext == ".mp3") {
+                TagLib::MPEG::File file(&stream, false);
+                mp3_edit(file, key, values);
+            } else throw std::runtime_error("unsupported format");
+            stream.emit();
+        } else if (ext == ".flac") {
+            TagLib::FLAC::File file(argv[2], false);
+            flac_edit(file, key, values);
+        } else if (ext == ".mp3") {
+            TagLib::MPEG::File file(argv[2], false);
+            mp3_edit(file, key, values);
+        } else throw std::runtime_error("native edit probe supports FLAC and MP3 only");
         return 0;
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

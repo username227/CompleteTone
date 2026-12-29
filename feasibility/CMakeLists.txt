@@ -44,6 +44,7 @@ if(CT_FEASIBILITY_TAGLIB)
         target_compile_options(ct_taglib_native_probe PRIVATE -Wall -Wextra -Wpedantic)
     endif()
     option(CT_FEASIBILITY_EXPECT_EMPTY_PATCH "Assert experimental Xiph parser patch is active" OFF)
+    option(CT_FEASIBILITY_EXPECT_CHECKED_IO "Assert the experimental checked I/O and padding patches are active" OFF)
     if(BUILD_TESTING)
         find_program(FFPROBE_EXECUTABLE NAMES ffprobe REQUIRED)
         add_test(NAME feasibility_taglib_integrity
@@ -53,6 +54,15 @@ if(CT_FEASIBILITY_TAGLIB)
         set(advanced_flags)
         if(CT_FEASIBILITY_EXPECT_EMPTY_PATCH)
             list(APPEND advanced_flags --expect-empty-patched)
+        endif()
+        if(CT_FEASIBILITY_EXPECT_CHECKED_IO)
+            list(APPEND advanced_flags --expect-checked-io)
+            if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+                add_test(NAME feasibility_taglib_io_safety
+                    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/io_safety.py"
+                        --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
+                        --native "$<TARGET_FILE:ct_taglib_native_probe>")
+            endif()
         endif()
         add_test(NAME feasibility_taglib_advanced
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/advanced.py"

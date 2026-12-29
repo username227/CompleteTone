@@ -352,6 +352,8 @@ def test_padding(args, root):
         outcome = staged_edit(args.native, path, "set", "TITLE", ["z" * 16000],
                               args.ffmpeg, args.ffprobe, limit=limit)
         check(not outcome["published"], "failed expansion was published")
+        if args.expect_checked_io:
+            check(outcome["exit_code"] != 0, "checked TagLib save falsely returned success")
         results["file_size_limit_failure"] = outcome
     return results
 
@@ -464,6 +466,7 @@ def main():
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     parser.add_argument("--expect-empty-patched", action="store_true")
+    parser.add_argument("--expect-checked-io", action="store_true")
     parser.add_argument("--padding-seconds", type=int, default=2)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -490,6 +493,7 @@ def main():
             check(outcome["audio_match"], f"Mutagen {name}: audio changed")
             check(outcome["metadata_match"], f"Mutagen {name}: unrelated metadata changed")
         evidence = {"schema_version": 1, "expected_empty_patch": args.expect_empty_patched,
+                    "expected_checked_io": args.expect_checked_io,
                     "mutagen_version": mutagen.version_string, "padding_seconds": args.padding_seconds,
                     "ffmpeg_version": subprocess.check_output([args.ffmpeg, "-version"], text=True).splitlines()[0],
                     "native": advanced, "padding": padding_results, "mutagen_reference": reference}

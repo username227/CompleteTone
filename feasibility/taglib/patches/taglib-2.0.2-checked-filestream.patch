@@ -1,0 +1,244 @@
+--- a/taglib/toolkit/tfilestream.cpp
++++ b/taglib/toolkit/tfilestream.cpp
+@@ -25,6 +25,10 @@
+ 
+ #include "tfilestream.h"
+ 
++#include <cerrno>
++#include <stdexcept>
++#include <system_error>
++
+ #ifdef _WIN32
+ # include <windows.h>
+ #else
+@@ -40,6 +44,20 @@
+ 
+ namespace
+ {
++  // IOStream's mutation methods return void. Exceptions are the only way
++  // to stop a serializer immediately on an incomplete operation.
++  [[noreturn]] void ioFailure(const char *operation)
++  {
++#ifdef _WIN32
++    const auto error = GetLastError();
++    throw std::system_error(error ? error : ERROR_WRITE_FAULT,
++                            std::system_category(), operation);
++#else
++    const auto error = errno ? errno : EIO;
++    throw std::system_error(error, std::generic_category(), operation);
++#endif
++  }
++
+ #ifdef _WIN32
+ 
+   // Uses Win32 native API instead of POSIX API to reduce the resource consumption.
+@@ -87,17 +105,21 @@
+   size_t readFile(FileHandle file, ByteVector &buffer)
+   {
+     DWORD length;
+-    if(ReadFile(file, buffer.data(), static_cast<DWORD>(buffer.size()), &length, nullptr))
+-      return static_cast<size_t>(length);
+-    return 0;
++    if(!ReadFile(file, buffer.data(), static_cast<DWORD>(buffer.size()), &length, nullptr))
++      ioFailure("TagLib ReadFile");
++    return static_cast<size_t>(length);
+   }
+ 
+   size_t writeFile(FileHandle file, const ByteVector &buffer)
+   {
+     DWORD length;
+-    if(WriteFile(file, buffer.data(), static_cast<DWORD>(buffer.size()), &length, nullptr))
+-      return static_cast<size_t>(length);
+-    return 0;
++    if(!WriteFile(file, buffer.data(), static_cast<DWORD>(buffer.size()), &length, nullptr))
++      ioFailure("TagLib WriteFile");
++    if(length != buffer.size()) {
++      SetLastError(ERROR_WRITE_FAULT);
++      ioFailure("TagLib short WriteFile");
++    }
++    return static_cast<size_t>(length);
+   }
+ 
+ #else   // _WIN32
+@@ -129,12 +151,24 @@
+ 
+   size_t readFile(FileHandle file, ByteVector &buffer)
+   {
+-    return fread(buffer.data(), sizeof(char), buffer.size(), file);
++    errno = 0;
++    const auto count = fread(buffer.data(), sizeof(char), buffer.size(), file);
++    if(ferror(file))
++      ioFailure("TagLib fread");
++    return count;
+   }
+ 
+   size_t writeFile(FileHandle file, const ByteVector &buffer)
+   {
+-    return fwrite(buffer.data(), sizeof(char), buffer.size(), file);
++    errno = 0;
++    const auto count = fwrite(buffer.data(), sizeof(char), buffer.size(), file);
++    if(count != buffer.size() || ferror(file))
++      ioFailure("TagLib short fwrite");
++    // fwrite may merely accept bytes into a stdio buffer. Check delivery
++    // before a format save can report success; fsync durability is separate.
++    if(fflush(file) != 0 || ferror(file))
++      ioFailure("TagLib fflush");
++    return count;
+   }
+ 
+ #endif  // _WIN32
+@@ -234,13 +268,11 @@
+ void FileStream::writeBlock(const ByteVector &data)
+ {
+   if(!isOpen()) {
+-    debug("FileStream::writeBlock() -- invalid file.");
+-    return;
++    throw std::runtime_error("TagLib writeBlock: invalid file");
+   }
+ 
+   if(readOnly()) {
+-    debug("FileStream::writeBlock() -- read only file.");
+-    return;
++    throw std::runtime_error("TagLib writeBlock: read-only file");
+   }
+ 
+   writeFile(d->file, data);
+@@ -249,13 +281,11 @@
+ void FileStream::insert(const ByteVector &data, offset_t start, size_t replace)
+ {
+   if(!isOpen()) {
+-    debug("FileStream::insert() -- invalid file.");
+-    return;
++    throw std::runtime_error("TagLib insert: invalid file");
+   }
+ 
+   if(readOnly()) {
+-    debug("FileStream::insert() -- read only file.");
+-    return;
++    throw std::runtime_error("TagLib insert: read-only file");
+   }
+ 
+   if(data.size() == replace) {
+@@ -330,9 +360,11 @@
+ void FileStream::removeBlock(offset_t start, size_t length)
+ {
+   if(!isOpen()) {
+-    debug("FileStream::removeBlock() -- invalid file.");
+-    return;
+-  }
++    throw std::runtime_error("TagLib removeBlock: invalid file");
++  }
++
++  if(readOnly())
++    throw std::runtime_error("TagLib removeBlock: read-only file");
+ 
+   unsigned int bufferLength = bufferSize();
+ 
+@@ -377,22 +409,20 @@
+ void FileStream::seek(offset_t offset, Position p)
+ {
+   if(!isOpen()) {
+-    debug("FileStream::seek() -- invalid file.");
+-    return;
++    throw std::runtime_error("TagLib seek: invalid file");
+   }
+ 
+ #ifdef _WIN32
+ 
+   if(p != Beginning && p != Current && p != End) {
+-    debug("FileStream::seek() -- Invalid Position value.");
+-    return;
++    throw std::invalid_argument("TagLib seek: invalid position");
+   }
+ 
+   LARGE_INTEGER liOffset;
+   liOffset.QuadPart = offset;
+ 
+   if(!SetFilePointerEx(d->file, liOffset, nullptr, static_cast<DWORD>(p))) {
+-    debug("FileStream::seek() -- Failed to set the file pointer.");
++    ioFailure("TagLib SetFilePointerEx");
+   }
+ 
+ #else
+@@ -409,11 +439,12 @@
+     whence = SEEK_END;
+     break;
+   default:
+-    debug("FileStream::seek() -- Invalid Position value.");
+-    return;
+-  }
+-
+-  fseek(d->file, offset, whence);
++    throw std::invalid_argument("TagLib seek: invalid position");
++  }
++
++  errno = 0;
++  if(fseek(d->file, offset, whence) != 0)
++    ioFailure("TagLib fseek");
+ 
+ #endif
+ }
+@@ -442,12 +473,15 @@
+     return position.QuadPart;
+   }
+ 
+-  debug("FileStream::tell() -- Failed to get the file pointer.");
+-  return 0;
+-
+-#else
+-
+-  return ftell(d->file);
++  ioFailure("TagLib SetFilePointerEx");
++
++#else
++
++  errno = 0;
++  const auto pos = ftell(d->file);
++  if(pos < 0)
++    ioFailure("TagLib ftell");
++  return pos;
+ 
+ #endif
+ }
+@@ -467,8 +501,7 @@
+     return fileSize.QuadPart;
+   }
+ 
+-  debug("FileStream::length() -- Failed to get the file size.");
+-  return 0;
++  ioFailure("TagLib GetFileSizeEx");
+ 
+ #else
+ 
+@@ -490,6 +523,8 @@
+ 
+ void FileStream::truncate(offset_t length)
+ {
++  if(!isOpen() || readOnly())
++    throw std::runtime_error("TagLib truncate: invalid or read-only file");
+ #ifdef _WIN32
+ 
+   const offset_t currentPos = tell();
+@@ -497,16 +532,18 @@
+   seek(length);
+ 
+   if(!SetEndOfFile(d->file)) {
+-    debug("FileStream::truncate() -- Failed to truncate the file.");
++    ioFailure("TagLib SetEndOfFile");
+   }
+ 
+   seek(currentPos);
+ 
+ #else
+ 
+-  fflush(d->file);
+-  if(const int error = ftruncate(fileno(d->file), length); error != 0)
+-    debug("FileStream::truncate() -- Couldn't truncate the file.");
++  errno = 0;
++  if(fflush(d->file) != 0 || ferror(d->file))
++    ioFailure("TagLib fflush before truncate");
++  if(ftruncate(fileno(d->file), length) != 0)
++    ioFailure("TagLib ftruncate");
+ 
+ #endif
+ }
