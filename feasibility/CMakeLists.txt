@@ -91,3 +91,8 @@ option(CT_FEASIBILITY_SQLITE "Build standalone pinned SQLite feasibility experim
 if(CT_FEASIBILITY_SQLITE)
     add_subdirectory(sqlite)
 endif()
+
+option(CT_FEASIBILITY_DECODER "Build standalone FFmpeg decoding feasibility" OFF)
+if(CT_FEASIBILITY_DECODER)
+    add_subdirectory(decoder)
+endif()

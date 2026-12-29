@@ -1,0 +1,90 @@
+# FFmpeg decoder feasibility (0.11.5)
+
+Private standalone C++20 prototype, not a player or production decoder API.
+Only deterministic generated non-musical PCM is used. No source music,
+tagging, database, device output or resampling is involved.
+
+## Pinned LGPL experiment (Linux)
+
+Prerequisites: CMake 3.22+, C/C++20 toolchain, Make, pkg-config, curl, tar,
+Python 3.8+, system FFmpeg CLI (fixture encoding/reference testing only).
+The CLI needs FLAC, ALAC, PCM, TTA, WavPack, native AAC, libmp3lame,
+libvorbis and libopus encoders. Optional independent MP3 comparison uses
+the system mpg123 shared library; other independent comparisons use the
+CLI's libvorbis and libopus decoders. Neither is an engine dependency.
+
+```sh
+bash feasibility/decoder/build-pinned.sh build/ffmpeg-pinned
+export PKG_CONFIG_PATH="$PWD/build/ffmpeg-pinned/install/lib/pkgconfig"
+cmake -S feasibility/decoder -B build/decoder -DCMAKE_BUILD_TYPE=Release \
+  -DCT_DECODER_RUNTIME_DIR="$PWD/build/ffmpeg-pinned/install/lib"
+cmake --build build/decoder --parallel
+ctest --test-dir build/decoder --output-on-failure
+python3 feasibility/decoder/evaluate.py --probe build/decoder/ct_decoder_probe \
+  --library-dir build/ffmpeg-pinned/install/lib --output build/decoder-evidence.json
+```
+
+Build directory for the native FFmpeg script must not exist. Optional
+second argument is the exact pinned archive for offline acquisition; its
+SHA-256 is checked. CC and CT_FFMPEG_JOBS select the C compiler and bounded
+build parallelism. The reduced 7.1.6 reference is shared, LGPL, without
+autodetected external libraries, GPL/nonfree options, networking or
+x86 assembly. It enables only a selected subset of local audio
+demuxers/decoders. It is not the final supported codec set or optimized
+production build. The native libraries still depend on libswresample
+internally; the CompleteTone probe does not call a conversion API.
+
+Use the runtime directory argument for the native subprocess only. Do
+not export the pinned library directory into the reference CLI environment:
+when shared-library major versions match, that can accidentally mix
+incompatible configurations. For manual native commands on Linux, set
+LD_LIBRARY_PATH to the pinned install lib directory for just that command.
+Check actual runtime linkage with ldd under that same environment.
+
+## Qualified system build path
+
+A separate build directory can resolve installed development libraries
+through ordinary pkg-config, with a version floor of FFmpeg 5.1 (channel
+layout APIs). This is not a claim that every 5.1+ build is qualified.
+
+```sh
+cmake -S feasibility/decoder -B build/decoder-system -DCMAKE_BUILD_TYPE=Release
+cmake --build build/decoder-system --parallel
+ctest --test-dir build/decoder-system --output-on-failure
+```
+
+The probe refuses nonfree configurations and by default requires actual
+LGPL library license strings. Some distribution builds report GPL.
+For **non-distributed comparative tests only**, explicitly pass
+`-DCT_DECODER_ALLOW_GPL_TEST=ON`. That does not approve GPL-linked
+production distribution or change CompleteTone's MIT source license.
+Downstream linking/redistribution must satisfy the relevant licenses.
+
+The parent feasibility project enables this same target via
+`-DCT_FEASIBILITY_DECODER=ON`; it remains OFF by default.
+
+## Test semantics
+
+The evaluator creates fresh marked temporary directories and never reads
+actual media. Optional JSON destination must not already exist. The probe
+refuses arbitrary paths, missing markers, symbolic-link inputs/outputs and
+overwriting output files. It accepts only local file protocol and selected
+audio containers. The serialization to raw PCM exists for tests, not a
+production intermediate file. `--quick` exercises all format and error
+checks with short files; full mode also repeats a 15-second 192 kHz FLAC
+decode three times. A reference comparing two FFmpeg consumers is an
+integration check, not independent codec conformance.
+
+Native-timestamp seek is explicitly experimental; some lossy codecs may
+return incorrect samples despite successful seeks. The restart method
+decodes sequentially from the beginning and returns exact slices of the
+already-qualified sequential presentation for all tested formats. It is
+not an efficient production random-access strategy. AAC MP4 presentation
+duration is honored only for the explicitly supported sample-unit
+zero-start timeline; raw mode reports all decoded frames for comparison.
+No duration guessing or silence trimming is done. Failure can leave a
+partial test output, which must never be interpreted as a successful
+decode.
+
+See [0.11.5 detailed evidence](../../docs/checkpoints/0.11.5-ffmpeg-decoding-feasibility.md)
+for exact results and unqualified conditions.

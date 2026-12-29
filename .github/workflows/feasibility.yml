@@ -58,8 +58,15 @@ jobs:
           cmake --install "$RUNNER_TEMP/taglib-build"
           echo "PKG_CONFIG_PATH=$RUNNER_TEMP/taglib-install/lib/pkgconfig" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$RUNNER_TEMP/taglib-install/lib" >> "$GITHUB_ENV"
+      - name: Build pinned LGPL FFmpeg decoder libraries
+        env:
+          CC: ${{ matrix.cc }}
+          CT_FFMPEG_JOBS: 4
+        run: |
+          bash feasibility/decoder/build-pinned.sh "$RUNNER_TEMP/ffmpeg-pinned"
+          echo "PKG_CONFIG_PATH=$RUNNER_TEMP/ffmpeg-pinned/install/lib/pkgconfig:$PKG_CONFIG_PATH" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_SQLITE=ON -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
+        run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_DECODER=ON -DCT_DECODER_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib" -DCT_FEASIBILITY_SQLITE=ON -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
       - name: Build
         run: cmake --build build/feasibility --parallel
       - name: Verify fixtures and reporting
@@ -110,6 +117,12 @@ jobs:
       - name: SQLite scale and recovery evidence
         if: matrix.patches == 'ON'
         run: python3 feasibility/sqlite/evaluate.py --probe build/feasibility/sqlite/ct_sqlite_probe --sizes 40000 100000 --output build/feasibility/sqlite-evidence --storage 'GitHub runner temporary workspace' --revision "$GITHUB_SHA"
+      - name: FFmpeg decoder extended evidence
+        if: matrix.patches == 'ON'
+        run: |
+          python3 feasibility/decoder/evaluate.py --probe build/feasibility/decoder/ct_decoder_probe --library-dir "$RUNNER_TEMP/ffmpeg-pinned/install/lib" --output build/feasibility/decoder-evidence.json
+          LD_LIBRARY_PATH="$RUNNER_TEMP/ffmpeg-pinned/install/lib:$LD_LIBRARY_PATH" ldd build/feasibility/decoder/ct_decoder_probe | tee build/feasibility/decoder-dependencies.txt
+          ! grep -Ei 'libtag|libsqlite|libSDL|libavdevice|libavfilter|libswscale' build/feasibility/decoder-dependencies.txt
       - uses: actions/upload-artifact@v4
         with:
           name: feasibility-${{ matrix.compiler }}-${{ matrix.variant }}
@@ -125,3 +138,28 @@ jobs:
             build/artwork-standalone/dependencies.txt
             build/sqlite-standalone/dependencies.txt
             build/feasibility/sqlite-evidence/
+            build/feasibility/decoder-evidence.json
+            build/feasibility/decoder-dependencies.txt
+
+  decoder-system:
+    name: Ubuntu 24.04 / system FFmpeg / standalone
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ pkg-config python3 ffmpeg libavcodec-dev libavformat-dev libavutil-dev libmpg123-0
+      - name: Build and test standalone system decoder (non-distributed comparison)
+        run: |
+          cmake -S feasibility/decoder -B build/decoder-system -G Ninja -DCMAKE_BUILD_TYPE=Release -DCT_DECODER_ALLOW_GPL_TEST=ON
+          cmake --build build/decoder-system --parallel 2
+          ctest --test-dir build/decoder-system --output-on-failure
+          python3 feasibility/decoder/evaluate.py --probe build/decoder-system/ct_decoder_probe --quick --output build/decoder-system/evidence.json
+          ldd build/decoder-system/ct_decoder_probe | tee build/decoder-system/dependencies.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feasibility-decoder-system
+          path: |
+            build/decoder-system/evidence.json
+            build/decoder-system/dependencies.txt

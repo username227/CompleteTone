@@ -105,3 +105,11 @@ Enable `CT_FEASIBILITY_SQLITE=ON` or configure `feasibility/sqlite` independentl
 The pinned static amalgamation uses synthetic records only; the experiment is
 not the production Library. See [SQLite feasibility](sqlite/README.md) for
 reproduction, recovery checks, and the optional DuckDB comparison.
+
+### Optional FFmpeg decoding feasibility (0.11.5)
+
+Enable `CT_FEASIBILITY_DECODER=ON` or configure `feasibility/decoder`
+independently. The native decoder consumes FFmpeg libraries directly and
+compares generated PCM with independent references; no audio device,
+database or tagging dependency is required. See [decoder feasibility](decoder/README.md)
+for pinned/system build and qualification limitations.
