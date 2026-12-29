@@ -1,6 +1,7 @@
 """Advanced metadata experiments; fixture-only raw oracles, no source-media inputs."""
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -45,7 +46,10 @@ def sha(data):
 
 
 def flac_layout(path):
-    data = path.read_bytes()
+    return flac_layout_bytes(path.read_bytes())
+
+
+def flac_layout_bytes(data):
     check(data.startswith(b"fLaC"), "FLAC signature")
     offset = 4
     chunks = []
@@ -62,7 +66,11 @@ def flac_layout(path):
 
 
 def flac_snapshot(path):
-    chunks, offset, audio = flac_layout(path)
+    return flac_snapshot_bytes(path.read_bytes())
+
+
+def flac_snapshot_bytes(data):
+    chunks, offset, audio = flac_layout_bytes(data)
     fields, malformed, pictures, other = {}, [], [], []
     for kind, value in chunks:
         if kind == 4:
@@ -93,7 +101,7 @@ def flac_snapshot(path):
     return {"fields": fields, "malformed": malformed,
             "pictures": sorted(pictures, key=lambda p: p["description"]),
             "other_blocks": other, "encoded_audio_sha256": sha(audio),
-            "audio_offset": offset, "size_bytes": path.stat().st_size,
+            "audio_offset": offset, "size_bytes": len(data),
             "padding_bytes": sum(len(v) for k, v in chunks if k == 1)}
 
 
@@ -119,7 +127,10 @@ def rewrite_fixture_layout(path, padding=0, malformed=False):
 
 
 def mp3_snapshot(path):
-    tags = ID3(path, translate=False)
+    return id3_snapshot(ID3(path, translate=False))
+
+
+def id3_snapshot(tags):
     values, pictures, private, custom = {}, [], [], {}
     for frame in tags.values():
         if frame.FrameID == "TXXX":
@@ -178,6 +189,12 @@ def make_inputs(root, ffmpeg):
         tags.save(target, v2_version=version)
         result[f"mp3_v{version}"] = target
     return result
+
+
+def metadata_snapshot_bytes(data, suffix):
+    """Independent test oracle for a metadata-only prefix; never writes a file."""
+    return (flac_snapshot_bytes(data) if suffix == ".flac"
+            else id3_snapshot(ID3(io.BytesIO(data), translate=False)))
 
 
 def snapshot(path):

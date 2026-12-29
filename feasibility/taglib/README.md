@@ -112,3 +112,20 @@ not first copy the entire original. Keep all tests on newly generated files.
 The implementation is not production storage code. See the
 [write safety follow-up](../../docs/checkpoints/0.11.3-write-safety-followup.md)
 for evidence and outstanding qualification.
+
+## Agreed interim write policy (0.11.3 task 1)
+
+The previous journal experiment remains historical regression evidence; it is
+not the chosen normal-edit policy. The new Linux-only fixture harness uses
+a memory-only old metadata region on fixed-size writes, and a single direct
+candidate reconstruction before atomic replacement on growth.
+
+```sh
+python3 feasibility/taglib/write_policy.py --native build/taglib/ct_taglib_native_probe \
+  --output build/taglib/write-policy-evidence --padding-seconds 180
+```
+
+The patched CI lane also qualifies actual ENOSPC on a dedicated bounded
+tmpfs. See [write policy qualification](../../docs/checkpoints/0.11.3-write-policy-qualification.md)
+for observed results, interruption limitations and the explicit distinction
+between this feasibility experiment and production file/provider safety.

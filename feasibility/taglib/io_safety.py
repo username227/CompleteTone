@@ -22,7 +22,7 @@ import time
 
 from advanced import (FIELDS, COVERS, add_flac_metadata, audio_signature,
                       disposable, expected, make_inputs, make_padding_source,
-                      rewrite_fixture_layout, semantic, snapshot)
+                      rewrite_fixture_layout, semantic, snapshot, metadata_snapshot_bytes)
 from evaluate import check, digest
 
 BLOCK = 1024 * 1024
@@ -111,29 +111,25 @@ def preview(path, fd, insertion, op, key, values):
     # parser; TagLib is the only source of new serialized metadata.
     start, replace, new = insertion
     prefix = exact_read(fd, 0, start + replace)
-    with tempfile.TemporaryDirectory(prefix="ct-preview-", dir=path.parent) as tmp:
-        before = Path(tmp) / ("before" + path.suffix)
-        after = Path(tmp) / ("after" + path.suffix)
-        before.write_bytes(prefix)
-        after.write_bytes(prefix[:start] + new)
-        original, rendered = snapshot(before), snapshot(after)
-        if path.suffix == ".flac":
-            check(original["audio_offset"] == len(prefix) and
-                  rendered["audio_offset"] == start + len(new), "plan is not metadata-only")
-        else:
-            def id3_end(data):
-                check(data[:3] == b"ID3" and len(data) >= 10 and
-                      all(x < 128 for x in data[6:10]) and not data[5] & 0x10,
-                      "unsupported ID3 header/footer")
-                length = 0
-                for byte in data[6:10]:
-                    length = (length << 7) | byte
-                return 10 + length
-            check(id3_end(prefix) == len(prefix) and
-                  id3_end(prefix[:start] + new) == start + len(new),
-                  "ID3 plan is not metadata-only")
-        check(semantic(rendered) == expected(original, path, op, key, list(values)),
-              "rendered metadata loses or changes unrelated data")
+    after = prefix[:start] + new
+    original = metadata_snapshot_bytes(prefix, path.suffix)
+    rendered = metadata_snapshot_bytes(after, path.suffix)
+    if path.suffix == ".flac":
+        check(original["audio_offset"] == len(prefix) and
+              rendered["audio_offset"] == start + len(new), "plan is not metadata-only")
+    else:
+        def id3_end(data):
+            check(data[:3] == b"ID3" and len(data) >= 10 and
+                  all(x < 128 for x in data[6:10]) and not data[5] & 0x10,
+                  "unsupported ID3 header/footer")
+            length = 0
+            for byte in data[6:10]:
+                length = (length << 7) | byte
+            return 10 + length
+        check(id3_end(prefix) == len(prefix) and id3_end(after) == len(after),
+              "ID3 plan is not metadata-only")
+    check(semantic(rendered) == expected(original, path, op, key, list(values)),
+          "rendered metadata loses or changes unrelated data")
     return len(prefix)
 
 

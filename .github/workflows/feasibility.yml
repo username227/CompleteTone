@@ -76,6 +76,13 @@ jobs:
       - name: Checked I/O and padding recovery evidence
         if: matrix.patches == 'ON'
         run: python3 feasibility/taglib/io_safety.py --native build/feasibility/ct_taglib_native_probe --output build/feasibility/io-safety-evidence
+      - name: Qualify interim write policy on bounded tmpfs
+        if: matrix.patches == 'ON'
+        run: |
+          mount_dir=$(mktemp -d "$RUNNER_TEMP/ct-full.XXXXXX")
+          trap 'if mountpoint -q "$mount_dir"; then sudo umount "$mount_dir"; fi; rmdir "$mount_dir"' EXIT
+          sudo mount -t tmpfs -o "size=4M,mode=0700,uid=$(id -u),gid=$(id -g)" tmpfs "$mount_dir"
+          python3 feasibility/taglib/write_policy.py --native build/feasibility/ct_taglib_native_probe --output build/feasibility/write-policy-evidence --isolated-full-fs "$mount_dir"
       - uses: actions/upload-artifact@v4
         with:
           name: feasibility-${{ matrix.compiler }}-${{ matrix.variant }}
@@ -85,3 +92,4 @@ jobs:
             build/feasibility/taglib-evidence/
             build/feasibility/advanced-evidence/
             build/feasibility/io-safety-evidence/
+            build/feasibility/write-policy-evidence/

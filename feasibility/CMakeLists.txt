@@ -62,6 +62,10 @@ if(CT_FEASIBILITY_TAGLIB)
                     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/io_safety.py"
                         --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
                         --native "$<TARGET_FILE:ct_taglib_native_probe>")
+                add_test(NAME feasibility_taglib_write_policy
+                    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/taglib/write_policy.py"
+                        --ffmpeg "${FFMPEG_EXECUTABLE}" --ffprobe "${FFPROBE_EXECUTABLE}"
+                        --native "$<TARGET_FILE:ct_taglib_native_probe>")
             endif()
         endif()
         add_test(NAME feasibility_taglib_advanced
