@@ -42,6 +42,15 @@ if(CT_OUTPUT_SDL)
     set(SDL_AUDIO ON CACHE BOOL "" FORCE)
     set(SDL_UNIX_CONSOLE_BUILD ON CACHE BOOL "" FORCE)
     set(SDL_ANDROID_JAR OFF CACHE BOOL "" FORCE)
+    if(ANDROID)
+      # SDL 3.4.0 Android JNI/core refers to Android event/window
+      # implementations even for audio-only clients. Keep those platform
+      # sources, not GL/Vulkan/rendering, and still initialize only audio.
+      # A linked executable is required, not compilation-only success.
+      set(SDL_VIDEO ON CACHE BOOL "" FORCE)
+      set(SDL_OPENGLES OFF CACHE BOOL "" FORCE)
+      set(SDL_VULKAN OFF CACHE BOOL "" FORCE)
+    endif()
     set(SDL_DUMMYAUDIO ON CACHE BOOL "" FORCE)
     set(SDL_DISKAUDIO OFF CACHE BOOL "" FORCE)
     set(sdl_url "https://codeload.github.com/libsdl-org/SDL/tar.gz/refs/tags/release-${CT_OUTPUT_SDL_VERSION}")

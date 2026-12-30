@@ -1,0 +1,173 @@
+{
+  "endpoint": "private PulseAudio null sink monitored with parec, no physical output",
+  "case": [
+    "pulse-48k",
+    "s16",
+    16,
+    48000,
+    2
+  ],
+  "cases": [
+    {
+      "candidate": "paplay-reference",
+      "returncode": 0,
+      "stderr": "",
+      "playback_wall_ms": 2580.9336390000226,
+      "capture": {
+        "capture_bytes": 244844,
+        "capture_sha256": "a7e435a11339fc3e3ff49124980bb86f41c4ecce354a278f24bd6e321b894b73",
+        "expected_sha256": "3c92e0c7073a931ec28afc9bf8c3d26353209e0ac8e7588b5906f2bb67b7b4c0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": false,
+        "only_zero_outside_payload": false,
+        "exact_payload_once": false,
+        "leading_frames": null,
+        "trailing_frames": null
+      },
+      "monitor_stderr": ""
+    },
+    {
+      "candidate": "SDL3",
+      "returncode": 0,
+      "wall_ms": 1361.6824030000316,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "pulseaudio",
+          "device": "Null Output",
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 192
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 3.198,
+          "open_ms": 0.3336,
+          "start_call_ms": 0.0003,
+          "elapsed_ms": 1355.1875,
+          "process_cpu_ms": 47.751,
+          "peak_rss_kib": 8540,
+          "first_callback_ms": 0.0361,
+          "last_payload_callback_ms": 995.2704,
+          "max_inter_callback_gap_ms_before_eof": 2.8981,
+          "max_callback_work_us": 25.538,
+          "callbacks": 940,
+          "requested_client_frames": 64864,
+          "max_requested_client_frames": 192,
+          "supplied_frames": 48007,
+          "source_frames": 48007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 16857,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "removed_events": 0
+        }
+      ],
+      "playback_wall_ms": 1361.8987269999252,
+      "capture": {
+        "capture_bytes": 358236,
+        "capture_sha256": "fd3f4697b2db1ed09361dfce43d2231ab4ac8794f6771e01711541d12517be32",
+        "expected_sha256": "3c92e0c7073a931ec28afc9bf8c3d26353209e0ac8e7588b5906f2bb67b7b4c0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": false,
+        "only_zero_outside_payload": false,
+        "exact_payload_once": false,
+        "leading_frames": null,
+        "trailing_frames": null
+      },
+      "monitor_stderr": ""
+    },
+    {
+      "candidate": "miniaudio",
+      "returncode": 0,
+      "wall_ms": 1380.483465999987,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "pulseaudio",
+          "device": "Null Output",
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 192
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 4,
+          "initialization_ms": 2.3404,
+          "open_ms": 1.0721,
+          "start_call_ms": 0.1248,
+          "elapsed_ms": 1373.9121,
+          "process_cpu_ms": 25.99,
+          "peak_rss_kib": 7672,
+          "first_callback_ms": 0.0321,
+          "last_payload_callback_ms": 1022.7086,
+          "max_inter_callback_gap_ms_before_eof": 29.3137,
+          "max_callback_work_us": 0.862,
+          "callbacks": 969,
+          "requested_client_frames": 64812,
+          "max_requested_client_frames": 192,
+          "supplied_frames": 48007,
+          "source_frames": 48007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 16805,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "removed_events": 0
+        }
+      ],
+      "playback_wall_ms": 1380.6945110000015,
+      "capture": {
+        "capture_bytes": 361936,
+        "capture_sha256": "7177288640e991d032e8a90f1ace1e5a5aac8371e260f2a9012a6dbfc9603e01",
+        "expected_sha256": "3c92e0c7073a931ec28afc9bf8c3d26353209e0ac8e7588b5906f2bb67b7b4c0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": false,
+        "only_zero_outside_payload": false,
+        "exact_payload_once": false,
+        "leading_frames": null,
+        "trailing_frames": null
+      },
+      "monitor_stderr": ""
+    }
+  ],
+  "failures": [],
+  "server_info": "Server String: unix:<private-temp>/socket\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 0\nTile Size: 65472\nUser Name: runner\nServer Name: pulseaudio\nServer Version: 15.99.1\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: ct_test\nDefault Source: ct_test.monitor",
+  "server_log_tail": "W: [pulseaudio] authkey.c: Failed to open cookie file '<private-temp>/config/pulse/cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to load authentication key '<private-temp>/config/pulse/cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to open cookie file '/home/runner/.pulse-cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to load authentication key '/home/runner/.pulse-cookie': No such file or directory\nW: [pulseaudio] server-lookup.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11\nW: [pulseaudio] main.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11\n",
+  "ci_run": 14,
+  "classification": "Shared-path paplay reference not exact; not an isolated library fidelity oracle"
+}

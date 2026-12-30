@@ -51,7 +51,7 @@ access, run:
 ```sh
 python3 feasibility/output/pulse_compare.py \
   --sdl build/output/ct_output_sdl --miniaudio build/output/ct_output_miniaudio \
-  --output build/output/pulse-evidence.json
+  --output build/output/pulse-evidence.json --capture-dir build/output/pulse-captures
 ```
 
 A private PulseAudio daemon, null sink, explicit socket and monitor are
@@ -61,7 +61,11 @@ same monitor. Compare exact contiguous S16 PCM, wall time and candidate
 callback metrics. If the capture is not exact, the result is not
 qualified; a shared runner's timing observations are not hard real-time
 acceptance thresholds. Failed probe/empty/short capture fails the harness.
-The PulseAudio server is not PipeWire: PipeWire native and PulseAudio-on-
+A nonexact paplay reference precludes attributing a failure to either
+candidate. The isolated daemon fixes its default/alternate sample rate,
+records negotiated monitor/endpoint specs, and retains generated test
+PCM only when explicitly requested. Diagnostic near-exact anchors never
+satisfy the exact comparison. The PulseAudio server is not PipeWire: PipeWire native and PulseAudio-on-
 PipeWire must be measured on the reference system separately.
 
 ## Probe interface (test-only)
@@ -106,6 +110,11 @@ cmake -S feasibility/output -B build/output-android -G Ninja \
 cmake --build build/output-android --parallel 4
 ```
 
+SDL3 3.4.0's Android JNI code requires Android event/window implementation
+sources even for an audio-only caller; the Android build keeps the
+platform video subsystem but disables GL/GPU/Vulkan/rendering and the
+probe initializes only audio. This is an embedding/portability finding,
+not an authorization for a GUI requirement on the portable core.
 This is a cross-build of the native prototypes, not an Android application,
 Java/JNI bootstrap, routing test, API26 AAudio runtime claim, or 16 KiB
 page-size qualification. Miniaudio's pinned source defaults AAudio to
