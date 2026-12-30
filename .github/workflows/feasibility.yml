@@ -42,7 +42,7 @@ jobs:
       - name: Install test prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build python3 python3-mutagen python3-pil ffmpeg pkg-config libutfcpp-dev zlib1g-dev libasound2-dev libpulse-dev libpipewire-0.3-dev ${{ matrix.package }}
+          sudo apt-get install -y cmake ninja-build python3 python3-mutagen python3-pil ffmpeg pkg-config libutfcpp-dev zlib1g-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libsndfile1 libmpg123-0 ${{ matrix.package }}
       - name: Android arm64 API26 cross-compilation smoke
         if: matrix.patches == 'ON'
         run: |
@@ -141,11 +141,12 @@ jobs:
         if: matrix.patches == 'ON'
         run: |
           python3 feasibility/decoder/evaluate.py --probe build/feasibility/decoder/ct_decoder_probe --library-dir "$RUNNER_TEMP/ffmpeg-pinned/install/lib" --aac-ffmpeg "$CT_AAC_FIXTURE_FFMPEG" --output build/feasibility/decoder-evidence.json
+          python3 feasibility/decoder/qualification.py --probe build/feasibility/decoder/ct_decoder_probe --library-dir "$RUNNER_TEMP/ffmpeg-pinned/install/lib" --aac-ffmpeg "$CT_AAC_FIXTURE_FFMPEG" --extended --output build/feasibility/decoder-qualification-extended.json
           LD_LIBRARY_PATH="$RUNNER_TEMP/ffmpeg-pinned/install/lib:$LD_LIBRARY_PATH" ldd build/feasibility/decoder/ct_decoder_probe | tee build/feasibility/decoder-dependencies.txt
-          ! grep -Ei 'libtag|libsqlite|libSDL|libavdevice|libavfilter|libswscale' build/feasibility/decoder-dependencies.txt
+          if grep -Ei 'libtag|libsqlite|libSDL|libavdevice|libavfilter|libswscale|libsndfile|libvorbisfile|not found' build/feasibility/decoder-dependencies.txt; then exit 1; fi
       - name: Compare pinned portable output candidates and integrated signal path
         run: |
-          cmake -S feasibility/output -B build/output -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_OUTPUT_ALSA_TEST=ON -DCT_OUTPUT_EXTENDED=${{ matrix.patches }} -DCT_OUTPUT_INTEGRATED=ON -DCT_INTEGRATED_AAC_FFMPEG="$CT_AAC_FIXTURE_FFMPEG" -DCT_INTEGRATED_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib"
+          cmake -S feasibility/output -B build/output -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_OUTPUT_ALSA_TEST=ON -DCT_OUTPUT_EXTENDED=${{ matrix.patches }} -DCT_OUTPUT_INTEGRATED=ON -DCT_DECODER_QUALIFICATION=OFF -DCT_INTEGRATED_AAC_FFMPEG="$CT_AAC_FIXTURE_FFMPEG" -DCT_INTEGRATED_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib"
           cmake --build build/output --parallel 4
           ctest --test-dir build/output --output-on-failure
           ldd build/output/ct_output_sdl | tee build/output/sdl-dependencies.txt
@@ -177,6 +178,8 @@ jobs:
             build/sqlite-standalone/dependencies.txt
             build/feasibility/sqlite-evidence/
             build/feasibility/decoder-evidence.json
+            build/feasibility/decoder/qualification-evidence.json
+            build/feasibility/decoder-qualification-extended.json
             build/feasibility/decoder-dependencies.txt
             build/output/evidence.json
             build/output/integrated-evidence.json
@@ -194,7 +197,7 @@ jobs:
       - name: Install system development libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++ pkg-config python3 ffmpeg libavcodec-dev libavformat-dev libavutil-dev libmpg123-0 libasound2-dev libpulse-dev libpipewire-0.3-dev
+          sudo apt-get install -y cmake ninja-build g++ pkg-config python3 ffmpeg libavcodec-dev libavformat-dev libavutil-dev libmpg123-0 libasound2-dev libpulse-dev libpipewire-0.3-dev libsndfile1
       - name: Build and test standalone system decoder (non-distributed comparison)
         run: |
           cmake -S feasibility/decoder -B build/decoder-system -G Ninja -DCMAKE_BUILD_TYPE=Release -DCT_DECODER_ALLOW_GPL_TEST=ON
@@ -204,7 +207,7 @@ jobs:
           ldd build/decoder-system/ct_decoder_probe | tee build/decoder-system/dependencies.txt
       - name: Compare portable output candidates and integrated path on Ubuntu 24.04
         run: |
-          cmake -S feasibility/output -B build/output -G Ninja -DCMAKE_BUILD_TYPE=Release -DCT_OUTPUT_ALSA_TEST=ON -DCT_OUTPUT_INTEGRATED=ON -DCT_DECODER_ALLOW_GPL_TEST=ON
+          cmake -S feasibility/output -B build/output -G Ninja -DCMAKE_BUILD_TYPE=Release -DCT_OUTPUT_ALSA_TEST=ON -DCT_OUTPUT_INTEGRATED=ON -DCT_DECODER_QUALIFICATION=OFF -DCT_DECODER_ALLOW_GPL_TEST=ON
           cmake --build build/output --parallel 4
           ctest --test-dir build/output --output-on-failure
           for candidate in sdl miniaudio; do
@@ -217,6 +220,7 @@ jobs:
           name: feasibility-decoder-system
           path: |
             build/decoder-system/evidence.json
+            build/decoder-system/qualification-evidence.json
             build/decoder-system/dependencies.txt
             build/output/evidence.json
             build/output/integrated-evidence.json

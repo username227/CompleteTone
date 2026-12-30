@@ -8,6 +8,7 @@ extern "C" {
 #include <libavutil/samplefmt.h>
 #include <libavutil/error.h>
 }
+#include "short_vorbis.hpp"
 #include <algorithm>
 #include <bit>
 #include <chrono>
@@ -43,7 +44,8 @@ struct Layout {
 };
 struct Decoder {
     Format fmt;Codec codec;Packet packet{av_packet_alloc()};Frame frame{av_frame_alloc()};
-    AVStream* stream=nullptr;int index=-1;bool input_eof=false,draining=false;
+    AVStream* stream=nullptr;int index=-1;bool input_eof=false,draining=false,packet_pending=false;
+    ShortVorbisExtent vorbis_extent;
     double open_ms=0,first_frame_ms=-1;Clock::time_point started=Clock::now();
     explicit Decoder(const fs::path& path){
         require(packet&&frame,"allocation failure");
@@ -60,7 +62,23 @@ struct Decoder {
         avcheck(avcodec_parameters_to_context(codec.get(),stream->codecpar),"codec parameters");
         codec->pkt_timebase=stream->time_base;codec->thread_count=1;
         codec->err_recognition=AV_EF_CRCCHECK|AV_EF_CAREFUL|AV_EF_EXPLODE;
-        avcheck(avcodec_open2(codec.get(),dec,nullptr),"open codec");open_ms=elapsed(started);
+        avcheck(avcodec_open2(codec.get(),dec,nullptr),"open codec");
+        if(codec->codec_id==AV_CODEC_ID_VORBIS&&std::string_view(fmt->iformat->name)=="ogg"){
+            for(;;){
+                int read=av_read_frame(fmt.get(),packet.get());
+                avcheck(read,"read first Vorbis packet");
+                if(packet->stream_index==index)break;
+                av_packet_unref(packet.get());
+            }
+            require(!(packet->flags&AV_PKT_FLAG_CORRUPT),"corrupt first Vorbis packet");
+            vorbis_extent.inspect(path,*packet,*stream);
+            if(vorbis_extent.enabled())
+                for(unsigned i=0;i<fmt->nb_streams;++i)
+                    require(static_cast<int>(i)==index||(fmt->streams[i]->disposition&AV_DISPOSITION_ATTACHED_PIC),
+                            "multiplexed first/EOS Vorbis not qualified");
+            packet_pending=true;
+        }
+        open_ms=elapsed(started);
     }
     bool next(){
         av_frame_unref(frame.get());
@@ -68,13 +86,14 @@ struct Decoder {
             int rc=avcodec_receive_frame(codec.get(),frame.get());
             if(rc==0){
                 require(!frame->decode_error_flags&&!(frame->flags&AV_FRAME_FLAG_CORRUPT),"decoder reported corrupt frame");
+                vorbis_extent.observe(frame->nb_samples);
                 if(first_frame_ms<0)first_frame_ms=elapsed(started);
                 return true;
             }
-            if(rc==AVERROR_EOF)return false;
+            if(rc==AVERROR_EOF){vorbis_extent.finish();return false;}
             if(rc!=AVERROR(EAGAIN))avcheck(rc,"receive frame");
             require(!draining,"decoder requested input after drain");
-            if(!input_eof){
+            if(!input_eof&&!packet_pending){
                 for(;;){
                     av_packet_unref(packet.get());rc=av_read_frame(fmt.get(),packet.get());
                     if(rc==AVERROR_EOF){if(fmt->pb&&fmt->pb->error<0)avcheck(fmt->pb->error,"input I/O");input_eof=true;break;}
@@ -85,23 +104,27 @@ struct Decoder {
             if(input_eof){avcheck(avcodec_send_packet(codec.get(),nullptr),"drain codec");draining=true;}
             else {
                 require(!(packet->flags&AV_PKT_FLAG_CORRUPT),"corrupt packet");
+                vorbis_extent.prepare(*packet);
                 avcheck(avcodec_send_packet(codec.get(),packet.get()),"send packet");
+                packet_pending=false;
                 av_packet_unref(packet.get());
             }
         }
     }
     void seek(I sample,int rate){
+        require(!vorbis_extent.enabled(),"short Vorbis requires origin seek");
         I origin=stream->start_time==AV_NOPTS_VALUE?0:stream->start_time;
         auto delta=av_rescale_q(sample,AVRational{1,rate},stream->time_base);
         require(delta>=0&&origin<=std::numeric_limits<I>::max()-delta,"seek timestamp overflow");
         avcheck(av_seek_frame(fmt.get(),index,origin+delta,AVSEEK_FLAG_BACKWARD),"native seek");
         avcodec_flush_buffers(codec.get());av_packet_unref(packet.get());av_frame_unref(frame.get());
-        input_eof=false;draining=false;first_frame_ms=-1;started=Clock::now();
+        input_eof=false;draining=false;packet_pending=false;first_frame_ms=-1;started=Clock::now();
     }
     // MP4 AAC explicitly declares the presentation timeline. Respect exact
     // sample-unit duration when present; raw ADTS has no such authoritative
     // trim information. Do not extrapolate to arbitrary container durations.
     I presentation_frames(int rate)const{
+        if(vorbis_extent.enabled()){require(rate==stream->codecpar->sample_rate,"Vorbis presentation rate changed");return vorbis_extent.frames;}
         std::string_view demux=fmt->iformat->name;
         if(codec->codec_id==AV_CODEC_ID_AAC&&demux.starts_with("mov,")
             &&stream->time_base.num==1&&stream->time_base.den==rate
@@ -157,7 +180,7 @@ static fs::path input_path(const fs::path& root,const std::string& name,bool out
     if(output)require(!fs::exists(p),"output exists");else require(fs::is_regular_file(p),"missing fixture");
     return p;
 }
-static bool lgpl(const char* license){return std::string_view(license).find("LGPL")==0;}
+[[maybe_unused]] static bool lgpl(const char* license){return std::string_view(license).find("LGPL")==0;}
 static void licenses(){
     const std::string config=avcodec_configuration();
     require(config.find("--enable-nonfree")==std::string::npos,"nonfree FFmpeg refused");

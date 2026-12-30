@@ -50,11 +50,19 @@ def decode_ref(probe,ff,root,tracks,is_lossy,require_count=True):
             other=dec.cli_ref(ff,root,rec,fmt,name+".cli-reference",m["codec"],scalar="--disable-x86asm" in m["configuration"])
             # AAC's explicit sample-unit MP4 presentation extent is separately
             # qualified in 0.11.5. This is not a tolerance for transport.
-            if m["declared_presentation_frames"]>=0:
+            if m["declared_presentation_frames"]>=0 and m["codec"]=="aac":
                 check(len(other)>=len(data),"short AAC CLI reference")
                 other=other[:len(data)]
+            vorbis_reference=None
+            if m["declared_presentation_frames"]>=0 and m["codec"]=="vorbis":
+                original=dec.compare(data,other,fmt)
+                other,vorbis_reference=dec.vorbis_reference(root/name)
+                vorbis_reference["uncorrected_cli_comparison"]=original
             independent=dec.compare(data,other,fmt)
-            independent["reference"]="separate FFmpeg CLI; may differ by version/implementation"
+            independent["reference"]="independent libsndfile/libvorbisfile" if vorbis_reference else "separate FFmpeg CLI; may differ by version/implementation"
+            if vorbis_reference:
+                independent["details"]=vorbis_reference
+                check(independent.get("same_length") and independent.get("max_abs_difference",1)<=2**-15,"independent corrected Vorbis reference")
             if m["version"].split("-")[0]==dec.call([ff,"-version"]).stdout.decode().splitlines()[0].split()[2].split("-")[0]:
                 check(independent.get("same_length") and independent.get("max_abs_difference",1)<=2**-15,"same-release decoder comparison")
         expected.append(data)
@@ -197,11 +205,11 @@ def suite(a,root):
         check(lossy or b"".join(reference)==original,"split fixture source equality")
         fixtures[key]=(tracks,reference,fmt,rate,ch)
         results[key]={"native_reference":meta,"lossy":lossy,"total_frames":sum(t["frames"] for t in tracks),"capture":{}}
-    # A short Vorbis split exposed a real presentation-count discrepancy
-    # in the tested decoder/encoder combination. Preserve it as evidence;
-    # do not silently trim against the harness's known original duration.
+    # Regression for the previously broken first-and-EOS-page Vorbis
+    # split. Corrected presentation must match an independent Ogg Vorbis
+    # reference; both output candidates must capture that entire sequence.
     short_vorbis,_=encode_pair(ff,aac,root,"vorbis-short","s16",44100,2,16,"libvorbis",".ogg",["-q:a","5"])
-    short_vorbis_ref,short_vorbis_meta=decode_ref(a.decoder,ff,root,short_vorbis,True,require_count=False)
+    short_vorbis_ref,short_vorbis_meta=decode_ref(a.decoder,ff,root,short_vorbis,True)
     for record,meta in zip(short_vorbis,short_vorbis_meta):
         meta["ogg_eos_granule"]=ogg_eos_granule(root/record["file"])
         check(meta["ogg_eos_granule"]==record["frames"],"generated Vorbis EOS granule disagrees with original")
@@ -251,11 +259,12 @@ def suite(a,root):
                 tracks,refs,fmt,rate,ch=fixtures[codec]
                 desired=b"".join(x[o*8:] for x,o in zip(refs,offsets))
                 short["seek_suffix_"+codec]=fixed_capture(probe,root,name+"-seek-"+codec,spec_group("strict",fmt,rate,ch,tracks,offsets),desired,fmt,ch)
-        if any(m["frames"]!=m["source_frames"] for m in short_vorbis_meta):
-            short["short_vorbis_refusal"]=launch(probe,root,"null",[spec_group("refuse","f32",44100,2,short_vorbis),spec_group("strict","s16",44100,2,cd)],32768)
-            check("declared fixture extent" in short["short_vorbis_refusal"]["groups"][0]["producer_error"],"short Vorbis was not refused for count mismatch")
-        elif a.alsa:
+        if a.alsa:
             short["short_vorbis_exact"]=fixed_capture(probe,root,name+"-short-vorbis",spec_group("strict","f32",44100,2,short_vorbis),b"".join(short_vorbis_ref),"f32",2)
+            offsets=[137,211]
+            desired=b"".join(x[o*8:] for x,o in zip(short_vorbis_ref,offsets))
+            short["short_vorbis_seek_suffix"]=fixed_capture(probe,root,name+"-short-vorbis-seek",
+                spec_group("strict","f32",44100,2,short_vorbis,offsets),desired,"f32",2)
         timed_group=spec_group("strict","s32",192000,2,long)
         timed=launch(probe,root,"null",[timed_group]*(2 if a.extended else 1),32768,timeout=50)
         for stream in (x for x in timed["groups"] if x.get("kind")=="stream"):

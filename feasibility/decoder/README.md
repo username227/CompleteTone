@@ -1,4 +1,4 @@
-# FFmpeg decoder feasibility (0.11.5)
+# FFmpeg decoder feasibility (0.11.5–0.11.8)
 
 Private standalone C++20 prototype, not a player or production decoder API.
 Only deterministic generated non-musical PCM is used. No source music,
@@ -9,9 +9,10 @@ tagging, database, device output or resampling is involved.
 Prerequisites: CMake 3.22+, C/C++20 toolchain, Make, pkg-config, curl, tar,
 Python 3.8+, system FFmpeg CLI (fixture encoding/reference testing only).
 The CLI needs FLAC, ALAC, PCM, TTA, WavPack, native AAC, libmp3lame,
-libvorbis and libopus encoders. Optional independent MP3 comparison uses
-the system mpg123 shared library; other independent comparisons use the
-CLI's libvorbis and libopus decoders. Neither is an engine dependency.
+libvorbis and libopus encoders. The 0.11.8 qualification additionally
+requires the **test-only** shared runtimes libsndfile and mpg123
+(on Ubuntu/Debian: libsndfile1 and libmpg123-0) for independent Ogg
+Vorbis and MP3 comparisons. Neither is linked into the engine.
 
 The exact AAC/MP4 fixtures need the MP4 muxer's `-movie_timescale`
 option. Older test hosts (Ubuntu 22.04's FFmpeg 4.4) lack this option.
@@ -25,7 +26,7 @@ bash feasibility/decoder/build-aac-fixture-cli.sh build/ffmpeg-aac-fixtures \
 
 Set `-DCT_DECODER_AAC_FFMPEG="$PWD/build/ffmpeg-aac-fixtures/FFmpeg-n7.1.6/ffmpeg"`
 when configuring CMake, or pass `--aac-ffmpeg` with that executable to
-both quick and extended evaluator runs. The system CLI is still used for
+both quick and extended evaluator/qualification runs. The system CLI is still used for
 all other fixture generation and all CLI reference decoding. The separate
 CLI has statically linked FFmpeg components and is not linked into the
 probe or distributed with the engine. The exact AAC frame-count assertions
@@ -101,9 +102,48 @@ already-qualified sequential presentation for all tested formats. It is
 not an efficient production random-access strategy. AAC MP4 presentation
 duration is honored only for the explicitly supported sample-unit
 zero-start timeline; raw mode reports all decoded frames for comparison.
-No duration guessing or silence trimming is done. Failure can leave a
+The narrow first-and-EOS Vorbis correction also applies a verified explicit
+terminal granule without numerical sample modification. No duration guessing
+or silence trimming is done. Failure can leave a
 partial test output, which must never be interpreted as a successful
 decode.
 
 See [0.11.5 detailed evidence](../../docs/checkpoints/0.11.5-ffmpeg-decoding-feasibility.md)
 for exact results and unqualified conditions.
+
+
+## Remaining decoder qualification (0.11.8)
+
+By default the standalone CTest configuration runs the independent
+`feasibility_decoder_remaining` regression (12-second inputs) and writes
+`qualification-evidence.json` in the decoder binary directory. Run the
+longer (60-second) study explicitly:
+
+```sh
+python3 feasibility/decoder/qualification.py \
+  --probe build/decoder/ct_decoder_probe \
+  --library-dir build/ffmpeg-pinned/install/lib \
+  --extended --output build/decoder-qualification-extended.json
+```
+
+Pass `--aac-ffmpeg` as above on older fixture-generator hosts.
+`CT_DECODER_QUALIFICATION=OFF` skips only this additional study (CI
+uses it in the secondary output build because the primary decoder
+build has already run it); the original decoder and integrated signal
+path tests remain enabled. Fresh fixture directories, no original
+media. The report distinguishes count, independent-reference numeric
+alignment and byte-exact sequential/seek results.
+
+Probe strategies: `restart` (exact sequential origin decode);
+`advance` (retain the current native frame and decoder state for
+forward seeks, reopen for backward targets); `native`, `preroll:FRAMES`
+and `fresh-preroll:FRAMES` (experimental timestamp approaches, latter
+reopens context before the timestamp seek). Exactness is tested
+against native sequential PCM, not original lossy encoder inputs.
+The corrected Ogg first/EOS scope refuses native timestamp seek;
+ordinary multi-page files retain normal FFmpeg behavior. `raw`
+returns the untrimmed native overlap PCM for the narrow corrected
+case and decoded frames before the explicit AAC presentation extent.
+
+See [0.11.8 report](../../docs/checkpoints/0.11.8-remaining-decoder-qualification.md)
+for scoped source limits, measured evidence and remaining decisions.

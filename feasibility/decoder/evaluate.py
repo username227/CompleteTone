@@ -133,6 +133,45 @@ def cli_ref(ff, root, rec, fmt, name, decoder=None, scalar=False):
     return (root / name).read_bytes()
 
 
+def vorbis_reference(path):
+    """Independent Ogg demux + Vorbis decode via libsndfile/libvorbisfile.
+    Test-only; SF_INFO and sf_readf_float use the public libsndfile ABI.
+    No FFmpeg demuxer, decoder or tag/audio production dependency here.
+    """
+    libname=ctypes.util.find_library("sndfile")
+    check(bool(libname),"test-only libsndfile runtime unavailable")
+    lib=ctypes.CDLL(libname)
+    class Info(ctypes.Structure):
+        _fields_=[("frames",ctypes.c_int64),("samplerate",ctypes.c_int),
+                  ("channels",ctypes.c_int),("format",ctypes.c_int),
+                  ("sections",ctypes.c_int),("seekable",ctypes.c_int)]
+    P=ctypes.c_void_p; L=ctypes.c_int64; I=ctypes.c_int
+    signatures={"sf_open":([ctypes.c_char_p,I,ctypes.POINTER(Info)],P),
+        "sf_readf_float":([P,ctypes.POINTER(ctypes.c_float),L],L),
+        "sf_error":([P],I),"sf_close":([P],I),"sf_version_string":([],ctypes.c_char_p)}
+    for name,(args,result) in signatures.items():
+        fn=getattr(lib,name);fn.argtypes=args;fn.restype=result
+    info=Info();handle=lib.sf_open(os.fsencode(path),0x10,ctypes.byref(info))
+    check(bool(handle),"independent Vorbis open failed")
+    try:
+        check(1<=info.channels<=64 and info.samplerate>0 and info.format==0x200060,
+              "independent reference not Ogg Vorbis")
+        buf=(ctypes.c_float*(4096*info.channels))();data=bytearray()
+        while True:
+            n=lib.sf_readf_float(handle,buf,4096)
+            check(0<=n<=4096,"independent Vorbis read")
+            if not n:break
+            data.extend(ctypes.string_at(buf,n*info.channels*4))
+        check(lib.sf_error(handle)==0,"independent Vorbis read error")
+        check(len(data)//(4*info.channels)==info.frames,"independent Vorbis extent mismatch")
+        if sys.byteorder!="little":
+            a=array.array("f");a.frombytes(data);a.byteswap();data=a.tobytes()
+        return bytes(data),{"frames":info.frames,"rate":info.samplerate,"channels":info.channels,
+                            "sections":info.sections,"implementation":lib.sf_version_string().decode()}
+    finally:
+        lib.sf_close(handle)
+
+
 def mpg123_reference(path, rate, channels):
     # Independent system mpg123 decoder, optional test-only dependency.
     libname=ctypes.util.find_library("mpg123")
@@ -209,7 +248,7 @@ def check_fixture(probe, ff, root, rec, lossy, quick, cli_version, require_nativ
         result["exact_source_pcm"]=True
     else:
         reference=cli_ref(ff,root,rec,fmt,tag+".cli",meta["codec"],scalar="--disable-x86asm" in meta["configuration"])
-        if meta["declared_presentation_frames"]>=0:
+        if meta["declared_presentation_frames"]>=0 and meta["codec"]=="aac":
             # Comparison to the decoder's raw output before applying explicit
             # MP4 presentation extent; the CLI often writes padded final frames.
             rawmeta,_=native(probe,root,tag,tag+".raw-decoded",raw=True)
@@ -219,6 +258,14 @@ def check_fixture(probe, ff, root, rec, lossy, quick, cli_version, require_nativ
             check(meta["frames"]==meta["declared_presentation_frames"],f"{tag}: declared extent not honored")
             check(len(reference)>=len(data),f"{tag}: short CLI reference")
             reference=reference[:len(data)]
+        if meta["codec"]=="vorbis" and meta["declared_presentation_frames"]>=0:
+            # FFmpeg CLI shares the affected uncorrected demux path. Use
+            # independent native Ogg+Vorbis reference for the corrected scope.
+            independent, details=vorbis_reference(root/tag)
+            cli_difference=compare(data,reference,fmt)
+            result["uncorrected_ffmpeg_cli_comparison"]=cli_difference
+            reference=independent
+            result["independent_vorbis_reference"]=details
         delta=compare(data,reference,fmt)
         same_release=meta["version"].split("-")[0]==cli_version.split("-")[0]
         if same_release:
@@ -412,3 +459,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

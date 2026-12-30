@@ -18,6 +18,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(ct_decoder_probe PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 set(CT_DECODER_RUNTIME_DIR "" CACHE PATH "Isolated pinned library directory for native test subprocesses")
+option(CT_DECODER_QUALIFICATION "Run the independent 0.11.8 decoder qualification tests" ON)
 if(BUILD_TESTING)
     find_package(Python3 3.8 REQUIRED COMPONENTS Interpreter)
     find_program(CT_DECODER_FFMPEG NAMES ffmpeg REQUIRED)
@@ -33,4 +34,12 @@ if(BUILD_TESTING)
       COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/evaluate.py"
         --probe "$<TARGET_FILE:ct_decoder_probe>" --ffmpeg "${CT_DECODER_FFMPEG}" --quick ${runtime_args})
     set_tests_properties(feasibility_decoder_pcm PROPERTIES TIMEOUT 180)
+    if(CT_DECODER_QUALIFICATION)
+        add_test(NAME feasibility_decoder_remaining
+          COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/qualification.py"
+            --probe "$<TARGET_FILE:ct_decoder_probe>" --ffmpeg "${CT_DECODER_FFMPEG}"
+            --output "${CMAKE_CURRENT_BINARY_DIR}/qualification-evidence.json" ${runtime_args})
+        set_tests_properties(feasibility_decoder_remaining PROPERTIES TIMEOUT 300)
+    endif()
 endif()
+
