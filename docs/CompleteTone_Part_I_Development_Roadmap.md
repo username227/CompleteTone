@@ -1,7 +1,7 @@
 # CompleteTone — Part I: Engine development roadmap
 
 **Date:** December 24, 2026; revised December 29, 2026  
-**Status:** Planning roadmap with approved checkpoints 0.3–0.10 API, toolchain, dependency-shortlist, module architecture, public-contract, common track/metadata/identity, portable playback-group and benchmark/qualification decisions; targeted 0.11.1–0.11.5 feasibility work completed and 0.11.6 comparative output experiments recorded on the feasibility branch; further high-risk qualification pending; not blanket authorization to implement.  
+**Status:** Planning roadmap with approved checkpoints 0.3–0.10 API, toolchain, dependency-shortlist, module architecture, public-contract, common track/metadata/identity, portable playback-group and benchmark/qualification decisions; targeted 0.11.1–0.11.8 feasibility work completed and 0.11.9 comparative device/output qualification in progress on the feasibility branch; further high-risk qualification pending; not blanket authorization to implement.  
 **Scope:** Engine only. Parts II (Linux application) and III (Android application) remain pending separate review.
 
 Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. C++20 and initial toolchain policy are selected at 0.4; public API conventions are agreed at 0.7, the common track/metadata/identity model at 0.8, the portable playback-group convention at 0.9, and qualification methodology/refined architecture policies at 0.10. Production backend dependencies and concrete module API signatures/implementations remain undecided.
@@ -369,3 +369,38 @@ The [integrated feasibility report](checkpoints/0.11.7-integrated-signal-path-fe
 ### 0.11.8 follow-up — remaining decoder qualification
 
 The [remaining-decoder feasibility report](checkpoints/0.11.8-remaining-decoder-qualification.md) records a narrow verified first-and-EOS Ogg Vorbis correction (explicit terminal granule, physical page/CRC and FFmpeg packet-overlap geometry, independent libsndfile/libvorbisfile reference, exact original-native PCM prefix and exact downstream SDL3/miniaudio whole and seek-suffix captures). It supersedes the 0.11.7 short-Vorbis refusal only for the validated scope; unusual origins, chained/multiplexed files and unqualified geometry are not inferred or silently trimmed. Test-only independent oracles are not engine dependencies. Expanded 60-second native seek studies cover MP3 CBR/VBR/ABR, MPEG-2 mono, missing Xing/alternate encoder, multiple Opus frame modes, and AAC PNS-on/off. All tested origin/restart and sequential forward-advance seeks are sample-exact; 250 ms pre-roll shows strong MP3/Opus evidence, but arbitrary AAC PNS-enabled timestamp seeking remains nonexact even with much longer pre-roll. Retain exact references/fallback and explicitly qualify future fast strategies; do not disable codec features or alter source media. Very short MP3 sources sometimes have longer *declared* Xing/Info presentations (independently confirmed by mpg123); AAC movie timescale rounding and ADTS missing trim remain source metadata limitations, not license to infer original duration. CI #16 closed 0.11.7's targeted test gate including exact independent real-time virtual PulseAudio captures. Both portable output candidates remain viable; the proposed next comparative device/output qualification and remaining storage/recovery, independent consumption and consolidated backend selection work remain within broader 0.11 before architecture approval. No production implementation, blanket codec qualification, new dependency, unapproved numerical target or final SDL3/miniaudio selection is claimed.
+
+### 0.11.9 follow-up — comparative device/output qualification and decoder gates
+
+Owner agreement after CI #17 (all four configurations green): FFmpeg
+remains recommended for conditional consolidated adoption at the end
+of 0.11; correctness of seeking and practical responsiveness are
+mandatory, not optional future enhancements. The
+[deferred decoder production register](checkpoints/0.11-deferred-decoder-production-gates.md)
+assigns explicit outstanding issues, safe interim treatment, production
+checkpoints (7.2/7.4/7.7/7.13–7.17, 9.16 and relevant audits), evidence
+and mandatory closure criteria. Retain exact origin/forward fallback,
+no arbitrary sample modification or inferred trim. Measure long
+continuous recordings including late/backward/random seeks and agree
+evidence-based performance targets before acceptance, particularly
+relevant to classical collections. A scope exception or fundamental
+backend incompatibility needs explicit owner review.
+
+The [0.11.9 comparative evidence and decision handoff](checkpoints/0.11.9-comparative-device-output-qualification.md)
+adds strict native geometry checks, explicit direct ALSA PCM and
+exclusive-request diagnostics, ordinary device enumeration, independently
+captured rate/precision/reopen and converting-path negative controls,
+private native PipeWire vs PulseAudio compatibility/monitor and virtual
+device-removal/recovery comparison, and an opt-in reference owner
+hardware procedure. The pinned source review distinguishes SDL3's
+Android SDK31+ I32 AAudio request from miniaudio's I16/float path,
+and miniaudio's exclusive request from actual granted mode. Neither
+establishes real device behavior. No production routing, polling,
+automatic resampling or DSP default approved. Real Linux device
+negotiation/loopback, native PipeWire/ViPER4Linux coexistence, physical
+hotplug, Android app/runtime/route/actual sharing, mixed-rate seamless
+transitions and final backend selection remain explicit gates.
+Use CI evidence and owner reference tests separately; do not treat
+a discovery harness passing as qualification of every observed mode.
+No change to the remaining 0.11 storage/recovery/independent-consumer
+requirements, main branch, or original media.

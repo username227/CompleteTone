@@ -182,6 +182,7 @@ jobs:
             build/feasibility/decoder-qualification-extended.json
             build/feasibility/decoder-dependencies.txt
             build/output/evidence.json
+            build/output/device-qualification.json
             build/output/integrated-evidence.json
             build/output/integrated-*-ldd.txt
             build/output/pulse-evidence.json
@@ -214,6 +215,10 @@ jobs:
             ldd "build/output/ct_integrated_$candidate" | tee "build/output/integrated-$candidate-ldd.txt"
             if grep -Ei 'libtag|libsqlite|not found' "build/output/integrated-$candidate-ldd.txt"; then exit 1; fi
           done
+      - name: Private native PipeWire versus PulseAudio-compatible PipeWire
+        run: |
+          sudo apt-get install -y pipewire pipewire-bin pipewire-pulse wireplumber pulseaudio-utils dbus
+          dbus-run-session -- python3 feasibility/output/pipewire_compare.py --sdl build/output/ct_output_sdl --miniaudio build/output/ct_output_miniaudio --output build/output/pipewire-evidence.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -222,6 +227,8 @@ jobs:
             build/decoder-system/evidence.json
             build/decoder-system/qualification-evidence.json
             build/decoder-system/dependencies.txt
+            build/output/pipewire-evidence.json
             build/output/evidence.json
+            build/output/device-qualification.json
             build/output/integrated-evidence.json
             build/output/integrated-*-ldd.txt

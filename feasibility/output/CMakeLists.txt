@@ -136,6 +136,16 @@ if(BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
   add_test(NAME output_qualification COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/evaluate.py"
       ${probes} ${flags} --output "${CMAKE_CURRENT_BINARY_DIR}/evidence.json")
   set_tests_properties(output_qualification PROPERTIES TIMEOUT 150)
+  set(device_flags)
+  if(CT_OUTPUT_ALSA_TEST)
+    list(APPEND device_flags --alsa)
+  endif()
+  add_test(NAME output_device_qualification COMMAND "${Python3_EXECUTABLE}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/device_qualification.py" ${probes} ${device_flags}
+      --output "${CMAKE_CURRENT_BINARY_DIR}/device-qualification.json")
+  set_tests_properties(output_device_qualification PROPERTIES TIMEOUT 100)
+  add_test(NAME output_pipewire_comparator_selftest COMMAND "${Python3_EXECUTABLE}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/pipewire_compare.py" --self-test)
 endif()
 
 # 0.11.7 uses the identical decoder and low-level output implementation in a

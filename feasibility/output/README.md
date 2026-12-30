@@ -119,3 +119,133 @@ This is a cross-build of the native prototypes, not an Android application,
 Java/JNI bootstrap, routing test, API26 AAudio runtime claim, or 16 KiB
 page-size qualification. Miniaudio's pinned source defaults AAudio to
 API27 at runtime; the API26 override is not enabled.
+
+## 0.11.9 owner-run reference device qualification
+
+Read [the comparative checkpoint](../../docs/checkpoints/0.11.9-comparative-device-output-qualification.md).
+The new quick tests use isolated software endpoints only. Build as at the
+top of this README. Run `ctest --test-dir build/output --output-on-failure`
+and examine `device-qualification.json`. A strict pre-start check validates
+library client/negotiated rate, format and mono/stereo map; an end check
+is not continuous runtime stability or actual hardware/DAC proof. The
+converting PCM negative control demonstrates why independent delivery
+evidence is still necessary. Probe environment
+`CT_OUTPUT_REQUIRE_NATIVE=1` is explicit; no production behavior is set.
+
+### Direct hardware — explicit opt-in, Linux
+
+Only reference owner-run commands below produce physical audio. Use safe
+listening levels; fixtures use low-amplitude generated noise, not music.
+No services or audio configuration are changed. Enumerate with:
+
+```sh
+aplay -l
+build/output/ct_output_sdl alsa --list
+build/output/ct_output_miniaudio alsa --list
+```
+
+Replace `hw:1,0` with the chosen playback PCM from `aplay -l`. Do not assume
+that example is your hardware. Run the same target and formats for both:
+
+```sh
+python3 feasibility/output/owner_hardware.py \
+  --sdl build/output/ct_output_sdl \
+  --miniaudio build/output/ct_output_miniaudio \
+  --device hw:1,0 --case cd --case 48k --case hi96 --case hi192 \
+  --confirm-physical-output --output direct-hardware.json
+```
+
+The owner can additionally add `--test-contention`: this attempts a
+brief **silent** identical-format second ALSA open only when the first
+stream's PID is observed in kernel status, then retests after closure.
+The evidence includes errors, actual hw_params, PCM status, PID
+correlation and before/after observations. Hardware busy or unsupported
+format is recorded, not worked around automatically; do not forcibly
+kill a sound server to obtain positive results. A busy second open with
+a successful post-close reference indicates contention on that specific
+hardware under those conditions, not universal exclusivity. If kernel
+PID isn't exposed, attribution remains unqualified. Real captured
+digital loopback with independent clock/format and exact reference
+comparison is required for any stronger end-to-end PCM fidelity claim;
+avoid analog or Bluetooth capture as proof of identical integer samples.
+
+### PipeWire and optional ViPER — reference host
+
+Generate a fresh fixture directory (no playback during generation):
+
+```sh
+python3 feasibility/output/device_qualification.py --prepare ct-reference-fixtures
+build/output/ct_output_sdl pipewire --list
+build/output/ct_output_miniaudio pulseaudio --list
+```
+
+Use exact enumerated device names for the intended common physical
+sink or the explicit current default if routing is independently
+verified. The two libraries may list different human-readable names
+for the same sink. Retain the JSON stdout and stderr; these commands
+play the same synthetic 48 kHz stereo source (substitute exact device
+names for `default` if desired):
+
+```sh
+CT_OUTPUT_REQUIRE_NATIVE=1 build/output/ct_output_sdl pipewire s16 48000 2 256 \
+  ct-reference-fixtures/48k-a.raw ct-reference-fixtures/48k-b.raw default
+CT_OUTPUT_REQUIRE_NATIVE=1 build/output/ct_output_miniaudio pulseaudio s16 48000 2 256 \
+  ct-reference-fixtures/48k-a.raw ct-reference-fixtures/48k-b.raw default
+```
+
+Repeat equivalent cases from manifest.json (cd 44100 s16 stereo;
+hi96 96000 s32 effective 24 stereo; hi192 192000 full s32 stereo; float
+48000 f32 stereo). A strict refusal is valid evidence; for a separate,
+explicitly labelled conversion diagnostic rerun without that setting.
+Record `pactl info`, `pactl list short sinks`, `wpctl status`, `pw-top`
+while playing and relevant `pw-dump` nodes/links/Format; note PipeWire
+graph and real device rate/format, which candidate driver connects,
+physical sink route and CPU/resources. Owner can use a local monitor
+capture at identical rate/format with independent source reference and
+the exact frame-contiguous comparator; difference in graph/monitor
+representation must be documented, not silently normalized.
+Avoid recording unrelated streams or sharing private system metadata.
+Compare with ViPER bypassed and then explicitly enabled using current
+owner controls; do not script resetting the user's graph or DSP.
+Enabled DSP's changed PCM is expected and cannot be called bit-perfect.
+Verify routing to the intended sink, bypass, no unexpected additional
+conversion, visually/device-observed underruns, disconnect/reconnect
+and explicit fresh session; record actual failure vs completed
+submission, not inferred playback. Do not unplug a device holding
+important work or force a bad route. Mixed-rate sessions are distinct
+from truly uninterrupted same-rate gapless playback.
+
+For a disposable Linux runner with no physical PCM and all PipeWire
+packages, the isolated automated study runs separate from the owner
+graph:
+
+```sh
+dbus-run-session -- python3 feasibility/output/pipewire_compare.py \
+  --sdl build/output/ct_output_sdl --miniaudio build/output/ct_output_miniaudio \
+  --output build/output/pipewire-evidence.json
+```
+
+Never run this with the real user session's server or a physical PCM;
+the script uses its own private runtime and refuses physical devices.
+It is a discovery harness: modified output, failed references and
+candidate refusals stay unqualified even when the experiment ran
+successfully. The earlier bare-PulseAudio monitor remains its own
+independent regression.
+
+### Android reference
+
+Previous native arm64 API26 cross-build smoke remains. Actual owner
+testing requires proper app/Activity bootstrapping for SDL JNI and
+audio permission/lifecycle (no permission to record audio requested by
+these playback probes); a standalone Android shell executable alone
+is not sufficient for an app-level comparison. Use the same generated
+PCM, explicit AAudio selection, same owned physical route and actual
+granted AAudio sharing/format/rate/channel observations. SDL3 requests
+I32 on API31+; pinned miniaudio AAudio requests I16 or FLOAT and exposes
+requested sharing mode, not proof of granted exclusive. Expand native
+Android test app/bootstrap and actual sharing mode/xrun observations
+before claiming runtime qualification; Bluetooth codec and audio stack
+may change data independently. Neither candidate gains credit for
+unobserved high-resolution or exclusive behavior. No APK installation,
+root modification, audio settings change or private music is included
+in this checkpoint.

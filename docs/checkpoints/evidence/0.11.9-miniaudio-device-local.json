@@ -1,0 +1,572 @@
+{
+  "scope": "strict software device qualification only",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "revision": null,
+  "enumeration": {
+    "miniaudio": [
+      {
+        "name": "NULL Playback Device",
+        "default": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "candidate": "miniaudio",
+      "test": "strict repeated native null",
+      "returncode": 0,
+      "wall_ms": 349.6605660000114,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "null",
+          "device": "NULL Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0217,
+          "open_ms": 0.7552,
+          "start_call_ms": 0.2007,
+          "elapsed_ms": 172.1427,
+          "process_cpu_ms": 3.735,
+          "peak_rss_kib": 2200,
+          "first_callback_ms": 0.2328,
+          "last_payload_callback_ms": 111.2841,
+          "max_inter_callback_gap_ms_before_eof": 10.1359,
+          "max_callback_work_us": 24.859,
+          "callbacks": 29,
+          "requested_client_frames": 7424,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2125,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        },
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "null",
+          "device": "NULL Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0044,
+          "open_ms": 0.1752,
+          "start_call_ms": 0.0848,
+          "elapsed_ms": 172.0832,
+          "process_cpu_ms": 2.781,
+          "peak_rss_kib": 2300,
+          "first_callback_ms": 0.0792,
+          "last_payload_callback_ms": 111.2574,
+          "max_inter_callback_gap_ms_before_eof": 10.1383,
+          "max_callback_work_us": 1.647,
+          "callbacks": 29,
+          "requested_client_frames": 7424,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2125,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ]
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 2.3928089999571966,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 2.8079929998057196,
+      "stderr": "probe refused: use numeric hw:CARD,DEVICE, without plugins or subdevice selection\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 3.0610660001002543,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "generic ALSA exclusive request refused",
+      "returncode": 1,
+      "wall_ms": 3.259537000076307,
+      "stderr": "probe refused: ALSA exclusive request needs explicit direct hw PCM\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "absent device refusal",
+      "returncode": 1,
+      "wall_ms": 3.709203999960664,
+      "stderr": "probe refused: requested playback device absent or ambiguous\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unqualified strict multichannel refusal",
+      "returncode": 1,
+      "wall_ms": 5.029433000117933,
+      "stderr": "probe refused: strict multichannel mapping not qualified; use explicit mapped experiment\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 25.143886000023485,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 11,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 1.603,
+          "open_ms": 6.9845,
+          "start_call_ms": 0.073,
+          "elapsed_ms": 2.3523,
+          "process_cpu_ms": 17.883,
+          "peak_rss_kib": 4640,
+          "first_callback_ms": 0.0672,
+          "last_payload_callback_ms": 0.1535,
+          "max_inter_callback_gap_ms_before_eof": 0.0338,
+          "max_callback_work_us": 3.631,
+          "callbacks": 1600,
+          "requested_client_frames": 409600,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 403860,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 1638400,
+        "capture_sha256": "70f4b2b03c6b965ffb8f4050f7757504620946748debe47bc03ba61f718d80da",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 403860
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "48k",
+      "returncode": 0,
+      "wall_ms": 29.305695999937598,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 11,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.4098,
+          "open_ms": 7.6657,
+          "start_call_ms": 0.1021,
+          "elapsed_ms": 3.0584,
+          "process_cpu_ms": 16.461,
+          "peak_rss_kib": 4636,
+          "first_callback_ms": 0.0922,
+          "last_payload_callback_ms": 0.1563,
+          "max_inter_callback_gap_ms_before_eof": 0.0197,
+          "max_callback_work_us": 3.482,
+          "callbacks": 1433,
+          "requested_client_frames": 366848,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 6247,
+          "source_frames": 6247,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 360601,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 1467392,
+        "capture_sha256": "34925b7fbd646ee1c5fc001f29cdeeb04030e13c727a870f3a598f1a6bf614bf",
+        "expected_sha256": "bfc993cc57784921792ef2ff7abe89c5e4bc71e9339180eaefa1fb382ad292b1",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 360601
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "hi96",
+      "returncode": 0,
+      "wall_ms": 26.39692700017804,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 11,
+          "client": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 1.5693,
+          "open_ms": 5.7367,
+          "start_call_ms": 1.668,
+          "elapsed_ms": 4.665,
+          "process_cpu_ms": 18.693,
+          "peak_rss_kib": 4664,
+          "first_callback_ms": 0.1622,
+          "last_payload_callback_ms": 0.2671,
+          "max_inter_callback_gap_ms_before_eof": 0.0186,
+          "max_callback_work_us": 3.092,
+          "callbacks": 1726,
+          "requested_client_frames": 441856,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 12487,
+          "source_frames": 12487,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 429369,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 3534848,
+        "capture_sha256": "fb36331664118fb6a8bfa1cc8072598a2dc67ba9693615954cc95f0f11c03fa9",
+        "expected_sha256": "329142c2bc5f6e8fe70602e3cef0bc89ffe8a9c6bfddbcc78738945895cc30d6",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 429369
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "hi192",
+      "returncode": 0,
+      "wall_ms": 27.673367000033977,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 11,
+          "client": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.8677,
+          "open_ms": 6.2118,
+          "start_call_ms": 0.641,
+          "elapsed_ms": 1.7448,
+          "process_cpu_ms": 18.752,
+          "peak_rss_kib": 4792,
+          "first_callback_ms": 0.0703,
+          "last_payload_callback_ms": 0.251,
+          "max_inter_callback_gap_ms_before_eof": 0.0186,
+          "max_callback_work_us": 2.782,
+          "callbacks": 885,
+          "requested_client_frames": 226560,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 24967,
+          "source_frames": 24967,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 201593,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 1812480,
+        "capture_sha256": "a0a09a7028f313a7fc934079a2e67d06c98cb833ac19813f453737f0094a6864",
+        "expected_sha256": "513572dcd0ca3ff6a2b2ed6bc06ebc221217c932ae5c6337c7f85062931e3dc0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 201593
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 62.6204449999932,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 11,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.3581,
+          "open_ms": 7.9305,
+          "start_call_ms": 0.0924,
+          "elapsed_ms": 20.7528,
+          "process_cpu_ms": 36.198,
+          "peak_rss_kib": 4636,
+          "first_callback_ms": 0.0803,
+          "last_payload_callback_ms": 0.1339,
+          "max_inter_callback_gap_ms_before_eof": 0.0201,
+          "max_callback_work_us": 3.32,
+          "callbacks": 99,
+          "requested_client_frames": 25344,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 19604,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 101376,
+        "capture_sha256": "2b92f1926739dab242f065deaeda6913e778f15856d4ff8d68ea6a7106cd8a3a",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 19604
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "forced converting ALSA PCM negative control",
+      "returncode": 1,
+      "wall_ms": 26.029504000007364,
+      "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nprobe refused: native geometry refused: requested s32/44100/2, negotiated s16/48000/2\n",
+      "cycles": [],
+      "classification": "explicit conversion/open refused; no native qualification"
+    }
+  ],
+  "failures": []
+}

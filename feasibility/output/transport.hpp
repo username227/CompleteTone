@@ -43,7 +43,7 @@ struct Input {
     std::atomic<unsigned> started{0}, stopped{0}, rerouted{0};
     std::size_t size() const { return first.size() + second.size(); }
     void prepare_playback() {}
-    void validate_device(const struct Spec&,const struct Result&) {}
+    void validate_device(const struct Spec&,const struct Result&);
     void prepare_alsa_permutation() {
         const auto width=frame_bytes/6;
         const unsigned positions[6]={0,1,4,5,2,3};
@@ -107,15 +107,58 @@ struct Spec {
     unsigned rate{}, channels{}, period{};
 };
 struct Result {
-    std::string candidate, version, backend, device, input_adaptation="none";
+    std::string candidate, version, backend, device, input_adaptation="none", direct_alsa_pcm;
     Spec client, negotiated;
     std::vector<int> client_channel_map, device_channel_map;
-    unsigned device_count{}, internal_periods{}, removed_events{};
-    bool enum_ok{};
+    unsigned device_count{}, internal_periods{}, removed_events{}, format_changed_events{};
+    bool enum_ok{}, native_geometry_at_close{}, exclusive_requested{};
     double init_ms{}, open_ms{}, start_ms{}, elapsed_ms{}, cpu_ms{};
     long peak_rss_kib = -1;
 };
 
+// The strict experiment checks the library boundary, not hardware/DAC or
+// server DSP. Multi-channel mapping remains a separate qualified adapter.
+inline bool same_geometry(const Spec& a,const Spec& b) {
+    return a.format==b.format && a.rate==b.rate && a.channels==b.channels;
+}
+inline bool strict_requested() {
+    const char* value=std::getenv("CT_OUTPUT_REQUIRE_NATIVE");return value && std::string(value)=="1";
+}
+inline void Input::validate_device(const Spec& request,const Result& r) {
+    if(!strict_requested()) return;
+    const auto describe=[](const Spec& x){return x.format+"/"+std::to_string(x.rate)+"/"+std::to_string(x.channels);};
+    if(!same_geometry(request,r.negotiated) || !same_geometry(request,r.client))
+        throw std::runtime_error("native geometry refused: requested "+describe(request)+", negotiated "+describe(r.negotiated));
+    if(request.channels>2) throw std::runtime_error("strict multichannel mapping not qualified; use explicit mapped experiment");
+    if(r.candidate=="SDL3") {
+        if(!r.device_channel_map.empty() && r.device_channel_map.size()!=request.channels)
+            throw std::runtime_error("native SDL channel mapping refused");
+        for(std::size_t i=0;i<r.device_channel_map.size();++i)
+            if(r.device_channel_map[i]!=static_cast<int>(i))
+                throw std::runtime_error("native SDL channel mapping refused");
+    } else if(r.client_channel_map!=r.device_channel_map ||
+              (request.channels==2 && r.client_channel_map!=std::vector<int>{2,3})) {
+        throw std::runtime_error("native miniaudio channel mapping refused");
+    }
+}
+inline bool flag(const char* name) {
+    const char* value=std::getenv(name);return value && std::string(value)=="1";
+}
+// Physical ALSA access is owner opt-in. No arbitrary PCM expressions,
+// plugins, default fallback or string-to-device-name ambiguity here.
+inline bool direct_hw(const std::string& driver,const std::string& name) {
+    if(name.rfind("hw:",0)!=0) return false;
+    if(driver!="alsa" || !flag("CT_OUTPUT_DIRECT_HW_TEST") || !strict_requested())
+        throw std::runtime_error("direct ALSA hw requires explicit owner opt-in and native geometry check");
+    const auto comma=name.find(',',3);
+    auto digits=[](const std::string& x) {
+        return !x.empty() && x.size()<=3 &&
+            std::all_of(x.begin(),x.end(),[](char c){return c>='0'&&c<='9';});
+    };
+    if(comma==std::string::npos || !digits(name.substr(3,comma-3)) || !digits(name.substr(comma+1)))
+        throw std::runtime_error("use numeric hw:CARD,DEVICE, without plugins or subdevice selection");
+    return true;
+}
 inline double ms(Clock::time_point a, Clock::time_point b) {
     return std::chrono::duration<double, std::milli>(b-a).count();
 }
@@ -147,6 +190,9 @@ template<class Source> void emit(const Result& r, const Source& s) {
     std::cout << std::fixed << std::setprecision(4)
         << "{\"candidate\":" << quote(r.candidate) << ",\"version\":" << quote(r.version)
         << ",\"backend\":" << quote(r.backend) << ",\"device\":" << quote(r.device)
+        << ",\"direct_alsa_pcm\":" << quote(r.direct_alsa_pcm)
+        << ",\"exclusive_requested\":" << (r.exclusive_requested ? "true":"false")
+        << ",\"native_geometry_at_close\":" << (r.native_geometry_at_close ? "true":"false")
         << ",\"input_adaptation\":" << quote(r.input_adaptation) << ",\"enumeration_ok\":" << (r.enum_ok ? "true":"false")
         << ",\"device_count\":" << r.device_count << ",\"client\":";
     emit_spec(r.client); std::cout << ",\"negotiated\":"; emit_spec(r.negotiated);
@@ -171,6 +217,7 @@ template<class Source> void emit(const Result& r, const Source& s) {
         << ",\"started_notifications\":" << s.started.load()
         << ",\"stopped_notifications\":" << s.stopped.load()
         << ",\"rerouted_notifications\":" << s.rerouted.load()
+        << ",\"format_changed_events\":" << r.format_changed_events
         << ",\"removed_events\":" << r.removed_events << "}\n";
 }
 inline unsigned number(const std::string& str, unsigned min, unsigned max) {
@@ -233,8 +280,32 @@ template<class Source> void SDLCALL supply_sdl(void* user, SDL_AudioStream* stre
 inline void require_sdl(bool ok, const char* what) {
     if (!ok) throw std::runtime_error(std::string(what)+": "+SDL_GetError());
 }
+inline void list_devices(const std::string& driver) {
+    const std::string actual=driver=="null"?"dummy":driver;
+    require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DRIVER,actual.c_str()),"select SDL driver");
+    require_sdl(SDL_Init(SDL_INIT_AUDIO),"initialize SDL audio");
+    struct Quit {~Quit(){SDL_Quit();}} quit;
+    if(!SDL_GetCurrentAudioDriver() || actual!=SDL_GetCurrentAudioDriver()) throw std::runtime_error("unexpected SDL driver");
+    int count=0;
+    auto* devices=SDL_GetAudioPlaybackDevices(&count);
+    if(!devices) throw std::runtime_error("SDL enumeration failed");
+    for(int i=0;i<count;++i) {
+        const char* name=SDL_GetAudioDeviceName(devices[i]);
+        SDL_AudioSpec spec{};int period=0;
+        const bool have=SDL_GetAudioDeviceFormat(devices[i],&spec,&period);
+        std::cout<<"{\"id\":"<<devices[i]<<",\"name\":"<<quote(name?name:"")
+                 <<",\"preferred_known\":"<<(have?"true":"false");
+        if(have){std::cout<<",\"preferred\":";emit_spec({sdl_format(spec.format),static_cast<unsigned>(spec.freq),
+            static_cast<unsigned>(spec.channels),static_cast<unsigned>(period)});}
+        std::cout<<"}\n";
+    }
+    SDL_free(devices);
+}
 template<class Source> Result run(const std::string& driver, const std::string& name, const Spec& requested, Source& s) {
     Result r; r.candidate="SDL3";
+    const bool direct=direct_hw(driver,name);
+    if(flag("CT_OUTPUT_EXCLUSIVE_REQUEST")) throw std::runtime_error("SDL has no generic exclusive sharing request; use explicit owner direct ALSA path");
+    if(direct){r.direct_alsa_pcm=name;require_sdl(SDL_SetHint(SDL_HINT_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE,name.c_str()),"set explicit ALSA PCM");}
     const int v = SDL_GetVersion();
     r.version = std::to_string(SDL_VERSIONNUM_MAJOR(v))+"."+std::to_string(SDL_VERSIONNUM_MINOR(v))+"."+std::to_string(SDL_VERSIONNUM_MICRO(v));
     const auto begin = Clock::now();
@@ -255,14 +326,14 @@ template<class Source> Result run(const std::string& driver, const std::string& 
     r.enum_ok=devices!=nullptr; r.device_count=static_cast<unsigned>(std::max(0,count));
     SDL_AudioDeviceID id=SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK;
     unsigned matches=0;
-    if (name != "default" && devices) {
+    if (!direct && name != "default" && devices) {
         for(int i=0;i<count;++i) {
             const char* n=SDL_GetAudioDeviceName(devices[i]);
             if(n && name==n) {id=devices[i];++matches;}
         }
     }
     SDL_free(devices);
-    if(name!="default" && matches!=1) throw std::runtime_error("requested playback device absent or ambiguous");
+    if(!direct && name!="default" && matches!=1) throw std::runtime_error("requested playback device absent or ambiguous");
     const auto open_at=Clock::now();
     const SDL_AudioSpec spec{sdl_format(requested.format),static_cast<int>(requested.channels),static_cast<int>(requested.rate)};
     cleanup.device=SDL_OpenAudioDevice(id,&spec);
@@ -296,12 +367,19 @@ template<class Source> Result run(const std::string& driver, const std::string& 
     r.start_ms=ms(s.start,Clock::now());
     wait_for_payload(s,requested.rate,r.negotiated.period,driver=="alsa" && std::getenv("CT_OUTPUT_ALSA_FILE_TEST")!=nullptr);
     require_sdl(SDL_PauseAudioDevice(cleanup.device),"stop SDL device");
+    SDL_AudioSpec closing{};int closing_period=0;
+    r.native_geometry_at_close=SDL_GetAudioDeviceFormat(cleanup.device,&closing,&closing_period) &&
+        same_geometry(requested,{sdl_format(closing.format),static_cast<unsigned>(closing.freq),static_cast<unsigned>(closing.channels),static_cast<unsigned>(closing_period)});
+    if(strict_requested() && !r.native_geometry_at_close) throw std::runtime_error("native geometry changed during playback");
     // Disable callback and close before reading callback-owned statistics.
     require_sdl(SDL_SetAudioStreamGetCallback(cleanup.stream,nullptr,nullptr),"remove SDL callback");
     SDL_DestroyAudioStream(cleanup.stream); cleanup.stream=nullptr;
     SDL_CloseAudioDevice(cleanup.device); cleanup.device=0;
     SDL_Event event;
-    while(SDL_PollEvent(&event)) if(event.type==SDL_EVENT_AUDIO_DEVICE_REMOVED) ++r.removed_events;
+    while(SDL_PollEvent(&event)) {
+        if(event.type==SDL_EVENT_AUDIO_DEVICE_REMOVED) ++r.removed_events;
+        if(event.type==SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED) ++r.format_changed_events;
+    }
     r.elapsed_ms=ms(s.start,Clock::now());
     return r;
 }
@@ -337,9 +415,7 @@ template<class Source> void notify_ma(const ma_device_notification* n) {
 inline void require_ma(ma_result rc,const char* what) {
     if(rc!=MA_SUCCESS) throw std::runtime_error(std::string(what)+": "+ma_result_description(rc));
 }
-template<class Source> Result run(const std::string& driver,const std::string& name,const Spec& requested,Source& s) {
-    Result r; r.candidate="miniaudio"; r.version=ma_version_string();
-    const auto begin=Clock::now();
+inline ma_backend ma_backend_for(const std::string& driver) {
     ma_backend backend{};
     if(driver=="null") backend=ma_backend_null;
     else if(driver=="alsa") backend=ma_backend_alsa;
@@ -349,6 +425,31 @@ template<class Source> Result run(const std::string& driver,const std::string& n
     else if(driver=="aaudio") backend=ma_backend_aaudio;
     else if(driver=="opensl") backend=ma_backend_opensl;
     else throw std::runtime_error("unsupported explicit miniaudio backend");
+    return backend;
+}
+inline void list_devices(const std::string& driver) {
+    auto backend=ma_backend_for(driver);
+    ma_context ctx{};
+    require_ma(ma_context_init(&backend,1,nullptr,&ctx),"initialize miniaudio context");
+    struct Cleanup{ma_context* ctx;~Cleanup(){ma_context_uninit(ctx);}} cleanup{&ctx};
+    if(ctx.backend!=backend) throw std::runtime_error("unexpected miniaudio backend");
+    ma_device_info* infos=nullptr;ma_uint32 count=0;
+    require_ma(ma_context_get_devices(&ctx,&infos,&count,nullptr,nullptr),"list playback devices");
+    for(ma_uint32 i=0;i<count;++i) {
+        std::cout<<"{\"name\":"<<quote(infos[i].name)<<",\"default\":"<<(infos[i].isDefault?"true":"false");
+        if(driver=="alsa")std::cout<<",\"alsa_id\":"<<quote(infos[i].id.alsa);
+        if(driver=="pulseaudio")std::cout<<",\"pulse_id\":"<<quote(infos[i].id.pulse);
+        std::cout<<"}\n";
+    }
+}
+template<class Source> Result run(const std::string& driver,const std::string& name,const Spec& requested,Source& s) {
+    Result r; r.candidate="miniaudio"; r.version=ma_version_string();
+    const auto begin=Clock::now();
+    const bool direct=direct_hw(driver,name);
+    r.exclusive_requested=direct || flag("CT_OUTPUT_EXCLUSIVE_REQUEST");
+    if(r.exclusive_requested && !direct && driver=="alsa") throw std::runtime_error("ALSA exclusive request needs explicit direct hw PCM");
+    if(direct)r.direct_alsa_pcm=name;
+    auto backend=ma_backend_for(driver);
     ma_context ctx{};
     require_ma(ma_context_init(&backend,1,nullptr,&ctx),"initialize miniaudio context");
     struct ContextCleanup {ma_context* ctx;~ContextCleanup(){ma_context_uninit(ctx);}} ctx_cleanup{&ctx};
@@ -361,12 +462,14 @@ template<class Source> Result run(const std::string& driver,const std::string& n
     r.device_count=count;
     ma_device_id id{};
     unsigned matches=0;
-    if(name!="default" && r.enum_ok) for(ma_uint32 i=0;i<count;++i) {
+    if(!direct && name!="default" && r.enum_ok) for(ma_uint32 i=0;i<count;++i) {
         if(name==infos[i].name) {id=infos[i].id;++matches;}
     }
-    if(name!="default" && matches!=1) throw std::runtime_error("requested playback device absent or ambiguous");
+    if(!direct && name!="default" && matches!=1) throw std::runtime_error("requested playback device absent or ambiguous");
     auto config=ma_device_config_init(ma_device_type_playback);
+    if(direct) std::memcpy(id.alsa,name.c_str(),name.size()+1);
     config.playback.pDeviceID=name=="default"?nullptr:&id;
+    if(r.exclusive_requested) config.playback.shareMode=ma_share_mode_exclusive;
     config.playback.format=ma_fmt(requested.format);
     config.playback.channels=requested.channels;
     // The common six-channel fixture is FL FR FC LFE BL BR, not miniaudio's
@@ -426,6 +529,8 @@ template<class Source> Result run(const std::string& driver,const std::string& n
     r.start_ms=ms(s.start,Clock::now());
     wait_for_payload(s,requested.rate,r.negotiated.period,driver=="alsa" && std::getenv("CT_OUTPUT_ALSA_FILE_TEST")!=nullptr);
     require_ma(ma_device_stop(&device),"stop miniaudio device");
+    r.native_geometry_at_close=same_geometry(requested,{ma_fmt(device.playback.internalFormat),device.playback.internalSampleRate,device.playback.internalChannels,device.playback.internalPeriodSizeInFrames});
+    if(strict_requested() && !r.native_geometry_at_close) throw std::runtime_error("native geometry changed during playback");
     r.elapsed_ms=ms(s.start,Clock::now());
     return r;
 }

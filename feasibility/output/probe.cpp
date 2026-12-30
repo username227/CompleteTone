@@ -2,6 +2,7 @@
 using namespace ct_output;
 int main(int argc,char** argv) {
     try {
+        if(argc==3 && std::string(argv[2])=="--list"){list_devices(argv[1]);return 0;}
         if(argc!=9 && argc!=10)
             throw std::runtime_error("usage: probe BACKEND FORMAT RATE CHANNELS PERIOD FIRST.raw SECOND.raw DEVICE [CYCLES]");
         if constexpr(std::endian::native!=std::endian::little)
