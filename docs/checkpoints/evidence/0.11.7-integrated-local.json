@@ -1,0 +1,5907 @@
+{
+ "environment": {
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "ffmpeg_cli": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "decoder": {
+   "version": "7.1.6",
+   "license": "LGPL version 2.1 or later",
+   "configuration": "--cc=cc --prefix=/tmp/ct-ffmpeg17/install --disable-autodetect --disable-everything --disable-programs --disable-doc --disable-network --disable-avdevice --disable-avfilter --disable-swscale --disable-postproc --disable-x86asm --enable-shared --disable-static --enable-protocol=file --enable-demuxer='flac,mp3,mov,aac,wav,aiff,ogg,wv,ape,matroska,asf,tta,caf' --enable-decoder='flac,mp3,mp3float,aac,aac_fixed,alac,vorbis,opus,wavpack,ape,tta,wmav1,wmav2,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s16be,pcm_s24be,pcm_s32be,pcm_f32le,pcm_f64le,pcm_f32be,pcm_f64be,pcm_u8' --enable-parser='flac,mpegaudio,aac,vorbis,opus' --disable-stripping"
+  },
+  "revision": null,
+  "endpoints": "isolated untimed ALSA file/null; separate simulated dummy/null clocks"
+ },
+ "cases": {
+  "cd": {
+   "native_reference": [
+    {
+     "file": "cd0.flac",
+     "frames": 4855,
+     "source_frames": 4855,
+     "format": "s16",
+     "layout": "stereo",
+     "source_bits": 16,
+     "sha256": "1533dd5f4e3569f8499da7be7e79e12b4a9af7b9b65dc94f7be3dc4e6639012c",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "cd1.flac",
+     "frames": 4854,
+     "source_frames": 4854,
+     "format": "s16",
+     "layout": "stereo",
+     "source_bits": 16,
+     "sha256": "23e1ce73a0d56a88ec599cc125ea348b37d653986bfc95213c615b9339264f91",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 9709,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 118.86293700081296,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 7.9485,
+       "open_ms": 1.5278,
+       "start_call_ms": 0.6242,
+       "elapsed_ms": 14.6517,
+       "process_cpu_ms": 16.158,
+       "peak_rss_kib": 7828,
+       "first_callback_ms": 0.6271,
+       "last_payload_callback_ms": 0.6874,
+       "max_inter_callback_gap_ms_before_eof": 0.0142,
+       "max_callback_work_us": 9.335,
+       "callbacks": 1816,
+       "requested_client_frames": 464896,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 455187,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 39860,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.3459,
+       "widened_tracks": 0,
+       "cpu_ms": 16.434,
+       "wall_ms": 108.9685,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.5743,
+         "producer_elapsed_ms_including_wait": 1.0997,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.25,
+         "producer_elapsed_ms_including_wait": 0.4417,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 3706880,
+      "capture_sha256": "5a8f2094750cfaa111d10b4d080d82bbafdb9e4c5ce8979c52d9e20bf6468259",
+      "expected_sha256": "b2ef8b706090b4e3d679a74632549f2dbd7e91c1fc84f5ea6176664c330647e0",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 461312,
+      "trailing_frames": 455699
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 30.52399899934244,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.6896,
+       "open_ms": 5.7438,
+       "start_call_ms": 0.0733,
+       "elapsed_ms": 2.3742,
+       "process_cpu_ms": 17.354,
+       "peak_rss_kib": 6728,
+       "first_callback_ms": 0.0849,
+       "last_payload_callback_ms": 0.1642,
+       "max_inter_callback_gap_ms_before_eof": 0.0266,
+       "max_callback_work_us": 4.131,
+       "callbacks": 1527,
+       "requested_client_frames": 390912,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 381203,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 39860,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.327,
+       "widened_tracks": 0,
+       "cpu_ms": 17.759,
+       "wall_ms": 19.8988,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.5015,
+         "producer_elapsed_ms_including_wait": 0.7609,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.2511,
+         "producer_elapsed_ms_including_wait": 0.5492,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1563648,
+      "capture_sha256": "7c05810c4b1e0502a84f1bec446100c0bbf868cb10cbca24c851d30602b703be",
+      "expected_sha256": "b2ef8b706090b4e3d679a74632549f2dbd7e91c1fc84f5ea6176664c330647e0",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 381203
+     }
+    }
+   }
+  },
+  "hi24": {
+   "native_reference": [
+    {
+     "file": "hi240.flac",
+     "frames": 10563,
+     "source_frames": 10563,
+     "format": "s32",
+     "layout": "stereo",
+     "source_bits": 24,
+     "sha256": "f50fc6d3963b6d3e2f7fccea1c051e4a521cc4a46dad6c7ca30b23b0657b0e82",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "hi241.flac",
+     "frames": 10564,
+     "source_frames": 10564,
+     "format": "s32",
+     "layout": "stereo",
+     "source_bits": 24,
+     "sha256": "d99f8cbbbdac42f0c3e9cd4beeb4c99eef1363bb5797f836137f43e869f0fe1d",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 21127,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 117.31281900028989,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s32",
+        "rate": 96000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 96000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 6.2624,
+       "open_ms": 1.8329,
+       "start_call_ms": 0.0719,
+       "elapsed_ms": 7.1119,
+       "process_cpu_ms": 16.965,
+       "peak_rss_kib": 7804,
+       "first_callback_ms": 0.0741,
+       "last_payload_callback_ms": 0.2077,
+       "max_inter_callback_gap_ms_before_eof": 0.0098,
+       "max_callback_work_us": 6.206,
+       "callbacks": 802,
+       "requested_client_frames": 205312,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 21127,
+       "source_frames": 21127,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 184185,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 21383,
+       "ring_bytes": 171064,
+       "expected_frames": 21127,
+       "produced_frames": 21127,
+       "submitted_frames": 21127,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.6314,
+       "widened_tracks": 0,
+       "cpu_ms": 17.167,
+       "wall_ms": 107.317,
+       "tracks": [
+        {
+         "frames": 10563,
+         "raw_decoded_frames": 10563,
+         "open_ms": 0.6784,
+         "producer_elapsed_ms_including_wait": 1.3328,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "stereo"
+        },
+        {
+         "frames": 10564,
+         "raw_decoded_frames": 10564,
+         "open_ms": 0.5391,
+         "producer_elapsed_ms_including_wait": 0.9447,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 5992448,
+      "capture_sha256": "9c3da87000ed3a306453f6cb6a848dbd11333de47a5f9a250b5cf00b41e406dd",
+      "expected_sha256": "965e429a8dc66acfc1109030357bb2edfdb6462dac5ed26d72cda6c152d16536",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 530688,
+      "trailing_frames": 197241
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 28.118553998865536,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s32",
+        "rate": 96000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 96000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5583,
+       "open_ms": 6.2269,
+       "start_call_ms": 0.0671,
+       "elapsed_ms": 2.2596,
+       "process_cpu_ms": 14.354,
+       "peak_rss_kib": 7204,
+       "first_callback_ms": 0.073,
+       "last_payload_callback_ms": 0.2532,
+       "max_inter_callback_gap_ms_before_eof": 0.0205,
+       "max_callback_work_us": 3.284,
+       "callbacks": 1099,
+       "requested_client_frames": 281344,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 21127,
+       "source_frames": 21127,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 260217,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 21383,
+       "ring_bytes": 171064,
+       "expected_frames": 21127,
+       "produced_frames": 21127,
+       "submitted_frames": 21127,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.331,
+       "widened_tracks": 0,
+       "cpu_ms": 14.656,
+       "wall_ms": 17.8907,
+       "tracks": [
+        {
+         "frames": 10563,
+         "raw_decoded_frames": 10563,
+         "open_ms": 0.8816,
+         "producer_elapsed_ms_including_wait": 1.37,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "stereo"
+        },
+        {
+         "frames": 10564,
+         "raw_decoded_frames": 10564,
+         "open_ms": 0.3722,
+         "producer_elapsed_ms_including_wait": 0.7921,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2250752,
+      "capture_sha256": "429322c9c228510e5127a3ad80d2ab20174b051ef775567e319b4bca7a6c4b99",
+      "expected_sha256": "965e429a8dc66acfc1109030357bb2edfdb6462dac5ed26d72cda6c152d16536",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 260217
+     }
+    }
+   }
+  },
+  "hi32": {
+   "native_reference": [
+    {
+     "file": "hi320.wav",
+     "frames": 21123,
+     "source_frames": 21123,
+     "format": "s32",
+     "layout": "stereo",
+     "source_bits": 32,
+     "sha256": "73c891034245d8ecb0e66696d06ee7aa45cc05bcbec827ac6350a36aebb30cee",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "hi321.wav",
+     "frames": 21124,
+     "source_frames": 21124,
+     "format": "s32",
+     "layout": "stereo",
+     "source_bits": 32,
+     "sha256": "a43da8499df86e606782f5fb30f11877696fccfb3a883ae4c7afacdef59c8413",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 42247,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 115.61515900029917,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s32",
+        "rate": 192000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 192000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.7663,
+       "open_ms": 1.2252,
+       "start_call_ms": 0.0038,
+       "elapsed_ms": 7.0362,
+       "process_cpu_ms": 15.069,
+       "peak_rss_kib": 8180,
+       "first_callback_ms": 0.0053,
+       "last_payload_callback_ms": 0.305,
+       "max_inter_callback_gap_ms_before_eof": 0.0404,
+       "max_callback_work_us": 6.712,
+       "callbacks": 1285,
+       "requested_client_frames": 328960,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 42247,
+       "source_frames": 42247,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 286713,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 42503,
+       "ring_bytes": 340024,
+       "expected_frames": 42247,
+       "produced_frames": 42247,
+       "submitted_frames": 42247,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.2573,
+       "widened_tracks": 0,
+       "cpu_ms": 15.238,
+       "wall_ms": 106.5709,
+       "tracks": [
+        {
+         "frames": 21123,
+         "raw_decoded_frames": 21123,
+         "open_ms": 0.5379,
+         "producer_elapsed_ms_including_wait": 1.1969,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        },
+        {
+         "frames": 21124,
+         "raw_decoded_frames": 21124,
+         "open_ms": 0.1843,
+         "producer_elapsed_ms_including_wait": 0.6234,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 4972544,
+      "capture_sha256": "b3a784543d1fa7ce10b492b7b13e33411be296741dc2f75201c51e763e84b9b3",
+      "expected_sha256": "33fcebfdec9707f2a645d88bbb029d792c491135dc246c3c00c0c70d2220f3d5",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 292608,
+      "trailing_frames": 286713
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 33.71134799999709,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s32",
+        "rate": 192000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 192000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5648,
+       "open_ms": 8.0477,
+       "start_call_ms": 0.0992,
+       "elapsed_ms": 2.2852,
+       "process_cpu_ms": 17.739,
+       "peak_rss_kib": 7560,
+       "first_callback_ms": 0.1063,
+       "last_payload_callback_ms": 0.4199,
+       "max_inter_callback_gap_ms_before_eof": 0.0231,
+       "max_callback_work_us": 4.098,
+       "callbacks": 1084,
+       "requested_client_frames": 277504,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 42247,
+       "source_frames": 42247,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 235257,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 42503,
+       "ring_bytes": 340024,
+       "expected_frames": 42247,
+       "produced_frames": 42247,
+       "submitted_frames": 42247,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.5949,
+       "widened_tracks": 0,
+       "cpu_ms": 18.028,
+       "wall_ms": 20.6709,
+       "tracks": [
+        {
+         "frames": 21123,
+         "raw_decoded_frames": 21123,
+         "open_ms": 0.3879,
+         "producer_elapsed_ms_including_wait": 1.0678,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        },
+        {
+         "frames": 21124,
+         "raw_decoded_frames": 21124,
+         "open_ms": 0.2025,
+         "producer_elapsed_ms_including_wait": 0.4742,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2220032,
+      "capture_sha256": "94d17fbb6fe99b0c64d97fd480bd844e54796ebd827475195e23b62449397620",
+      "expected_sha256": "33fcebfdec9707f2a645d88bbb029d792c491135dc246c3c00c0c70d2220f3d5",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 235257
+     }
+    }
+   }
+  },
+  "float": {
+   "native_reference": [
+    {
+     "file": "float0.wav",
+     "frames": 5283,
+     "source_frames": 5283,
+     "format": "flt",
+     "layout": "2 channels",
+     "source_bits": 32,
+     "sha256": "51561452eae91b0cd1313139b42f3f054db5ff670196285c70329c172e7ef730",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "float1.wav",
+     "frames": 5284,
+     "source_frames": 5284,
+     "format": "flt",
+     "layout": "2 channels",
+     "source_bits": 32,
+     "sha256": "ff3044e4cc2a6d1bc5955f3d69388cdb221c8b53e4224bdca657584b93f66be2",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 10567,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 118.39495799904398,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 6.2975,
+       "open_ms": 1.4531,
+       "start_call_ms": 1.1305,
+       "elapsed_ms": 13.5083,
+       "process_cpu_ms": 13.063,
+       "peak_rss_kib": 7808,
+       "first_callback_ms": 1.1384,
+       "last_payload_callback_ms": 1.2203,
+       "max_inter_callback_gap_ms_before_eof": 0.0123,
+       "max_callback_work_us": 6.283,
+       "callbacks": 469,
+       "requested_client_frames": 120064,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 109497,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 86584,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 1.1136,
+       "widened_tracks": 0,
+       "cpu_ms": 13.368,
+       "wall_ms": 107.2063,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 0.3528,
+         "producer_elapsed_ms_including_wait": 0.5221,
+         "source_bits": 32,
+         "format": "flt",
+         "layout": "2 channels"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.0687,
+         "producer_elapsed_ms_including_wait": 0.1444,
+         "source_bits": 32,
+         "format": "flt",
+         "layout": "2 channels"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1703936,
+      "capture_sha256": "3df1df59d90d0dca40c6f3c8a4c41c9383a45fd96ff62d303e4eecf71d23e5cb",
+      "expected_sha256": "08b9f793ee0f41c3d94dabf1492015bcb55dfff76c7e422338f9c25345463a1a",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 91648,
+      "trailing_frames": 110777
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 25.26452500023879,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5061,
+       "open_ms": 5.138,
+       "start_call_ms": 0.0782,
+       "elapsed_ms": 2.2828,
+       "process_cpu_ms": 13.156,
+       "peak_rss_kib": 6744,
+       "first_callback_ms": 0.0958,
+       "last_payload_callback_ms": 0.1983,
+       "max_inter_callback_gap_ms_before_eof": 0.0243,
+       "max_callback_work_us": 3.911,
+       "callbacks": 1103,
+       "requested_client_frames": 282368,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 271801,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 86584,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.2568,
+       "widened_tracks": 0,
+       "cpu_ms": 13.527,
+       "wall_ms": 15.6766,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 0.5571,
+         "producer_elapsed_ms_including_wait": 0.8129,
+         "source_bits": 32,
+         "format": "flt",
+         "layout": "2 channels"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.1036,
+         "producer_elapsed_ms_including_wait": 0.1807,
+         "source_bits": 32,
+         "format": "flt",
+         "layout": "2 channels"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2258944,
+      "capture_sha256": "4b40046939f916a4ae7ab360be38c6bef0ec6dc78ffb34c74d72cb6631206f85",
+      "expected_sha256": "08b9f793ee0f41c3d94dabf1492015bcb55dfff76c7e422338f9c25345463a1a",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 271801
+     }
+    }
+   }
+  },
+  "mono": {
+   "native_reference": [
+    {
+     "file": "mono0.wav",
+     "frames": 4855,
+     "source_frames": 4855,
+     "format": "s16",
+     "layout": "1 channels",
+     "source_bits": 16,
+     "sha256": "e102463bb8d4158137a7f3efc58993a9868f3511e95418b7b09a9a3ac24537a1",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "mono1.wav",
+     "frames": 4854,
+     "source_frames": 4854,
+     "format": "s16",
+     "layout": "1 channels",
+     "source_bits": 16,
+     "sha256": "747cab447ce382f7b9d9f1be69caa31c359252946bee080e3f17cab3d9a82183",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 9709,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 116.3122010002553,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "explicit mono duplication into negotiated stereo",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 1,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.6298,
+       "open_ms": 1.2316,
+       "start_call_ms": 0.1284,
+       "elapsed_ms": 12.5461,
+       "process_cpu_ms": 10.853,
+       "peak_rss_kib": 7768,
+       "first_callback_ms": 0.131,
+       "last_payload_callback_ms": 0.3177,
+       "max_inter_callback_gap_ms_before_eof": 0.0363,
+       "max_callback_work_us": 410.079,
+       "callbacks": 910,
+       "requested_client_frames": 232960,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 223251,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 19930,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 1.1711,
+       "widened_tracks": 0,
+       "cpu_ms": 11.022,
+       "wall_ms": 106.3587,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.3167,
+         "producer_elapsed_ms_including_wait": 0.4401,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "1 channels"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1729,
+         "producer_elapsed_ms_including_wait": 0.2062,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "1 channels"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1674240,
+      "capture_sha256": "7e0b80d3395056fdf944cb096c4aa769d916176b7d8654274854a8e77223f312",
+      "expected_sha256": "44a76948d875d75cb2f04c270a5b3555e10df8e83e9f96c2e14c39ca52fdb0d8",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 177664,
+      "trailing_frames": 231187
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 26.47044999866921,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 1,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 1,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        1
+       ],
+       "device_channel_map": [
+        1
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.8149,
+       "open_ms": 5.2243,
+       "start_call_ms": 0.0682,
+       "elapsed_ms": 2.2373,
+       "process_cpu_ms": 14.055,
+       "peak_rss_kib": 6856,
+       "first_callback_ms": 0.0626,
+       "last_payload_callback_ms": 0.1313,
+       "max_inter_callback_gap_ms_before_eof": 0.0181,
+       "max_callback_work_us": 1.851,
+       "callbacks": 1954,
+       "requested_client_frames": 500224,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 490515,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 19930,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 1.1496,
+       "widened_tracks": 0,
+       "cpu_ms": 14.302,
+       "wall_ms": 15.3963,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.4005,
+         "producer_elapsed_ms_including_wait": 0.5388,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "1 channels"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1007,
+         "producer_elapsed_ms_including_wait": 0.4694,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "1 channels"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1000448,
+      "capture_sha256": "3939b212ba61ab41c8988640ebcbfff557ebd50feb88a0f691fc0beb09c078e7",
+      "expected_sha256": "a999ff09c95cd9d77153880ae76b45f7e085ccdeae02a9e09e9d24edc36f0ba5",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 490515
+     }
+    }
+   }
+  },
+  "surround": {
+   "native_reference": [
+    {
+     "file": "surround0.flac",
+     "frames": 5283,
+     "source_frames": 5283,
+     "format": "s32",
+     "layout": "5.1",
+     "source_bits": 24,
+     "sha256": "e2b0a6414f1e2dab275c53580e93bc42a48f53af350d4d1c3d4ed6034479925b",
+     "independent": {
+      "exact_source": true
+     }
+    },
+    {
+     "file": "surround1.flac",
+     "frames": 5284,
+     "source_frames": 5284,
+     "format": "s32",
+     "layout": "5.1",
+     "source_bits": 24,
+     "sha256": "46c6d267cd47092c70eb5dc3e8da5659f48fb694a490b877b1d9e45a197505d3",
+     "independent": {
+      "exact_source": true
+     }
+    }
+   ],
+   "lossy": false,
+   "total_frames": 10567,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 116.09615700035647,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s32",
+        "rate": 48000,
+        "channels": 6,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 48000,
+        "channels": 6,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 6.0065,
+       "open_ms": 1.0933,
+       "start_call_ms": 0.7707,
+       "elapsed_ms": 15.9781,
+       "process_cpu_ms": 19.72,
+       "peak_rss_kib": 7856,
+       "first_callback_ms": 0.7804,
+       "last_payload_callback_ms": 1.6674,
+       "max_inter_callback_gap_ms_before_eof": 0.0443,
+       "max_callback_work_us": 26.941,
+       "callbacks": 226,
+       "requested_client_frames": 57856,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 47289,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 259752,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 4.4041,
+       "widened_tracks": 0,
+       "cpu_ms": 19.898,
+       "wall_ms": 106.9159,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 1.2761,
+         "producer_elapsed_ms_including_wait": 2.2355,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "5.1"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.7862,
+         "producer_elapsed_ms_including_wait": 1.5767,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "5.1"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 6850560,
+      "capture_sha256": "1e77cdfb14dc392393acfa2cf513963f648022bbdb18dcb078e19d6d08dcd5cf",
+      "expected_sha256": "22a62426eb05ba8d2a5ebaf905dcd78c70407b62e9783da7264e7c67369ae0ec",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 227584,
+      "trailing_frames": 47289
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 26.84558900000411,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "pure byte permutation from canonical back-surround to ALSA order",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s32",
+        "rate": 48000,
+        "channels": 6,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 48000,
+        "channels": 6,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3,
+        6,
+        7,
+        4,
+        5
+       ],
+       "device_channel_map": [
+        2,
+        3,
+        6,
+        7,
+        4,
+        5
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.3783,
+       "open_ms": 5.9781,
+       "start_call_ms": 0.0667,
+       "elapsed_ms": 2.3022,
+       "process_cpu_ms": 15.772,
+       "peak_rss_kib": 7532,
+       "first_callback_ms": 0.0665,
+       "last_payload_callback_ms": 0.2799,
+       "max_inter_callback_gap_ms_before_eof": 0.0269,
+       "max_callback_work_us": 5.072,
+       "callbacks": 823,
+       "requested_client_frames": 105386,
+       "max_requested_client_frames": 170,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 94819,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 259752,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.49,
+       "widened_tracks": 0,
+       "cpu_ms": 16.083,
+       "wall_ms": 18.8067,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 0.9837,
+         "producer_elapsed_ms_including_wait": 1.7535,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "5.1"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.6817,
+         "producer_elapsed_ms_including_wait": 1.4313,
+         "source_bits": 24,
+         "format": "s32",
+         "layout": "5.1"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2529264,
+      "capture_sha256": "4a6fd7ad3a91096e536993e92c9bf550a94a7fed9e18dd32d06f3cebb549ab39",
+      "expected_sha256": "6f4d04d8e9fedb6840721b290272f4c278129fc0461ba871fc89b225882a4763",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 94819
+     }
+    }
+   }
+  },
+  "mp3": {
+   "native_reference": [
+    {
+     "file": "mp30.mp3",
+     "frames": 4855,
+     "source_frames": 4855,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "85e7f38163b5081704850555e86fd36a153011a59f8c01f324792655b6a1c4c4",
+     "independent": {
+      "same_length": true,
+      "exact": false,
+      "max_abs_difference": 1.4901161193847656e-08,
+      "rms_difference": 2.4280093645215225e-09,
+      "different_samples": 5284,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    },
+    {
+     "file": "mp31.mp3",
+     "frames": 4854,
+     "source_frames": 4854,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "0a2fa4337b7360b594a7a965f7766329cc927c5a8e8d073075e9ac3871dfca1d",
+     "independent": {
+      "same_length": true,
+      "exact": false,
+      "max_abs_difference": 2.2351741790771484e-08,
+      "rms_difference": 2.463801943766507e-09,
+      "different_samples": 5331,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    }
+   ],
+   "lossy": true,
+   "total_frames": 9709,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 116.58093500045652,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.1307,
+       "open_ms": 1.4107,
+       "start_call_ms": 0.0041,
+       "elapsed_ms": 13.6973,
+       "process_cpu_ms": 13.945,
+       "peak_rss_kib": 8024,
+       "first_callback_ms": 0.0058,
+       "last_payload_callback_ms": 0.2614,
+       "max_inter_callback_gap_ms_before_eof": 0.0375,
+       "max_callback_work_us": 24.084,
+       "callbacks": 656,
+       "requested_client_frames": 167936,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 158227,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.2988,
+       "widened_tracks": 0,
+       "cpu_ms": 14.149,
+       "wall_ms": 105.8638,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 1.3597,
+         "producer_elapsed_ms_including_wait": 1.7391,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1723,
+         "producer_elapsed_ms_including_wait": 0.5106,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2209792,
+      "capture_sha256": "16647cec5f5d397ec807051740711d74bfa28c6f2c1e269060d47b84ffdfc69b",
+      "expected_sha256": "ef1dd1117463dd25a9d1c871666b348c72954390d2f428c69a05c9f40659bd15",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 107520,
+      "trailing_frames": 158995
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 31.81968799981405,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.3927,
+       "open_ms": 6.7591,
+       "start_call_ms": 0.0865,
+       "elapsed_ms": 2.3476,
+       "process_cpu_ms": 15.859,
+       "peak_rss_kib": 7272,
+       "first_callback_ms": 0.0748,
+       "last_payload_callback_ms": 0.186,
+       "max_inter_callback_gap_ms_before_eof": 0.0263,
+       "max_callback_work_us": 4.055,
+       "callbacks": 879,
+       "requested_client_frames": 225024,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 215315,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.1275,
+       "widened_tracks": 0,
+       "cpu_ms": 16.363,
+       "wall_ms": 19.4669,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 1.0172,
+         "producer_elapsed_ms_including_wait": 1.3417,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1213,
+         "producer_elapsed_ms_including_wait": 0.3281,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1800192,
+      "capture_sha256": "481403d208498f085568aac6791b482a477f922f4776928c8b204d2b8632a5c0",
+      "expected_sha256": "ef1dd1117463dd25a9d1c871666b348c72954390d2f428c69a05c9f40659bd15",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 215315
+     }
+    }
+   }
+  },
+  "aac": {
+   "native_reference": [
+    {
+     "file": "aac0.m4a",
+     "frames": 4855,
+     "source_frames": 4855,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 16,
+     "sha256": "d60c64337b00a6297072bfa019e029c677c022a03cbae86ca2512ba2b7656229",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    },
+    {
+     "file": "aac1.m4a",
+     "frames": 4854,
+     "source_frames": 4854,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 16,
+     "sha256": "2dfdee28e4e74e1345e2ebab2f3a596337a95ae45005d2ae4ff382ba7d2dbf9f",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    }
+   ],
+   "lossy": true,
+   "total_frames": 9709,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 115.44565899930603,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.5897,
+       "open_ms": 1.4605,
+       "start_call_ms": 1.0366,
+       "elapsed_ms": 14.488,
+       "process_cpu_ms": 19.603,
+       "peak_rss_kib": 8800,
+       "first_callback_ms": 1.0524,
+       "last_payload_callback_ms": 1.374,
+       "max_inter_callback_gap_ms_before_eof": 0.057,
+       "max_callback_work_us": 54.55,
+       "callbacks": 344,
+       "requested_client_frames": 88064,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 78355,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 4.3496,
+       "widened_tracks": 0,
+       "cpu_ms": 19.821,
+       "wall_ms": 106.5113,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 5120,
+         "open_ms": 2.1375,
+         "producer_elapsed_ms_including_wait": 2.4237,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 5120,
+         "open_ms": 0.6789,
+         "producer_elapsed_ms_including_wait": 0.8862,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2975744,
+      "capture_sha256": "6f81253f3b181ac3981ec09d972b7185d8e694e2140909ea16955e1236eee482",
+      "expected_sha256": "fe94734ea274c11373f06345b56e594360cc1e10f2368c8d5a742046a9d1292d",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 256768,
+      "trailing_frames": 105491
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 36.31649900125922,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5379,
+       "open_ms": 6.6314,
+       "start_call_ms": 0.0744,
+       "elapsed_ms": 2.2709,
+       "process_cpu_ms": 19.289,
+       "peak_rss_kib": 8568,
+       "first_callback_ms": 0.0701,
+       "last_payload_callback_ms": 0.169,
+       "max_inter_callback_gap_ms_before_eof": 0.0212,
+       "max_callback_work_us": 3.388,
+       "callbacks": 794,
+       "requested_client_frames": 203264,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 193555,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 5.4724,
+       "widened_tracks": 0,
+       "cpu_ms": 19.594,
+       "wall_ms": 21.3318,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 5120,
+         "open_ms": 2.131,
+         "producer_elapsed_ms_including_wait": 2.4353,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 5120,
+         "open_ms": 1.5517,
+         "producer_elapsed_ms_including_wait": 1.7534,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1626112,
+      "capture_sha256": "00826472b564765536567a799197d0c3dce2744a8207dda26c536e46509523af",
+      "expected_sha256": "fe94734ea274c11373f06345b56e594360cc1e10f2368c8d5a742046a9d1292d",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 193555
+     }
+    }
+   }
+  },
+  "opus": {
+   "native_reference": [
+    {
+     "file": "opus0.opus",
+     "frames": 5283,
+     "source_frames": 5283,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "bb4070a9a3303df3dbc00d378d628ee1b05f390a9e90a7a685d36a0f7384ac5b",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    },
+    {
+     "file": "opus1.opus",
+     "frames": 5284,
+     "source_frames": 5284,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "cc92cd7a6907bfa802af31af16d84eb2a4808429d1ace95dd10830f5ba4286cb",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    }
+   ],
+   "lossy": true,
+   "total_frames": 10567,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 117.43110899988096,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 6.0627,
+       "open_ms": 1.8615,
+       "start_call_ms": 1.8801,
+       "elapsed_ms": 15.6038,
+       "process_cpu_ms": 17.676,
+       "peak_rss_kib": 8160,
+       "first_callback_ms": 1.91,
+       "last_payload_callback_ms": 2.211,
+       "max_inter_callback_gap_ms_before_eof": 0.0402,
+       "max_callback_work_us": 25.738,
+       "callbacks": 431,
+       "requested_client_frames": 110336,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 99769,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 86584,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.3298,
+       "widened_tracks": 0,
+       "cpu_ms": 17.994,
+       "wall_ms": 107.3088,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 1.1949,
+         "producer_elapsed_ms_including_wait": 1.7818,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.2742,
+         "producer_elapsed_ms_including_wait": 0.6671,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2467840,
+      "capture_sha256": "49268b8f7b5f531d09a784501fb81da2aed0fc6d8bbae719868f8adfe12b2b8e",
+      "expected_sha256": "08081888326b6c3f3889ce15c03f25e56eef2f66c0629295acf2e28e2994cf75",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 198144,
+      "trailing_frames": 99769
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 30.643493000752642,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.443,
+       "open_ms": 7.6517,
+       "start_call_ms": 0.1757,
+       "elapsed_ms": 2.4264,
+       "process_cpu_ms": 16.844,
+       "peak_rss_kib": 7264,
+       "first_callback_ms": 0.1736,
+       "last_payload_callback_ms": 0.2796,
+       "max_inter_callback_gap_ms_before_eof": 0.0217,
+       "max_callback_work_us": 3.712,
+       "callbacks": 868,
+       "requested_client_frames": 222208,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10567,
+       "source_frames": 10567,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 211641,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10823,
+       "ring_bytes": 86584,
+       "expected_frames": 10567,
+       "produced_frames": 10567,
+       "submitted_frames": 10567,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.3475,
+       "widened_tracks": 0,
+       "cpu_ms": 17.288,
+       "wall_ms": 20.6933,
+       "tracks": [
+        {
+         "frames": 5283,
+         "raw_decoded_frames": 5283,
+         "open_ms": 0.8431,
+         "producer_elapsed_ms_including_wait": 1.3358,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 5284,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.5594,
+         "producer_elapsed_ms_including_wait": 0.9815,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1777664,
+      "capture_sha256": "b5c3b59814b4675070c4f8ed0f9b68e35faa1e66bfafde3806ba25480f5a7d97",
+      "expected_sha256": "08081888326b6c3f3889ce15c03f25e56eef2f66c0629295acf2e28e2994cf75",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 211641
+     }
+    }
+   }
+  },
+  "vorbis": {
+   "native_reference": [
+    {
+     "file": "vorbis0.ogg",
+     "frames": 44103,
+     "source_frames": 44103,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "c6fa27af097024574306129474d57df54a05e615da3fb5becbdd204502e5be77",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    },
+    {
+     "file": "vorbis1.ogg",
+     "frames": 44104,
+     "source_frames": 44104,
+     "format": "flt",
+     "layout": "stereo",
+     "source_bits": 0,
+     "sha256": "d27e2c2734a6b9dd7846cbca4c296e37da493655163362908e4d649368367626",
+     "independent": {
+      "same_length": true,
+      "exact": true,
+      "max_abs_difference": 0,
+      "rms_difference": 0,
+      "reference": "separate FFmpeg CLI; may differ by version/implementation"
+     }
+    }
+   ],
+   "lossy": true,
+   "total_frames": 88207,
+   "capture": {
+    "SDL3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 116.38465199939674,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.5834,
+       "open_ms": 1.4483,
+       "start_call_ms": 1.309,
+       "elapsed_ms": 17.2884,
+       "process_cpu_ms": 29.326,
+       "peak_rss_kib": 8896,
+       "first_callback_ms": 1.4995,
+       "last_payload_callback_ms": 4.196,
+       "max_inter_callback_gap_ms_before_eof": 0.2745,
+       "max_callback_work_us": 32.972,
+       "callbacks": 659,
+       "requested_client_frames": 168704,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 88207,
+       "source_frames": 88207,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 80497,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 88463,
+       "ring_bytes": 707704,
+       "expected_frames": 88207,
+       "produced_frames": 88207,
+       "submitted_frames": 88207,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 7.6101,
+       "widened_tracks": 0,
+       "cpu_ms": 29.528,
+       "wall_ms": 106.6718,
+       "tracks": [
+        {
+         "frames": 44103,
+         "raw_decoded_frames": 44103,
+         "open_ms": 2.1982,
+         "producer_elapsed_ms_including_wait": 4.1828,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 44104,
+         "raw_decoded_frames": 44104,
+         "open_ms": 0.7949,
+         "producer_elapsed_ms_including_wait": 2.4524,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 4464640,
+      "capture_sha256": "7fbc0d12cbbdb7f320aeb707f195ea432f474539323e483eba7f322b0e21d830",
+      "expected_sha256": "205d87322a4a2e52154aae33bf1bafe5760722cddaad25140895af81bf9588dd",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 355840,
+      "trailing_frames": 114033
+     }
+    },
+    "miniaudio": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 31.175918000371894,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.3904,
+       "open_ms": 5.0077,
+       "start_call_ms": 0.1171,
+       "elapsed_ms": 2.4464,
+       "process_cpu_ms": 16.894,
+       "peak_rss_kib": 8408,
+       "first_callback_ms": 0.1673,
+       "last_payload_callback_ms": 1.1349,
+       "max_inter_callback_gap_ms_before_eof": 0.0475,
+       "max_callback_work_us": 36.892,
+       "callbacks": 948,
+       "requested_client_frames": 242688,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 88207,
+       "source_frames": 88207,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 154481,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 88463,
+       "ring_bytes": 707704,
+       "expected_frames": 88207,
+       "produced_frames": 88207,
+       "submitted_frames": 88207,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 6.8404,
+       "widened_tracks": 0,
+       "cpu_ms": 17.223,
+       "wall_ms": 20.4581,
+       "tracks": [
+        {
+         "frames": 44103,
+         "raw_decoded_frames": 44103,
+         "open_ms": 1.7291,
+         "producer_elapsed_ms_including_wait": 3.8156,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 44104,
+         "raw_decoded_frames": 44104,
+         "open_ms": 1.2356,
+         "producer_elapsed_ms_including_wait": 2.8186,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1941504,
+      "capture_sha256": "5ee1bc3246a3dfe80a3e4b15bad9f436339355c47ff6d93d8bca206af0dfe51d",
+      "expected_sha256": "205d87322a4a2e52154aae33bf1bafe5760722cddaad25140895af81bf9588dd",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 154481
+     }
+    }
+   }
+  }
+ },
+ "candidates": {
+  "SDL3": {
+   "ring_selftest": {
+    "ring_wrap_exact": true,
+    "frames": 50003,
+    "capacity_frames": 127,
+    "refused_delivery_preserved": true
+   },
+   "additional_captures": {
+    "mixed_width": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 117.46281900013855,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.7432,
+       "open_ms": 1.4287,
+       "start_call_ms": 0.2291,
+       "elapsed_ms": 13.0274,
+       "process_cpu_ms": 12.83,
+       "peak_rss_kib": 7864,
+       "first_callback_ms": 0.2388,
+       "last_payload_callback_ms": 0.5982,
+       "max_inter_callback_gap_ms_before_eof": 0.0552,
+       "max_callback_work_us": 34.088,
+       "callbacks": 447,
+       "requested_client_frames": 114432,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 104723,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.2369,
+       "widened_tracks": 1,
+       "cpu_ms": 13.012,
+       "wall_ms": 106.4866,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.5615,
+         "producer_elapsed_ms_including_wait": 0.8719,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.0799,
+         "producer_elapsed_ms_including_wait": 0.1427,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2058240,
+      "capture_sha256": "b84f705ec2121245930179ae1eca4a7c1659337568dd905e37d2cb9609ea4156",
+      "expected_sha256": "fb4ac4fdd96350d888f35d4b8461cbea2360aad08dec958e28a308bbfb26404d",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 96256,
+      "trailing_frames": 151315
+     }
+    },
+    "seek_suffix": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 119.38830599865469,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 7.1105,
+       "open_ms": 1.9329,
+       "start_call_ms": 0.0048,
+       "elapsed_ms": 12.511,
+       "process_cpu_ms": 14.028,
+       "peak_rss_kib": 7808,
+       "first_callback_ms": 0.007,
+       "last_payload_callback_ms": 0.0608,
+       "max_inter_callback_gap_ms_before_eof": 0.0112,
+       "max_callback_work_us": 7.16,
+       "callbacks": 1953,
+       "requested_client_frames": 499968,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 490607,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 38468,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.209,
+       "widened_tracks": 0,
+       "cpu_ms": 14.207,
+       "wall_ms": 107.9078,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.849,
+         "producer_elapsed_ms_including_wait": 1.1006,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.2672,
+         "producer_elapsed_ms_including_wait": 0.5293,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 4042752,
+      "capture_sha256": "4a37ddd5358a0e2190a0b134acf69df4ce4ae45f9c63135e866b6bc71178c352",
+      "expected_sha256": "e41cb79eafec978061a5b2768c8d9ed5d9c078825d0a57bcdafa326cb35233e6",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 507392,
+      "trailing_frames": 493935
+     }
+    },
+    "seek_suffix_mp3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 116.39409599956707,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 5.2405,
+       "open_ms": 1.2699,
+       "start_call_ms": 0.0286,
+       "elapsed_ms": 12.5445,
+       "process_cpu_ms": 11.592,
+       "peak_rss_kib": 8088,
+       "first_callback_ms": 0.0313,
+       "last_payload_callback_ms": 0.1286,
+       "max_inter_callback_gap_ms_before_eof": 0.04,
+       "max_callback_work_us": 49.193,
+       "callbacks": 1211,
+       "requested_client_frames": 310016,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 300655,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 76936,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.1976,
+       "widened_tracks": 0,
+       "cpu_ms": 12.254,
+       "wall_ms": 106.4838,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 4855,
+         "open_ms": 1.1631,
+         "producer_elapsed_ms_including_wait": 1.5331,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1419,
+         "producer_elapsed_ms_including_wait": 0.3455,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 5804032,
+      "capture_sha256": "9cae5c4cbaf74ec4418d7b18f70b2a1c2b45fc467284a27acb287c5a532fcd6e",
+      "expected_sha256": "ecedab9556f86bd954eed230bc3c589eb47ba98347f21119983fe55bdb1a9e73",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 404992,
+      "trailing_frames": 311151
+     }
+    },
+    "seek_suffix_aac": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 131.8482379992929,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 7.4032,
+       "open_ms": 1.7082,
+       "start_call_ms": 0.3153,
+       "elapsed_ms": 13.2516,
+       "process_cpu_ms": 79.442,
+       "peak_rss_kib": 8784,
+       "first_callback_ms": 0.4215,
+       "last_payload_callback_ms": 0.8337,
+       "max_inter_callback_gap_ms_before_eof": 0.2466,
+       "max_callback_work_us": 122.526,
+       "callbacks": 599,
+       "requested_client_frames": 153344,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 143983,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 76936,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 33.2319,
+       "widened_tracks": 0,
+       "cpu_ms": 79.804,
+       "wall_ms": 109.7112,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 5120,
+         "open_ms": 19.5512,
+         "producer_elapsed_ms_including_wait": 20.6279,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 5120,
+         "open_ms": 9.1198,
+         "producer_elapsed_ms_including_wait": 10.6774,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 5382144,
+      "capture_sha256": "54e8354fc025313da1c88d1bccdb0027aab23edebb39dc07fa2502f26ff10483",
+      "expected_sha256": "afc4fb227379318ef48e1d553e7a1ec61c4d5b32a3e3f532bd15218a92bdda22",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 508928,
+      "trailing_frames": 154479
+     }
+    },
+    "seek_suffix_opus": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 118.08459100029722,
+     "groups": [
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "alsa",
+       "device": "ALSA default playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 6.8219,
+       "open_ms": 1.3274,
+       "start_call_ms": 0.2074,
+       "elapsed_ms": 12.9442,
+       "process_cpu_ms": 16.753,
+       "peak_rss_kib": 7924,
+       "first_callback_ms": 0.3286,
+       "last_payload_callback_ms": 0.4097,
+       "max_inter_callback_gap_ms_before_eof": 0.0152,
+       "max_callback_work_us": 8.919,
+       "callbacks": 1238,
+       "requested_client_frames": 316928,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10219,
+       "source_frames": 10219,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 306709,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10475,
+       "ring_bytes": 83800,
+       "expected_frames": 10219,
+       "produced_frames": 10219,
+       "submitted_frames": 10219,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 4.3454,
+       "widened_tracks": 0,
+       "cpu_ms": 16.953,
+       "wall_ms": 107.618,
+       "tracks": [
+        {
+         "frames": 5146,
+         "raw_decoded_frames": 5283,
+         "open_ms": 1.0832,
+         "producer_elapsed_ms_including_wait": 1.6916,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 5073,
+         "raw_decoded_frames": 5284,
+         "open_ms": 0.7251,
+         "producer_elapsed_ms_including_wait": 1.3018,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 5978112,
+      "capture_sha256": "a7cadbc0609384a0bb79196dc218caa505cb97ece283ce2d30e1f0b42dae7890",
+      "expected_sha256": "5f7d5c2b540bb1a48f4ec6f742f0c5388b13e039d077ad7639be3d97a32ee144",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 419072,
+      "trailing_frames": 317973
+     }
+    },
+    "short_vorbis_refusal": {
+     "returncode": 0,
+     "stderr": "",
+     "wall_ms": 276.65254900057334,
+     "groups": [
+      {
+       "kind": "stream",
+       "success": false,
+       "error": "decode/prefill failed",
+       "producer_error": "source longer than declared fixture extent",
+       "ring_capacity_frames": 32768,
+       "ring_bytes": 262144,
+       "expected_frames": 9709,
+       "produced_frames": 4736,
+       "submitted_frames": 0,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.54037,
+       "widened_tracks": 0,
+       "cpu_ms": 3.717,
+       "wall_ms": 15.9772,
+       "tracks": []
+      },
+      {
+       "candidate": "SDL3",
+       "version": "3.4.0",
+       "backend": "dummy",
+       "device": "System audio playback device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [],
+       "device_channel_map": [],
+       "internal_periods": 0,
+       "initialization_ms": 0.0537,
+       "open_ms": 0.074,
+       "start_call_ms": 0.0033,
+       "elapsed_ms": 253.0484,
+       "process_cpu_ms": 4.511,
+       "peak_rss_kib": 6148,
+       "first_callback_ms": 2.9162,
+       "last_payload_callback_ms": 191.711,
+       "max_inter_callback_gap_ms_before_eof": 5.1662,
+       "max_callback_work_us": 57.124,
+       "callbacks": 47,
+       "requested_client_frames": 12032,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 2323,
+       "started_notifications": 0,
+       "stopped_notifications": 0,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 32768,
+       "ring_bytes": 131072,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.204,
+       "widened_tracks": 0,
+       "cpu_ms": 4.719,
+       "wall_ms": 255.6885,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.3809,
+         "producer_elapsed_ms_including_wait": 0.7314,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.2754,
+         "producer_elapsed_ms_including_wait": 0.4399,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bounded_timed": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 17224.51819699927,
+    "groups": [
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.1392,
+      "open_ms": 0.0974,
+      "start_call_ms": 0.0024,
+      "elapsed_ms": 8546.0169,
+      "process_cpu_ms": 1335.648,
+      "peak_rss_kib": 7156,
+      "first_callback_ms": 1.0829,
+      "last_payload_callback_ms": 8491.9004,
+      "max_inter_callback_gap_ms_before_eof": 59.4336,
+      "max_callback_work_us": 1013.978,
+      "callbacks": 7544,
+      "requested_client_frames": 1931264,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 1920007,
+      "source_frames": 1920007,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 11257,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 1920007,
+      "produced_frames": 1920007,
+      "submitted_frames": 1920007,
+      "starvation_frames": 0,
+      "full_waits": 45006,
+      "prefill_ms": 4.4526,
+      "widened_tracks": 0,
+      "cpu_ms": 1336.459,
+      "wall_ms": 8552.0534,
+      "tracks": [
+       {
+        "frames": 960003,
+        "raw_decoded_frames": 960003,
+        "open_ms": 2.8048,
+        "producer_elapsed_ms_including_wait": 4007.1113,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 960004,
+        "raw_decoded_frames": 960004,
+        "open_ms": 4.1736,
+        "producer_elapsed_ms_including_wait": 4348.0351,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0663,
+      "open_ms": 0.1613,
+      "start_call_ms": 0.0023,
+      "elapsed_ms": 8655.1279,
+      "process_cpu_ms": 1252.123,
+      "peak_rss_kib": 7368,
+      "first_callback_ms": 0.959,
+      "last_payload_callback_ms": 8601.5262,
+      "max_inter_callback_gap_ms_before_eof": 91.3569,
+      "max_callback_work_us": 677.438,
+      "callbacks": 7547,
+      "requested_client_frames": 1932032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 1920007,
+      "source_frames": 1920007,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 12025,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 1920007,
+      "produced_frames": 1920007,
+      "submitted_frames": 1920007,
+      "starvation_frames": 0,
+      "full_waits": 47980,
+      "prefill_ms": 7.8609,
+      "widened_tracks": 0,
+      "cpu_ms": 1253.063,
+      "wall_ms": 8664.5597,
+      "tracks": [
+       {
+        "frames": 960003,
+        "raw_decoded_frames": 960003,
+        "open_ms": 5.6764,
+        "producer_elapsed_ms_including_wait": 4245.3113,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 960004,
+        "raw_decoded_frames": 960004,
+        "open_ms": 3.87,
+        "producer_elapsed_ms_including_wait": 4220.8163,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_rate_reopen": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 540.7730620008806,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible rate or layout; explicit reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 15419,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.29418,
+      "widened_tracks": 0,
+      "cpu_ms": 1.395,
+      "wall_ms": 16.2474,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.699466,
+        "producer_elapsed_ms_including_wait": 0.995347,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.041,
+      "open_ms": 0.0998,
+      "start_call_ms": 0.0034,
+      "elapsed_ms": 253.9291,
+      "process_cpu_ms": 5.733,
+      "peak_rss_kib": 5944,
+      "first_callback_ms": 2.9019,
+      "last_payload_callback_ms": 192.4375,
+      "max_inter_callback_gap_ms_before_eof": 5.2851,
+      "max_callback_work_us": 40.705,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.2215,
+      "widened_tracks": 0,
+      "cpu_ms": 5.918,
+      "wall_ms": 256.5751,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.351,
+        "producer_elapsed_ms_including_wait": 0.5668,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2077,
+        "producer_elapsed_ms_including_wait": 0.4979,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 96000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 96000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0544,
+      "open_ms": 0.1613,
+      "start_call_ms": 0.002,
+      "elapsed_ms": 254.4819,
+      "process_cpu_ms": 18.199,
+      "peak_rss_kib": 6216,
+      "first_callback_ms": 1.8871,
+      "last_payload_callback_ms": 190.0984,
+      "max_inter_callback_gap_ms_before_eof": 5.6833,
+      "max_callback_work_us": 1129.437,
+      "callbacks": 107,
+      "requested_client_frames": 27392,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 21127,
+      "source_frames": 21127,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 6265,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 21127,
+      "produced_frames": 21127,
+      "submitted_frames": 21127,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.3368,
+      "widened_tracks": 0,
+      "cpu_ms": 18.329,
+      "wall_ms": 257.3577,
+      "tracks": [
+       {
+        "frames": 10563,
+        "raw_decoded_frames": 10563,
+        "open_ms": 0.6077,
+        "producer_elapsed_ms_including_wait": 1.1285,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 10564,
+        "raw_decoded_frames": 10564,
+        "open_ms": 0.3795,
+        "producer_elapsed_ms_including_wait": 0.7687,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_layout_refusal": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 547.7540069987299,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible rate or layout; explicit reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.22784,
+      "widened_tracks": 0,
+      "cpu_ms": 0.739,
+      "wall_ms": 15.8426,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.740426,
+        "producer_elapsed_ms_including_wait": 1.09623,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0436,
+      "open_ms": 0.0759,
+      "start_call_ms": 0.0013,
+      "elapsed_ms": 263.6337,
+      "process_cpu_ms": 6.383,
+      "peak_rss_kib": 6008,
+      "first_callback_ms": 10.8764,
+      "last_payload_callback_ms": 201.1079,
+      "max_inter_callback_gap_ms_before_eof": 5.743,
+      "max_callback_work_us": 21.999,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1071,
+      "widened_tracks": 0,
+      "cpu_ms": 6.608,
+      "wall_ms": 265.2702,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3605,
+        "producer_elapsed_ms_including_wait": 0.5683,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2021,
+        "producer_elapsed_ms_including_wait": 0.3708,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "explicit mono duplication into negotiated stereo",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 1,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0625,
+      "open_ms": 0.4807,
+      "start_call_ms": 0.0589,
+      "elapsed_ms": 255.4775,
+      "process_cpu_ms": 8.953,
+      "peak_rss_kib": 6060,
+      "first_callback_ms": 2.2455,
+      "last_payload_callback_ms": 194.1934,
+      "max_inter_callback_gap_ms_before_eof": 6.4267,
+      "max_callback_work_us": 277.453,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 65536,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.674,
+      "widened_tracks": 0,
+      "cpu_ms": 9.254,
+      "wall_ms": 259.1088,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 1.1542,
+        "producer_elapsed_ms_including_wait": 1.326,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "1 channels"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2465,
+        "producer_elapsed_ms_including_wait": 0.283,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "1 channels"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_width_refusal": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 285.2168490007898,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible sample format; explicit adaptation or reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.70477,
+      "widened_tracks": 0,
+      "cpu_ms": 2.876,
+      "wall_ms": 17.5879,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.948749,
+        "producer_elapsed_ms_including_wait": 1.21999,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0465,
+      "open_ms": 0.0734,
+      "start_call_ms": 0.0013,
+      "elapsed_ms": 255.7036,
+      "process_cpu_ms": 5.949,
+      "peak_rss_kib": 5780,
+      "first_callback_ms": 3.956,
+      "last_payload_callback_ms": 193.794,
+      "max_inter_callback_gap_ms_before_eof": 5.3972,
+      "max_callback_work_us": 80.96,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1856,
+      "widened_tracks": 0,
+      "cpu_ms": 6.162,
+      "wall_ms": 257.4121,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3379,
+        "producer_elapsed_ms_including_wait": 0.5183,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2317,
+        "producer_elapsed_ms_including_wait": 0.4124,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "source_loss_recovery": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 198.50618900090922,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "callback refused data",
+      "producer_error": "missing fixture",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 768,
+      "starvation_frames": 0,
+      "full_waits": 83,
+      "prefill_ms": 2.31979,
+      "widened_tracks": 0,
+      "cpu_ms": 3.737,
+      "wall_ms": 31.4669,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.807566,
+        "producer_elapsed_ms_including_wait": 15.5534,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0526,
+      "open_ms": 0.063,
+      "start_call_ms": 0.0027,
+      "elapsed_ms": 157.2293,
+      "process_cpu_ms": 5.016,
+      "peak_rss_kib": 5848,
+      "first_callback_ms": 3.9992,
+      "last_payload_callback_ms": 95.9229,
+      "max_inter_callback_gap_ms_before_eof": 5.2244,
+      "max_callback_work_us": 21.534,
+      "callbacks": 28,
+      "requested_client_frames": 7168,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 2313,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 89,
+      "prefill_ms": 1.1186,
+      "widened_tracks": 0,
+      "cpu_ms": 5.229,
+      "wall_ms": 158.7116,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.41,
+        "producer_elapsed_ms_including_wait": 15.3433,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "corrupt_recovery": {
+    "returncode": 0,
+    "stderr": "[flac @ 0x7f3748007540] invalid coding type\n[flac @ 0x7f3748007540] decode_frame() failed\n[flac @ 0x7f3748007540] invalid coding type\n[flac @ 0x7f3748007540] decode_frame() failed\n",
+    "wall_ms": 187.99935900096898,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "send packet: Invalid data found when processing input",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.32713,
+      "widened_tracks": 0,
+      "cpu_ms": 1.928,
+      "wall_ms": 18.1578,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.522314,
+        "producer_elapsed_ms_including_wait": 0.835912,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0553,
+      "open_ms": 0.1095,
+      "start_call_ms": 0.0015,
+      "elapsed_ms": 162.8331,
+      "process_cpu_ms": 4.287,
+      "peak_rss_kib": 5788,
+      "first_callback_ms": 4.0342,
+      "last_payload_callback_ms": 96.336,
+      "max_inter_callback_gap_ms_before_eof": 5.4415,
+      "max_callback_work_us": 41.87,
+      "callbacks": 29,
+      "requested_client_frames": 7424,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 2569,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1793,
+      "widened_tracks": 0,
+      "cpu_ms": 4.515,
+      "wall_ms": 164.5075,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3762,
+        "producer_elapsed_ms_including_wait": 0.585,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "starvation_recovery": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 277.2357699996064,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "callback refused data",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 9,
+      "full_waits": 90,
+      "prefill_ms": 1.13031,
+      "widened_tracks": 0,
+      "cpu_ms": 5.974,
+      "wall_ms": 112.815,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.541742,
+        "producer_elapsed_ms_including_wait": 15.3875,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "SDL3",
+      "version": "3.4.0",
+      "backend": "dummy",
+      "device": "System audio playback device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [],
+      "device_channel_map": [],
+      "internal_periods": 0,
+      "initialization_ms": 0.0712,
+      "open_ms": 0.075,
+      "start_call_ms": 0.0025,
+      "elapsed_ms": 157.2089,
+      "process_cpu_ms": 4.638,
+      "peak_rss_kib": 5724,
+      "first_callback_ms": 4.0466,
+      "last_payload_callback_ms": 95.7269,
+      "max_inter_callback_gap_ms_before_eof": 5.1103,
+      "max_callback_work_us": 15.564,
+      "callbacks": 28,
+      "requested_client_frames": 7168,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 2313,
+      "started_notifications": 0,
+      "stopped_notifications": 0,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 85,
+      "prefill_ms": 1.1066,
+      "widened_tracks": 0,
+      "cpu_ms": 4.865,
+      "wall_ms": 158.7246,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.425,
+        "producer_elapsed_ms_including_wait": 15.4379,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "unavailable_device": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 5.149360000359593,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "requested playback device absent or ambiguous",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 0,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 0,
+      "widened_tracks": 0,
+      "cpu_ms": 1.08,
+      "wall_ms": 1.07107,
+      "tracks": []
+     }
+    ]
+   }
+  },
+  "miniaudio": {
+   "ring_selftest": {
+    "ring_wrap_exact": true,
+    "frames": 50003,
+    "capacity_frames": 127,
+    "refused_delivery_preserved": true
+   },
+   "additional_captures": {
+    "mixed_width": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 50.140548999479506,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5845,
+       "open_ms": 5.7337,
+       "start_call_ms": 0.1702,
+       "elapsed_ms": 2.4205,
+       "process_cpu_ms": 15.839,
+       "peak_rss_kib": 6956,
+       "first_callback_ms": 0.1686,
+       "last_payload_callback_ms": 0.2635,
+       "max_inter_callback_gap_ms_before_eof": 0.0203,
+       "max_callback_work_us": 4.293,
+       "callbacks": 262,
+       "requested_client_frames": 67072,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 57363,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9965,
+       "ring_bytes": 79720,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.2479,
+       "widened_tracks": 1,
+       "cpu_ms": 16.185,
+       "wall_ms": 18.8167,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.6482,
+         "producer_elapsed_ms_including_wait": 0.9353,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1083,
+         "producer_elapsed_ms_including_wait": 0.2785,
+         "source_bits": 32,
+         "format": "s32",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 536576,
+      "capture_sha256": "01efd25d892f6c62b5c0c4bc824dedc9e44ebcf3c7f10ad195598a4e85bb3db8",
+      "expected_sha256": "fb4ac4fdd96350d888f35d4b8461cbea2360aad08dec958e28a308bbfb26404d",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 57363
+     }
+    },
+    "seek_suffix": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 31.373087000247324,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5684,
+       "open_ms": 6.8392,
+       "start_call_ms": 0.1078,
+       "elapsed_ms": 2.3699,
+       "process_cpu_ms": 15.208,
+       "peak_rss_kib": 6848,
+       "first_callback_ms": 0.138,
+       "last_payload_callback_ms": 0.3108,
+       "max_inter_callback_gap_ms_before_eof": 0.037,
+       "max_callback_work_us": 21.516,
+       "callbacks": 641,
+       "requested_client_frames": 164096,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 154735,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 38468,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.4103,
+       "widened_tracks": 0,
+       "cpu_ms": 15.855,
+       "wall_ms": 18.2674,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.6126,
+         "producer_elapsed_ms_including_wait": 0.9169,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.2167,
+         "producer_elapsed_ms_including_wait": 0.3815,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 656384,
+      "capture_sha256": "fbc925853ba8ba67fe465c8f63c041270e2c701efc5a039ac7c875f468ae4f0e",
+      "expected_sha256": "e41cb79eafec978061a5b2768c8d9ed5d9c078825d0a57bcdafa326cb35233e6",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 154735
+     }
+    },
+    "seek_suffix_mp3": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 32.244584001091425,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.5483,
+       "open_ms": 8.0581,
+       "start_call_ms": 0.5764,
+       "elapsed_ms": 2.8091,
+       "process_cpu_ms": 19.758,
+       "peak_rss_kib": 7240,
+       "first_callback_ms": 0.5842,
+       "last_payload_callback_ms": 0.6802,
+       "max_inter_callback_gap_ms_before_eof": 0.0298,
+       "max_callback_work_us": 17.868,
+       "callbacks": 1170,
+       "requested_client_frames": 299520,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 290159,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 76936,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.4231,
+       "widened_tracks": 0,
+       "cpu_ms": 20.082,
+       "wall_ms": 22.0951,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 4855,
+         "open_ms": 1.1131,
+         "producer_elapsed_ms_including_wait": 1.5618,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.1399,
+         "producer_elapsed_ms_including_wait": 0.3469,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 2396160,
+      "capture_sha256": "03ae63e64f6958684dcf2b3a940d48aad977978ccec24068d3a65668cfde1508",
+      "expected_sha256": "ecedab9556f86bd954eed230bc3c589eb47ba98347f21119983fe55bdb1a9e73",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 290159
+     }
+    },
+    "seek_suffix_aac": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 44.53300900058821,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.4023,
+       "open_ms": 5.7427,
+       "start_call_ms": 0.0771,
+       "elapsed_ms": 2.5012,
+       "process_cpu_ms": 27.544,
+       "peak_rss_kib": 8528,
+       "first_callback_ms": 0.085,
+       "last_payload_callback_ms": 0.1914,
+       "max_inter_callback_gap_ms_before_eof": 0.026,
+       "max_callback_work_us": 4.13,
+       "callbacks": 900,
+       "requested_client_frames": 230400,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9361,
+       "source_frames": 9361,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 221039,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 9617,
+       "ring_bytes": 76936,
+       "expected_frames": 9361,
+       "produced_frames": 9361,
+       "submitted_frames": 9361,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 5.8957,
+       "widened_tracks": 0,
+       "cpu_ms": 27.873,
+       "wall_ms": 30.7666,
+       "tracks": [
+        {
+         "frames": 4718,
+         "raw_decoded_frames": 5120,
+         "open_ms": 3.5973,
+         "producer_elapsed_ms_including_wait": 3.8804,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4643,
+         "raw_decoded_frames": 5120,
+         "open_ms": 0.8631,
+         "producer_elapsed_ms_including_wait": 1.3712,
+         "source_bits": 16,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1841152,
+      "capture_sha256": "53d20eb8efdf8f8d46147b80dae00a05253eeed3a1a10e220468ec1f0144ba41",
+      "expected_sha256": "afc4fb227379318ef48e1d553e7a1ec61c4d5b32a3e3f532bd15218a92bdda22",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 220783
+     }
+    },
+    "seek_suffix_opus": {
+     "returncode": 0,
+     "stderr": "socket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\nsocket(): Operation not permitted\n",
+     "wall_ms": 28.074728999854415,
+     "groups": [
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "alsa",
+       "device": "CompleteTone isolated file/null",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 11,
+       "client": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "f32",
+        "rate": 48000,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.4309,
+       "open_ms": 6.4143,
+       "start_call_ms": 0.0716,
+       "elapsed_ms": 2.2775,
+       "process_cpu_ms": 17.103,
+       "peak_rss_kib": 7296,
+       "first_callback_ms": 0.0682,
+       "last_payload_callback_ms": 0.1661,
+       "max_inter_callback_gap_ms_before_eof": 0.0212,
+       "max_callback_work_us": 4.02,
+       "callbacks": 786,
+       "requested_client_frames": 201216,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 10219,
+       "source_frames": 10219,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 190997,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 10475,
+       "ring_bytes": 83800,
+       "expected_frames": 10219,
+       "produced_frames": 10219,
+       "submitted_frames": 10219,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.3449,
+       "widened_tracks": 0,
+       "cpu_ms": 17.627,
+       "wall_ms": 18.755,
+       "tracks": [
+        {
+         "frames": 5146,
+         "raw_decoded_frames": 5283,
+         "open_ms": 0.7373,
+         "producer_elapsed_ms_including_wait": 1.3235,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        },
+        {
+         "frames": 5073,
+         "raw_decoded_frames": 5284,
+         "open_ms": 1.0148,
+         "producer_elapsed_ms_including_wait": 1.4264,
+         "source_bits": 0,
+         "format": "flt",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ],
+     "capture": {
+      "capture_bytes": 1609728,
+      "capture_sha256": "fa035e11bc424728192e8da3bebc56969d015ad34e39e4e428f596e48c8d5697",
+      "expected_sha256": "5f7d5c2b540bb1a48f4ec6f742f0c5388b13e039d077ad7639be3d97a32ee144",
+      "frame_aligned_capture": true,
+      "exact_contiguous_pcm": true,
+      "only_zero_outside_payload": true,
+      "exact_payload_once": true,
+      "leading_frames": 0,
+      "trailing_frames": 190997
+     }
+    },
+    "short_vorbis_refusal": {
+     "returncode": 0,
+     "stderr": "",
+     "wall_ms": 291.40768099932757,
+     "groups": [
+      {
+       "kind": "stream",
+       "success": false,
+       "error": "decode/prefill failed",
+       "producer_error": "source longer than declared fixture extent",
+       "ring_capacity_frames": 32768,
+       "ring_bytes": 262144,
+       "expected_frames": 9709,
+       "produced_frames": 4736,
+       "submitted_frames": 0,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 3.28303,
+       "widened_tracks": 0,
+       "cpu_ms": 2.349,
+       "wall_ms": 4.4025,
+       "tracks": []
+      },
+      {
+       "candidate": "miniaudio",
+       "version": "0.11.23",
+       "backend": "null",
+       "device": "NULL Playback Device",
+       "input_adaptation": "none",
+       "enumeration_ok": true,
+       "device_count": 1,
+       "client": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "negotiated": {
+        "format": "s16",
+        "rate": 44100,
+        "channels": 2,
+        "period_frames": 256
+       },
+       "client_channel_map": [
+        2,
+        3
+       ],
+       "device_channel_map": [
+        2,
+        3
+       ],
+       "internal_periods": 3,
+       "initialization_ms": 0.003,
+       "open_ms": 0.1131,
+       "start_call_ms": 0.1112,
+       "elapsed_ms": 274.7038,
+       "process_cpu_ms": 7.545,
+       "peak_rss_kib": 5344,
+       "first_callback_ms": 0.1152,
+       "last_payload_callback_ms": 213.7262,
+       "max_inter_callback_gap_ms_before_eof": 11.0478,
+       "max_callback_work_us": 172.855,
+       "callbacks": 47,
+       "requested_client_frames": 12032,
+       "max_requested_client_frames": 256,
+       "supplied_frames": 9709,
+       "source_frames": 9709,
+       "track_boundary_in_callback": 1,
+       "requested_tail_frames": 2323,
+       "started_notifications": 1,
+       "stopped_notifications": 1,
+       "rerouted_notifications": 0,
+       "removed_events": 0
+      },
+      {
+       "kind": "stream",
+       "success": true,
+       "error": "",
+       "producer_error": "",
+       "ring_capacity_frames": 32768,
+       "ring_bytes": 131072,
+       "expected_frames": 9709,
+       "produced_frames": 9709,
+       "submitted_frames": 9709,
+       "starvation_frames": 0,
+       "full_waits": 0,
+       "prefill_ms": 2.1921,
+       "widened_tracks": 0,
+       "cpu_ms": 8.635,
+       "wall_ms": 278.771,
+       "tracks": [
+        {
+         "frames": 4855,
+         "raw_decoded_frames": 4855,
+         "open_ms": 0.2698,
+         "producer_elapsed_ms_including_wait": 0.503,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        },
+        {
+         "frames": 4854,
+         "raw_decoded_frames": 4854,
+         "open_ms": 0.3334,
+         "producer_elapsed_ms_including_wait": 0.6385,
+         "source_bits": 16,
+         "format": "s16",
+         "layout": "stereo"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "bounded_timed": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 20152.052336999986,
+    "groups": [
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0684,
+      "open_ms": 0.4657,
+      "start_call_ms": 0.2846,
+      "elapsed_ms": 10064.5727,
+      "process_cpu_ms": 1108.794,
+      "peak_rss_kib": 6136,
+      "first_callback_ms": 0.1003,
+      "last_payload_callback_ms": 10003.7056,
+      "max_inter_callback_gap_ms_before_eof": 32.0552,
+      "max_callback_work_us": 604.14,
+      "callbacks": 7542,
+      "requested_client_frames": 1930752,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 1920007,
+      "source_frames": 1920007,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 10745,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 1920007,
+      "produced_frames": 1920007,
+      "submitted_frames": 1920007,
+      "starvation_frames": 0,
+      "full_waits": 56719,
+      "prefill_ms": 7.7016,
+      "widened_tracks": 0,
+      "cpu_ms": 1109.02,
+      "wall_ms": 10073.7666,
+      "tracks": [
+       {
+        "frames": 960003,
+        "raw_decoded_frames": 960003,
+        "open_ms": 5.5325,
+        "producer_elapsed_ms_including_wait": 4843.4483,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 960004,
+        "raw_decoded_frames": 960004,
+        "open_ms": 3.4973,
+        "producer_elapsed_ms_including_wait": 4995.0447,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 192000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0043,
+      "open_ms": 0.1959,
+      "start_call_ms": 0.1382,
+      "elapsed_ms": 10055.4133,
+      "process_cpu_ms": 1225.608,
+      "peak_rss_kib": 6168,
+      "first_callback_ms": 0.1387,
+      "last_payload_callback_ms": 10004.4469,
+      "max_inter_callback_gap_ms_before_eof": 72.447,
+      "max_callback_work_us": 180.557,
+      "callbacks": 7535,
+      "requested_client_frames": 1928960,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 1920007,
+      "source_frames": 1920007,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 8953,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 1920007,
+      "produced_frames": 1920007,
+      "submitted_frames": 1920007,
+      "starvation_frames": 0,
+      "full_waits": 57355,
+      "prefill_ms": 4.3269,
+      "widened_tracks": 0,
+      "cpu_ms": 1226.566,
+      "wall_ms": 10062.0308,
+      "tracks": [
+       {
+        "frames": 960003,
+        "raw_decoded_frames": 960003,
+        "open_ms": 2.4568,
+        "producer_elapsed_ms_including_wait": 4834.3297,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 960004,
+        "raw_decoded_frames": 960004,
+        "open_ms": 3.2003,
+        "producer_elapsed_ms_including_wait": 5000.4462,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_rate_reopen": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 568.7422650007647,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible rate or layout; explicit reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 15419,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 4.43425,
+      "widened_tracks": 0,
+      "cpu_ms": 3.257,
+      "wall_ms": 5.51811,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 1.24703,
+        "producer_elapsed_ms_including_wait": 1.80018,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0034,
+      "open_ms": 0.2515,
+      "start_call_ms": 0.1185,
+      "elapsed_ms": 273.5981,
+      "process_cpu_ms": 6.182,
+      "peak_rss_kib": 4832,
+      "first_callback_ms": 0.1452,
+      "last_payload_callback_ms": 212.6278,
+      "max_inter_callback_gap_ms_before_eof": 10.2472,
+      "max_callback_work_us": 35.999,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.21,
+      "widened_tracks": 0,
+      "cpu_ms": 6.441,
+      "wall_ms": 276.6483,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3161,
+        "producer_elapsed_ms_including_wait": 0.5347,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2393,
+        "producer_elapsed_ms_including_wait": 0.452,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s32",
+       "rate": 96000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s32",
+       "rate": 96000,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0042,
+      "open_ms": 0.8427,
+      "start_call_ms": 0.2972,
+      "elapsed_ms": 272.673,
+      "process_cpu_ms": 6.383,
+      "peak_rss_kib": 5104,
+      "first_callback_ms": 0.3247,
+      "last_payload_callback_ms": 221.9001,
+      "max_inter_callback_gap_ms_before_eof": 16.9761,
+      "max_callback_work_us": 32.561,
+      "callbacks": 100,
+      "requested_client_frames": 25600,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 21127,
+      "source_frames": 21127,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 4473,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 262144,
+      "expected_frames": 21127,
+      "produced_frames": 21127,
+      "submitted_frames": 21127,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 3.3346,
+      "widened_tracks": 0,
+      "cpu_ms": 6.552,
+      "wall_ms": 277.608,
+      "tracks": [
+       {
+        "frames": 10563,
+        "raw_decoded_frames": 10563,
+        "open_ms": 0.9723,
+        "producer_elapsed_ms_including_wait": 1.4575,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       },
+       {
+        "frames": 10564,
+        "raw_decoded_frames": 10564,
+        "open_ms": 0.5613,
+        "producer_elapsed_ms_including_wait": 0.9271,
+        "source_bits": 24,
+        "format": "s32",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_layout_refusal": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 555.7281820001663,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible rate or layout; explicit reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.24887,
+      "widened_tracks": 0,
+      "cpu_ms": 0.83,
+      "wall_ms": 2.96664,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.699989,
+        "producer_elapsed_ms_including_wait": 1.0181,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0028,
+      "open_ms": 0.1265,
+      "start_call_ms": 0.1073,
+      "elapsed_ms": 273.7261,
+      "process_cpu_ms": 6.376,
+      "peak_rss_kib": 4932,
+      "first_callback_ms": 0.1023,
+      "last_payload_callback_ms": 212.5445,
+      "max_inter_callback_gap_ms_before_eof": 10.1751,
+      "max_callback_work_us": 59.079,
+      "callbacks": 47,
+      "requested_client_frames": 12032,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2323,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1933,
+      "widened_tracks": 0,
+      "cpu_ms": 6.683,
+      "wall_ms": 275.6084,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3088,
+        "producer_elapsed_ms_including_wait": 0.4821,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2859,
+        "producer_elapsed_ms_including_wait": 0.467,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 1,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 1,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       1
+      ],
+      "device_channel_map": [
+       1
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.004,
+      "open_ms": 0.4693,
+      "start_call_ms": 0.1061,
+      "elapsed_ms": 266.1849,
+      "process_cpu_ms": 7.688,
+      "peak_rss_kib": 4980,
+      "first_callback_ms": 0.1161,
+      "last_payload_callback_ms": 215.0809,
+      "max_inter_callback_gap_ms_before_eof": 11.8325,
+      "max_callback_work_us": 67.144,
+      "callbacks": 46,
+      "requested_client_frames": 11776,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2067,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 65536,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1,
+      "widened_tracks": 0,
+      "cpu_ms": 8.357,
+      "wall_ms": 268.7218,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3275,
+        "producer_elapsed_ms_including_wait": 0.4247,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "1 channels"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.0939,
+        "producer_elapsed_ms_including_wait": 0.1236,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "1 channels"
+       }
+      ]
+     }
+    ]
+   },
+   "mixed_width_refusal": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 289.4884600009391,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "incompatible sample format; explicit adaptation or reopen required",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.42674,
+      "widened_tracks": 0,
+      "cpu_ms": 0.913,
+      "wall_ms": 3.15503,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.692515,
+        "producer_elapsed_ms_including_wait": 1.11193,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0035,
+      "open_ms": 0.1903,
+      "start_call_ms": 0.1329,
+      "elapsed_ms": 277.6001,
+      "process_cpu_ms": 34.941,
+      "peak_rss_kib": 4880,
+      "first_callback_ms": 0.1444,
+      "last_payload_callback_ms": 216.6132,
+      "max_inter_callback_gap_ms_before_eof": 56.9163,
+      "max_callback_work_us": 104.608,
+      "callbacks": 48,
+      "requested_client_frames": 12288,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 9709,
+      "source_frames": 9709,
+      "track_boundary_in_callback": 1,
+      "requested_tail_frames": 2579,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 9709,
+      "submitted_frames": 9709,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1043,
+      "widened_tracks": 0,
+      "cpu_ms": 35.528,
+      "wall_ms": 280.1401,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.3867,
+        "producer_elapsed_ms_including_wait": 0.5987,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       },
+       {
+        "frames": 4854,
+        "raw_decoded_frames": 4854,
+        "open_ms": 0.2255,
+        "producer_elapsed_ms_including_wait": 0.3884,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "source_loss_recovery": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 182.0221509988187,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "callback refused data",
+      "producer_error": "missing fixture",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 768,
+      "starvation_frames": 0,
+      "full_waits": 67,
+      "prefill_ms": 2.2079,
+      "widened_tracks": 0,
+      "cpu_ms": 3.049,
+      "wall_ms": 23.1277,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.833528,
+        "producer_elapsed_ms_including_wait": 12.4903,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0035,
+      "open_ms": 0.1475,
+      "start_call_ms": 0.102,
+      "elapsed_ms": 151.939,
+      "process_cpu_ms": 4.106,
+      "peak_rss_kib": 4640,
+      "first_callback_ms": 0.0993,
+      "last_payload_callback_ms": 101.1634,
+      "max_inter_callback_gap_ms_before_eof": 10.1414,
+      "max_callback_work_us": 3.665,
+      "callbacks": 26,
+      "requested_client_frames": 6656,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 1801,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 65,
+      "prefill_ms": 1.0959,
+      "widened_tracks": 0,
+      "cpu_ms": 4.325,
+      "wall_ms": 153.7876,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.4421,
+        "producer_elapsed_ms_including_wait": 11.3412,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "corrupt_recovery": {
+    "returncode": 0,
+    "stderr": "[flac @ 0x7ffb70007540] invalid coding type\n[flac @ 0x7ffb70007540] decode_frame() failed\n[flac @ 0x7ffb70007540] invalid coding type\n[flac @ 0x7ffb70007540] decode_frame() failed\n",
+    "wall_ms": 172.63002899926505,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "decode/prefill failed",
+      "producer_error": "send packet: Invalid data found when processing input",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 2.22702,
+      "widened_tracks": 0,
+      "cpu_ms": 0.779,
+      "wall_ms": 2.90148,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.522328,
+        "producer_elapsed_ms_including_wait": 0.794998,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.0025,
+      "open_ms": 0.1077,
+      "start_call_ms": 0.194,
+      "elapsed_ms": 162.4174,
+      "process_cpu_ms": 2.669,
+      "peak_rss_kib": 4840,
+      "first_callback_ms": 0.1894,
+      "last_payload_callback_ms": 101.2935,
+      "max_inter_callback_gap_ms_before_eof": 10.1602,
+      "max_callback_work_us": 3.257,
+      "callbacks": 28,
+      "requested_client_frames": 7168,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 2313,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 1.1113,
+      "widened_tracks": 0,
+      "cpu_ms": 2.926,
+      "wall_ms": 164.4172,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.2525,
+        "producer_elapsed_ms_including_wait": 0.4605,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "starvation_recovery": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 279.4986289991357,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "callback refused data",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 9709,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 9,
+      "full_waits": 63,
+      "prefill_ms": 2.21068,
+      "widened_tracks": 0,
+      "cpu_ms": 10.398,
+      "wall_ms": 116.581,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 0.632474,
+        "producer_elapsed_ms_including_wait": 12.4062,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     },
+     {
+      "candidate": "miniaudio",
+      "version": "0.11.23",
+      "backend": "null",
+      "device": "NULL Playback Device",
+      "input_adaptation": "none",
+      "enumeration_ok": true,
+      "device_count": 1,
+      "client": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "negotiated": {
+       "format": "s16",
+       "rate": 44100,
+       "channels": 2,
+       "period_frames": 256
+      },
+      "client_channel_map": [
+       2,
+       3
+      ],
+      "device_channel_map": [
+       2,
+       3
+      ],
+      "internal_periods": 3,
+      "initialization_ms": 0.044,
+      "open_ms": 0.7436,
+      "start_call_ms": 0.223,
+      "elapsed_ms": 152.0294,
+      "process_cpu_ms": 5.74,
+      "peak_rss_kib": 4604,
+      "first_callback_ms": 0.1481,
+      "last_payload_callback_ms": 101.3749,
+      "max_inter_callback_gap_ms_before_eof": 10.2626,
+      "max_callback_work_us": 20.95,
+      "callbacks": 26,
+      "requested_client_frames": 6656,
+      "max_requested_client_frames": 256,
+      "supplied_frames": 4855,
+      "source_frames": 4855,
+      "track_boundary_in_callback": 0,
+      "requested_tail_frames": 1801,
+      "started_notifications": 1,
+      "stopped_notifications": 1,
+      "rerouted_notifications": 0,
+      "removed_events": 0
+     },
+     {
+      "kind": "stream",
+      "success": true,
+      "error": "",
+      "producer_error": "",
+      "ring_capacity_frames": 4096,
+      "ring_bytes": 16384,
+      "expected_frames": 4855,
+      "produced_frames": 4855,
+      "submitted_frames": 4855,
+      "starvation_frames": 0,
+      "full_waits": 66,
+      "prefill_ms": 2.2605,
+      "widened_tracks": 0,
+      "cpu_ms": 6.046,
+      "wall_ms": 155.5977,
+      "tracks": [
+       {
+        "frames": 4855,
+        "raw_decoded_frames": 4855,
+        "open_ms": 1.1478,
+        "producer_elapsed_ms_including_wait": 12.5578,
+        "source_bits": 16,
+        "format": "s16",
+        "layout": "stereo"
+       }
+      ]
+     }
+    ]
+   },
+   "unavailable_device": {
+    "returncode": 0,
+    "stderr": "",
+    "wall_ms": 6.218918999365997,
+    "groups": [
+     {
+      "kind": "stream",
+      "success": false,
+      "error": "requested playback device absent or ambiguous",
+      "producer_error": "",
+      "ring_capacity_frames": 32768,
+      "ring_bytes": 131072,
+      "expected_frames": 9709,
+      "produced_frames": 0,
+      "submitted_frames": 0,
+      "starvation_frames": 0,
+      "full_waits": 0,
+      "prefill_ms": 0,
+      "widened_tracks": 0,
+      "cpu_ms": 0.364,
+      "wall_ms": 0.35582,
+      "tracks": []
+     }
+    ]
+   }
+  }
+ },
+ "sustained_fixture": [
+  {
+   "file": "sustained0.flac",
+   "frames": 960003,
+   "source_frames": 960003,
+   "format": "s32",
+   "layout": "stereo",
+   "source_bits": 24,
+   "sha256": "77c65de695022cdc0429fa6b6f3dfaa9b845e32613c58ebfb54085cc91a41126",
+   "independent": {
+    "exact_source": true
+   }
+  },
+  {
+   "file": "sustained1.flac",
+   "frames": 960004,
+   "source_frames": 960004,
+   "format": "s32",
+   "layout": "stereo",
+   "source_bits": 24,
+   "sha256": "bf3c0d799f71122468946c38314b572c2ed36cd588acc183938b73660903e30d",
+   "independent": {
+    "exact_source": true
+   }
+  }
+ ],
+ "short_vorbis_count_diagnostic": [
+  {
+   "file": "vorbis-short0.ogg",
+   "frames": 4864,
+   "source_frames": 4855,
+   "format": "flt",
+   "layout": "stereo",
+   "source_bits": 0,
+   "sha256": "3ed67b73c2616c1e22a72cca613d0db4f5530d4d1da3a7184a4a337aa16dcb03",
+   "independent": {
+    "same_length": true,
+    "exact": true,
+    "max_abs_difference": 0,
+    "rms_difference": 0,
+    "reference": "separate FFmpeg CLI; may differ by version/implementation"
+   },
+   "ogg_eos_granule": 4855,
+   "libvorbis_cli_frames": 4864
+  },
+  {
+   "file": "vorbis-short1.ogg",
+   "frames": 4864,
+   "source_frames": 4854,
+   "format": "flt",
+   "layout": "stereo",
+   "source_bits": 0,
+   "sha256": "189895a9fd879a31d5da45d8e543a89db2c384515297b1a1332da6db0bc6e18d",
+   "independent": {
+    "same_length": true,
+    "exact": true,
+    "max_abs_difference": 0,
+    "rms_difference": 0,
+    "reference": "separate FFmpeg CLI; may differ by version/implementation"
+   },
+   "ogg_eos_granule": 4854,
+   "libvorbis_cli_frames": 4864
+  }
+ ],
+ "local_checks": {
+  "prior_decoder_and_output_regressions": "Passed (all 3 CTest cases); final integrated rerun with repeated sustained groups also passed",
+  "android_output_only": "ct_output_sdl:       ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 26, built by NDK r30 (16248370), BuildID[sha1]=7e7ec94529f119cedb4f417725dc7291229ede2d, with debug_info, not stripped\nct_output_miniaudio: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 26, built by NDK r30 (16248370), BuildID[sha1]=d1a9da80014adce4f8467942dc12aa674f0da332, with debug_info, not stripped\n",
+  "integrated_linkage": {
+   "sdl": "\tlinux-vdso.so.1 (0x00007f2cfebbe000)\n\tlibavformat.so.61 => /tmp/ct-ffmpeg17/install/lib/libavformat.so.61 (0x00007f2cfe8e8000)\n\tlibavcodec.so.61 => /tmp/ct-ffmpeg17/install/lib/libavcodec.so.61 (0x00007f2cfe720000)\n\tlibavutil.so.59 => /tmp/ct-ffmpeg17/install/lib/libavutil.so.59 (0x00007f2cfd648000)\n\tlibasound.so.2 => /lib/x86_64-linux-gnu/libasound.so.2 (0x00007f2cfd504000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f2cfd29c000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f2cfd1ac000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f2cfd17f000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f2cfcf8b000)\n\tlibswresample.so.5 => /tmp/ct-ffmpeg17/install/lib/libswresample.so.5 (0x00007f2cfcf72000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f2cfebc0000)\n",
+   "miniaudio": "\tlinux-vdso.so.1 (0x00007f75a8c86000)\n\tlibavformat.so.61 => /tmp/ct-ffmpeg17/install/lib/libavformat.so.61 (0x00007f75a8b7b000)\n\tlibavcodec.so.61 => /tmp/ct-ffmpeg17/install/lib/libavcodec.so.61 (0x00007f75a89b3000)\n\tlibavutil.so.59 => /tmp/ct-ffmpeg17/install/lib/libavutil.so.59 (0x00007f75a78db000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f75a7652000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f75a7560000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f75a7533000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f75a733f000)\n\tlibswresample.so.5 => /tmp/ct-ffmpeg17/install/lib/libswresample.so.5 (0x00007f75a7326000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f75a8c88000)\n"
+  }
+ }
+}

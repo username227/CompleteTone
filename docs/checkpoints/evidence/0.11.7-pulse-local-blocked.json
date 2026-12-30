@@ -1,0 +1,18 @@
+{
+  "endpoint": "private PulseAudio null sink monitored with parec, no physical output",
+  "case": [
+    "pulse-48k",
+    "s16",
+    16,
+    48000,
+    2
+  ],
+  "cases": [],
+  "failures": [
+    "private PulseAudio server unavailable"
+  ],
+  "daemon_config": "default-sample-format = s16le\ndefault-sample-rate = 48000\nalternate-sample-rate = 48000\ndefault-sample-channels = 2\navoid-resampling = no\nflat-volumes = no\n",
+  "server_log_tail": "W: [pulseaudio] authkey.c: Failed to open cookie file '<private-temp>/config/pulse/cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to load authentication key '<private-temp>/config/pulse/cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to open cookie file '/home/agent/.pulse-cookie': No such file or directory\nW: [pulseaudio] authkey.c: Failed to load authentication key '/home/agent/.pulse-cookie': No such file or directory\nE: [pulseaudio] socket-server.c: socket(): Operation not permitted\nE: [pulseaudio] module-protocol-stub.c: Failed to remove stale UNIX socket '<private-temp>/socket': Operation not permitted\nE: [pulseaudio] module.c: Failed to load module \"module-native-protocol-unix\" (argument: \"socket=<private-temp>/socket auth-anonymous=1\"): initialization failed.\nW: [pulseaudio] server-lookup.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11\nW: [pulseaudio] main.c: Unable to contact D-Bus: org.freedesktop.DBus.Error.NotSupported: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11\n",
+  "reference_exact": false,
+  "classification": "Shared-path reference not exact; not an isolated library fidelity oracle"
+}

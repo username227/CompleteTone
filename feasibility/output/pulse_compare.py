@@ -56,9 +56,14 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--sdl",required=True,type=Path)
     parser.add_argument("--miniaudio",required=True,type=Path)
+    parser.add_argument("--integrated-sdl",type=Path)
+    parser.add_argument("--integrated-miniaudio",type=Path)
+    parser.add_argument("--library-dir",type=Path,help="Isolate pinned FFmpeg runtime for integrated native probes only")
     parser.add_argument("--output",required=True,type=Path)
     parser.add_argument("--capture-dir",type=Path,help="Retain only generated virtual PCM fixtures/captures as test artifacts")
     args=parser.parse_args()
+    if bool(args.integrated_sdl)!=bool(args.integrated_miniaudio):
+        parser.error("provide both integrated candidates")
     report={"endpoint":"private PulseAudio null sink monitored with parec, no physical output",
             "case":list(CASE),"cases":[],"failures":[]}
     output=args.output.resolve()
@@ -112,11 +117,33 @@ def main():
                 report["monitor_spec"]=subprocess.check_output(["pactl","list","short","sources"],env=env,text=True,timeout=5)
                 pair=fixture(root,CASE,1.0)
                 source=root/"reference.raw"
-                source.write_bytes(pair[2])
+                # Guard is *test-owned* silence, not part of the source under
+                # comparison. Run #15 had zero alterations in the overlap but
+                # missed 63/360 initial frames, including paplay. Give capture
+                # startup a guard interval; still require the ENTIRE unmodified
+                # original payload and only zero outside it.
+                guard_frames=12000
+                guard=bytes(guard_frames*4)
+                report["test_guard_frames"]=guard_frames
+                source.write_bytes(guard+pair[2])
+                first,second,expected,split,frames=pair
+                guard_file=root/"guard.raw";guard_file.write_bytes(guard)
+                guarded_first=root/"guarded-first.raw";guarded_first.write_bytes(guard+first.read_bytes())
+                guarded_pair=(guarded_first,second,guard+expected,split+guard_frames,frames+guard_frames)
+                integrated_tracks=[]
+                if args.integrated_sdl:
+                    (root/".ct-decoder-fixture").write_text("CompleteTone synthetic decoder fixtures only\n")
+                    for raw,count in ((guard_file,guard_frames),(first,split),(second,frames-split)):
+                        dest=raw.with_suffix(".flac")
+                        subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-f","s16le","-ar","48000","-ac","2","-i",str(raw),"-c:a","flac",str(dest)],check=True,timeout=15)
+                        integrated_tracks.append(f"{dest.name}:{count}")
                 if args.capture_dir:
                     args.capture_dir.mkdir(parents=True,exist_ok=True)
                     (args.capture_dir/"generated-reference.raw").write_bytes(pair[2])
-                for name,probe in (("paplay-reference",None),("SDL3",args.sdl),("miniaudio",args.miniaudio)):
+                candidates=[("paplay-reference",None),("SDL3",args.sdl),("miniaudio",args.miniaudio)]
+                if args.integrated_sdl:
+                    candidates.extend([("integrated-SDL3",args.integrated_sdl),("integrated-miniaudio",args.integrated_miniaudio)])
+                for name,probe in candidates:
                     row={"candidate":name}
                     report["cases"].append(row)
                     capture=root/"capture.raw"
@@ -147,8 +174,19 @@ def main():
                                                   "--channels=2","--format=s16le","--latency-msec=30",str(source)],
                                                  env=env,capture_output=True,text=True,timeout=15)
                                 row.update(returncode=p.returncode,stderr=p.stderr)
+                            elif name.startswith("integrated-"):
+                                native_env=env.copy()
+                                if args.library_dir:
+                                    native_env["LD_LIBRARY_PATH"]=str(args.library_dir.resolve())+os.pathsep+native_env.get("LD_LIBRARY_PATH","")
+                                p=subprocess.run([str(probe.resolve()),str(root),"pulseaudio","default","256","32768","0","strict","s16","48000","2",*integrated_tracks],
+                                                 env=native_env,capture_output=True,text=True,timeout=20)
+                                row.update(returncode=p.returncode,stderr=p.stderr)
+                                row["groups"]=[json.loads(line) for line in p.stdout.splitlines() if line.strip()]
+                                stream=next((r for r in row["groups"] if r.get("kind")=="stream"),{})
+                                if not stream.get("success") or stream.get("starvation_frames")!=0 or stream.get("submitted_frames")!=frames+guard_frames:
+                                    report["failures"].append(name+": integrated submission failed")
                             else:
-                                row.update(run(probe.resolve(),"pulseaudio",CASE,pair,env=env))
+                                row.update(run(probe.resolve(),"pulseaudio",CASE,guarded_pair,env=env))
                             row["playback_wall_ms"]=(time.monotonic()-before)*1000
                             time.sleep(.50)
                             if monitor.poll() is not None:
@@ -175,6 +213,10 @@ def main():
     report["reference_exact"]=next((r.get("capture",{}).get("exact_payload_once",False)
                                     for r in report["cases"] if r["candidate"]=="paplay-reference"),False)
     report["classification"]="Common monitor reference exact" if report["reference_exact"] else "Shared-path reference not exact; not an isolated library fidelity oracle"
+    if report["reference_exact"]:
+        for row in report["cases"]:
+            if row["candidate"]!="paplay-reference" and not row.get("capture",{}).get("exact_payload_once"):
+                report["failures"].append(row["candidate"]+": exact common reference but candidate payload not exact")
     output.write_text(json.dumps(report,indent=2)+"\n")
     for row in report["cases"]:
         print(row["candidate"],row.get("capture",{}).get("exact_payload_once","not captured"))
