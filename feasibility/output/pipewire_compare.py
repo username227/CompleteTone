@@ -20,7 +20,14 @@ from evaluate import WIDTH, capture_metrics, fixture, validate_capture_oracle
 from pulse_compare import stop
 
 SINK = "ct_test"
-CASE_SEQUENCE = (STEREO[1], STEREO[0], STEREO[2], STEREO[3], STEREO[1])
+# Cross rate and precision independently. Reference evidence from run
+# #18 establishes strict exact 48k/44.1k S16 and 96k effective-24 cases.
+# Full 32-bit and the new 192k effective-24 remain discovery, not assumed.
+CASE_SEQUENCE = (STEREO[1], STEREO[0], STEREO[2],
+                 ("96k-full-32","s32",32,96000,2),
+                 ("192k-effective-24","s32",24,192000,2),
+                 STEREO[3], STEREO[1])
+QUALIFIED_CASES = {"48k","cd","hi96"}
 COMMANDS = ("pipewire", "pipewire-pulse", "wireplumber", "pw-cat", "pw-dump",
             "pw-metadata", "pactl", "paplay", "parec")
 
@@ -85,8 +92,55 @@ def classify(row, reference):
             else "nonexact-against-exact-reference")
 
 
+def diagnose_s32(captured, expected):
+    """Locate a near-match only for diagnosis; never changes exact result.
+
+    In a full-S32 source lower bits may disappear in a float graph. Locate
+    a 16-frame anchor to distinguish near-precision error from gross
+    resampling/drop. Compare one continuous aligned window; no per-frame
+    realignment and no acceptance tolerance. 128 container LSB is only
+    an anchor search bound (not a proposed quality bound).
+    """
+    from array import array
+    import sys
+    dst=array("i");src=array("i")
+    dst.frombytes(captured[:len(captured)//8*8])
+    src.frombytes(expected[:len(expected)//8*8])
+    if sys.byteorder!="little":dst.byteswap();src.byteswap()
+    if len(src)<64 or len(dst)<64:
+        return {"anchor_found":False}
+    anchor=(len(src)//8)*2
+    ref=src[anchor:anchor+32]
+    if len(ref)<32:return {"anchor_found":False}
+    offset=None
+    for i in range(0,len(dst)-31,2):
+        if abs(dst[i]-ref[0])>128 or abs(dst[i+1]-ref[1])>128:
+            continue
+        if all(abs(dst[i+j]-v)<=128 for j,v in enumerate(ref)):
+            offset=i-anchor;break
+    if offset is None:return {"anchor_found":False}
+    first=max(0,-offset)
+    end=min(len(src),len(dst)-offset)
+    altered=maximum=total=0
+    for i in range(first,end):
+        delta=abs(src[i]-dst[i+offset]);altered+=delta!=0
+        maximum=max(maximum,delta);total+=delta
+    count=end-first
+    return {"anchor_found":True,"anchor_search_bound_container_lsb":128,
+            "frame_offset":offset//2,"missing_prefix_frames":first//2,
+            "missing_suffix_frames":(len(src)-end)//2,
+            "compared_samples":count,"altered_samples":altered,
+            "maximum_abs_container_lsb":maximum,"mean_abs_container_lsb":total/max(1,count)}
+
+
 def selftest():
     validate_capture_oracle()
+    import struct
+    original=struct.pack("<128i",*(100001+i*257 for i in range(128)))
+    rounded=struct.pack("<128i",*(100000+i*257 for i in range(128)))
+    result=diagnose_s32(bytes(16)+rounded+bytes(16),original)
+    assert result["anchor_found"] and result["maximum_abs_container_lsb"]==1
+    assert not capture_metrics(bytes(16)+rounded+bytes(16),original,8)["exact_payload_once"]
     assert classify({"returncode": 0, "capture": {"exact_payload_once": True}}, True) == "exact-at-common-monitor"
     assert classify({"returncode": 0, "capture": {"exact_payload_once": True}}, False).startswith("unqualified")
     assert classify({"returncode": 0, "capture": {"exact_payload_once": False}}, True).startswith("nonexact")
@@ -200,6 +254,8 @@ def session(root, env, name, probe, case, pair, *, strict=False):
             stop(monitor)
     data = captured.read_bytes()
     row["capture"] = capture_metrics(data, expected, width)
+    if fmt=="s32" and row["returncode"]==0 and not row["capture"]["exact_payload_once"]:
+        row["integer_diagnostic"]=diagnose_s32(data,expected)
     row["monitor_stderr"] = (root/"monitor.log").read_text(errors="replace")[-1200:]
     if row["returncode"] == 0:
         check(len(data) >= len(expected) and any(data), name + ": no valid monitor workload")
@@ -341,6 +397,12 @@ def main():
                         row["strict_trials"].append(trial)
                         if trial["returncode"]==0:
                             check(trial["native_geometry"],"strict candidate accepted different library geometry")
+                    if case[0] in QUALIFIED_CASES:
+                        row["regression_gate_passed"]=reference and all(
+                            t["classification"]=="exact-at-common-monitor" and t.get("native_geometry",False)
+                            for t in row["trials"][2:]+row["strict_trials"])
+                        if not row["regression_gate_passed"]:
+                            report["harness_failures"].append("previously qualified exact graph regression: "+case[0])
                     print("PipeWire",case[0],reference,
                           [(t["candidate"],t["classification"]) for t in row["trials"][2:]],flush=True)
                 finally:
@@ -356,6 +418,8 @@ def main():
                     row["fresh_session"] = session(root,env,name,probe,case,pair)
                     row["fresh_session_exact"] = (row["fresh_session"]["returncode"]==0 and
                                                    row["fresh_session"]["capture"]["exact_payload_once"])
+                    if not row["fresh_session_exact"] or not row["linked_before_removal"] or not row["sink_removed"]:
+                        report["harness_failures"].append("previously qualified virtual removal/fresh-session regression: "+name)
                 finally:
                     cmd(env,"pactl","unload-module",module)
         except (OSError, RuntimeError, ValueError, AssertionError, subprocess.SubprocessError) as exc:

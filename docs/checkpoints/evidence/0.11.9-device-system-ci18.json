@@ -1,0 +1,1160 @@
+{
+  "scope": "strict software device qualification only",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "revision": "0acc30a3c4bd361e22238203f8fbd92b2c24ce07",
+  "enumeration": {
+    "SDL3": [
+      {
+        "id": 15,
+        "name": "System audio playback device",
+        "preferred_known": true,
+        "preferred": {
+          "format": "s16",
+          "rate": 44100,
+          "channels": 2,
+          "period_frames": 1024
+        }
+      }
+    ],
+    "miniaudio": [
+      {
+        "name": "NULL Playback Device",
+        "default": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "candidate": "SDL3",
+      "test": "strict repeated native null",
+      "returncode": 0,
+      "wall_ms": 332.68607800005157,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "dummy",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.077,
+          "open_ms": 0.0421,
+          "start_call_ms": 0.0004,
+          "elapsed_ms": 168.2186,
+          "process_cpu_ms": 1.22,
+          "peak_rss_kib": 5412,
+          "first_callback_ms": 0.0387,
+          "last_payload_callback_ms": 101.9649,
+          "max_inter_callback_gap_ms_before_eof": 5.1805,
+          "max_callback_work_us": 8.204,
+          "callbacks": 31,
+          "requested_client_frames": 7936,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2637,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        },
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "dummy",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.0299,
+          "open_ms": 0.0297,
+          "start_call_ms": 0.0001,
+          "elapsed_ms": 162.9517,
+          "process_cpu_ms": 1.065,
+          "peak_rss_kib": 5616,
+          "first_callback_ms": 0.0238,
+          "last_payload_callback_ms": 101.8408,
+          "max_inter_callback_gap_ms_before_eof": 5.1806,
+          "max_callback_work_us": 1.942,
+          "callbacks": 30,
+          "requested_client_frames": 7680,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2381,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ]
+    },
+    {
+      "candidate": "SDL3",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 1.1657390000436862,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 1.0082650001095317,
+      "stderr": "probe refused: use numeric hw:CARD,DEVICE, without plugins or subdevice selection\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 0.990081000054488,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "generic ALSA exclusive request refused",
+      "returncode": 1,
+      "wall_ms": 0.9565929999553191,
+      "stderr": "probe refused: SDL has no generic exclusive sharing request; use explicit owner direct ALSA path\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "absent device refusal",
+      "returncode": 1,
+      "wall_ms": 1.08006799996474,
+      "stderr": "probe refused: requested playback device absent or ambiguous\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "unqualified strict multichannel refusal",
+      "returncode": 1,
+      "wall_ms": 11.388591000013548,
+      "stderr": "probe refused: strict multichannel mapping not qualified; use explicit mapped experiment\n",
+      "cycles": []
+    },
+    {
+      "candidate": "SDL3",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 103.99830500000462,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9943,
+          "open_ms": 0.3575,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 12.359,
+          "process_cpu_ms": 3.918,
+          "peak_rss_kib": 6676,
+          "first_callback_ms": 0.0302,
+          "last_payload_callback_ms": 0.0745,
+          "max_inter_callback_gap_ms_before_eof": 0.0095,
+          "max_callback_work_us": 4.726,
+          "callbacks": 2329,
+          "requested_client_frames": 596224,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 590484,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2437120,
+        "capture_sha256": "cacb6b4cde63cbc23ca972a730030dec3cc4115a9b36ab1b7023682957476f49",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 603540
+      }
+    },
+    {
+      "candidate": "SDL3",
+      "test": "strict ALSA reopen",
+      "source": "48k",
+      "returncode": 0,
+      "wall_ms": 104.06916399983857,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9839,
+          "open_ms": 0.3412,
+          "start_call_ms": 0.0001,
+          "elapsed_ms": 12.2713,
+          "process_cpu_ms": 3.754,
+          "peak_rss_kib": 6704,
+          "first_callback_ms": 0.0317,
+          "last_payload_callback_ms": 0.0751,
+          "max_inter_callback_gap_ms_before_eof": 0.0115,
+          "max_callback_work_us": 3.23,
+          "callbacks": 2405,
+          "requested_client_frames": 615680,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 6247,
+          "source_frames": 6247,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 609433,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2467840,
+        "capture_sha256": "4f97681a63408dc4e357e16716095b51923552c90e6a4c07ee8c874899fce9ea",
+        "expected_sha256": "bfc993cc57784921792ef2ff7abe89c5e4bc71e9339180eaefa1fb382ad292b1",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 610713
+      }
+    },
+    {
+      "candidate": "SDL3",
+      "test": "strict ALSA reopen",
+      "source": "hi96",
+      "returncode": 0,
+      "wall_ms": 103.82310199997846,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9611,
+          "open_ms": 0.3401,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 6.2582,
+          "process_cpu_ms": 3.722,
+          "peak_rss_kib": 6684,
+          "first_callback_ms": 0.0379,
+          "last_payload_callback_ms": 0.1415,
+          "max_inter_callback_gap_ms_before_eof": 0.0159,
+          "max_callback_work_us": 2.721,
+          "callbacks": 1984,
+          "requested_client_frames": 507904,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 12487,
+          "source_frames": 12487,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 495417,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 4120576,
+        "capture_sha256": "eaabb6320e9f50fcc38647cf9440aeb883157ab9dca06793c53c60d0d8422e99",
+        "expected_sha256": "329142c2bc5f6e8fe70602e3cef0bc89ffe8a9c6bfddbcc78738945895cc30d6",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 502585
+      }
+    },
+    {
+      "candidate": "SDL3",
+      "test": "strict ALSA reopen",
+      "source": "hi192",
+      "returncode": 0,
+      "wall_ms": 103.6932380000053,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9554,
+          "open_ms": 0.355,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 4.2324,
+          "process_cpu_ms": 3.716,
+          "peak_rss_kib": 6776,
+          "first_callback_ms": 0.0358,
+          "last_payload_callback_ms": 0.1825,
+          "max_inter_callback_gap_ms_before_eof": 0.0106,
+          "max_callback_work_us": 2.645,
+          "callbacks": 2019,
+          "requested_client_frames": 516864,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 24967,
+          "source_frames": 24967,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 491897,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 4145152,
+        "capture_sha256": "e49cc0005090dbf5bba330d9bd2a19ae20fe178b8f5f46e1449685152c15f735",
+        "expected_sha256": "513572dcd0ca3ff6a2b2ed6bc06ebc221217c932ae5c6337c7f85062931e3dc0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 493177
+      }
+    },
+    {
+      "candidate": "SDL3",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 103.87575700019624,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9593,
+          "open_ms": 0.3534,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 12.4503,
+          "process_cpu_ms": 3.771,
+          "peak_rss_kib": 6732,
+          "first_callback_ms": 0.0251,
+          "last_payload_callback_ms": 0.0651,
+          "max_inter_callback_gap_ms_before_eof": 0.0089,
+          "max_callback_work_us": 2.786,
+          "callbacks": 2546,
+          "requested_client_frames": 651776,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 646036,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2607104,
+        "capture_sha256": "5e5dddb701cfaa14b0857708f6f1111dd5aacd97ee2e35adb5e82ecc63dec0b8",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 646036
+      }
+    },
+    {
+      "candidate": "SDL3",
+      "test": "forced converting ALSA PCM negative control",
+      "returncode": 0,
+      "wall_ms": 104.0081910000481,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "alsa",
+          "device": "ALSA default playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9759,
+          "open_ms": 0.4878,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 26.2858,
+          "process_cpu_ms": 21.83,
+          "peak_rss_kib": 6764,
+          "first_callback_ms": 0.0354,
+          "last_payload_callback_ms": 0.1389,
+          "max_inter_callback_gap_ms_before_eof": 0.0127,
+          "max_callback_work_us": 3.158,
+          "callbacks": 590,
+          "requested_client_frames": 151040,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 145300,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 4196688,
+        "capture_sha256": "fd2c1fe3e41b70a55a9acd6f866d725acb8fa6d15a704f3c08a2f6880c826a65",
+        "expected_sha256": "9d0d01f8d393712b80042b950788a9fe2862833bb3d8e05a116925875426664c",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": false,
+        "only_zero_outside_payload": false,
+        "exact_payload_once": false,
+        "leading_frames": null,
+        "trailing_frames": null
+      },
+      "classification": "library geometry alone did not establish downstream fidelity"
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict repeated native null",
+      "returncode": 0,
+      "wall_ms": 345.6746370000019,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "null",
+          "device": "NULL Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0054,
+          "open_ms": 0.0996,
+          "start_call_ms": 0.0446,
+          "elapsed_ms": 171.8451,
+          "process_cpu_ms": 1.215,
+          "peak_rss_kib": 4428,
+          "first_callback_ms": 0.0504,
+          "last_payload_callback_ms": 110.9639,
+          "max_inter_callback_gap_ms_before_eof": 10.1061,
+          "max_callback_work_us": 0.514,
+          "callbacks": 29,
+          "requested_client_frames": 7424,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2125,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        },
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "null",
+          "device": "NULL Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0024,
+          "open_ms": 0.0895,
+          "start_call_ms": 0.0497,
+          "elapsed_ms": 171.7852,
+          "process_cpu_ms": 1.151,
+          "peak_rss_kib": 4624,
+          "first_callback_ms": 0.0462,
+          "last_payload_callback_ms": 111.0317,
+          "max_inter_callback_gap_ms_before_eof": 10.139,
+          "max_callback_work_us": 0.41,
+          "callbacks": 29,
+          "requested_client_frames": 7424,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5299,
+          "source_frames": 5299,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2125,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ]
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 1.111473000037222,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 0.937428000042928,
+      "stderr": "probe refused: use numeric hw:CARD,DEVICE, without plugins or subdevice selection\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unsafe direct path refusal",
+      "returncode": 1,
+      "wall_ms": 0.9493049999491632,
+      "stderr": "probe refused: direct ALSA hw requires explicit owner opt-in and native geometry check\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "generic ALSA exclusive request refused",
+      "returncode": 1,
+      "wall_ms": 0.8981769999536482,
+      "stderr": "probe refused: ALSA exclusive request needs explicit direct hw PCM\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "absent device refusal",
+      "returncode": 1,
+      "wall_ms": 0.8960850000221399,
+      "stderr": "probe refused: requested playback device absent or ambiguous\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "unqualified strict multichannel refusal",
+      "returncode": 1,
+      "wall_ms": 1.2843889999203384,
+      "stderr": "probe refused: strict multichannel mapping not qualified; use explicit mapped experiment\n",
+      "cycles": []
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 7.7244919998520345,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 2,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.1312,
+          "open_ms": 1.8298,
+          "start_call_ms": 0.0104,
+          "elapsed_ms": 2.1598,
+          "process_cpu_ms": 5.033,
+          "peak_rss_kib": 5684,
+          "first_callback_ms": 0.0139,
+          "last_payload_callback_ms": 0.0551,
+          "max_inter_callback_gap_ms_before_eof": 0.0115,
+          "max_callback_work_us": 0.395,
+          "callbacks": 2028,
+          "requested_client_frames": 519168,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 513428,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2076672,
+        "capture_sha256": "2cb948b92a7478dbab5c214185f99bfcd1e0df15ace50df1ad7ac8a1333b1c50",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 513428
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "48k",
+      "returncode": 0,
+      "wall_ms": 7.588212999962707,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 2,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0956,
+          "open_ms": 1.8023,
+          "start_call_ms": 0.0332,
+          "elapsed_ms": 2.1731,
+          "process_cpu_ms": 4.98,
+          "peak_rss_kib": 5724,
+          "first_callback_ms": 0.0267,
+          "last_payload_callback_ms": 0.0647,
+          "max_inter_callback_gap_ms_before_eof": 0.0103,
+          "max_callback_work_us": 1.03,
+          "callbacks": 2066,
+          "requested_client_frames": 528896,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 6247,
+          "source_frames": 6247,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 522649,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2115584,
+        "capture_sha256": "b995229ba5c831aabe95eb71ad13cf8f74b690a6306f4b546245bd43bd11a9c4",
+        "expected_sha256": "bfc993cc57784921792ef2ff7abe89c5e4bc71e9339180eaefa1fb382ad292b1",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 522649
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "hi96",
+      "returncode": 0,
+      "wall_ms": 7.735463000017262,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 2,
+          "client": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.1206,
+          "open_ms": 1.88,
+          "start_call_ms": 0.0337,
+          "elapsed_ms": 2.1739,
+          "process_cpu_ms": 5.013,
+          "peak_rss_kib": 5832,
+          "first_callback_ms": 0.0244,
+          "last_payload_callback_ms": 0.1122,
+          "max_inter_callback_gap_ms_before_eof": 0.0109,
+          "max_callback_work_us": 11.491,
+          "callbacks": 1560,
+          "requested_client_frames": 399360,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 12487,
+          "source_frames": 12487,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 386873,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 3194880,
+        "capture_sha256": "bb77ca44c682e03b1fb8938a2ad7ee42aa29737d980f54fe90273c3ef3f0900c",
+        "expected_sha256": "329142c2bc5f6e8fe70602e3cef0bc89ffe8a9c6bfddbcc78738945895cc30d6",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 386873
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "hi192",
+      "returncode": 0,
+      "wall_ms": 7.730056000127661,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 2,
+          "client": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0958,
+          "open_ms": 1.8127,
+          "start_call_ms": 0.0326,
+          "elapsed_ms": 2.174,
+          "process_cpu_ms": 4.998,
+          "peak_rss_kib": 5868,
+          "first_callback_ms": 0.0263,
+          "last_payload_callback_ms": 0.1828,
+          "max_inter_callback_gap_ms_before_eof": 0.0105,
+          "max_callback_work_us": 12.437,
+          "callbacks": 1608,
+          "requested_client_frames": 411648,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 24967,
+          "source_frames": 24967,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 386681,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 3293184,
+        "capture_sha256": "08f8bcfddc39a54ed048fcc5c5d3dd1955f5c84a81737e4fa3e0418b0a3962b7",
+        "expected_sha256": "513572dcd0ca3ff6a2b2ed6bc06ebc221217c932ae5c6337c7f85062931e3dc0",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 386681
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "strict ALSA reopen",
+      "source": "cd",
+      "returncode": 0,
+      "wall_ms": 7.403547999956572,
+      "stderr": "",
+      "cycles": [
+        {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "alsa",
+          "device": "CompleteTone isolated file/null",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 2,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 3,
+          "initialization_ms": 0.0962,
+          "open_ms": 1.7936,
+          "start_call_ms": 0.0322,
+          "elapsed_ms": 2.1277,
+          "process_cpu_ms": 4.908,
+          "peak_rss_kib": 5708,
+          "first_callback_ms": 0.028,
+          "last_payload_callback_ms": 0.0749,
+          "max_inter_callback_gap_ms_before_eof": 0.019,
+          "max_callback_work_us": 0.673,
+          "callbacks": 2012,
+          "requested_client_frames": 515072,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 5740,
+          "source_frames": 5740,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 509332,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      ],
+      "capture": {
+        "capture_bytes": 2060288,
+        "capture_sha256": "5c1ca57ba89ed5fd8b9bcb63e6d2c4a7ea57845dfbc4a6e64909b24f7238b421",
+        "expected_sha256": "5fd6a96ad8ae0957c01d9ad8fe74cc7b20bff5d5c9f5321f3c110ca69566b9ee",
+        "frame_aligned_capture": true,
+        "exact_contiguous_pcm": true,
+        "only_zero_outside_payload": true,
+        "exact_payload_once": true,
+        "leading_frames": 0,
+        "trailing_frames": 509332
+      }
+    },
+    {
+      "candidate": "miniaudio",
+      "test": "forced converting ALSA PCM negative control",
+      "returncode": 1,
+      "wall_ms": 5.881588000193005,
+      "stderr": "probe refused: native geometry refused: requested s32/44100/2, negotiated s16/48000/2\n",
+      "cycles": [],
+      "classification": "explicit conversion/open refused; no native qualification"
+    }
+  ],
+  "failures": []
+}
