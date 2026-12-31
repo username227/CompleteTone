@@ -345,7 +345,8 @@ template<class Source> Result run(const std::string& driver, const std::string& 
     r.version = std::to_string(SDL_VERSIONNUM_MAJOR(v))+"."+std::to_string(SDL_VERSIONNUM_MINOR(v))+"."+std::to_string(SDL_VERSIONNUM_MICRO(v));
     const auto begin = Clock::now();
     select_sdl_driver(driver);
-    require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, std::to_string(requested.period).c_str()), "period hint");
+    if(requested.period==0) { SDL_ResetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES); if(SDL_GetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES)) throw std::runtime_error("automatic period overridden"); }
+    else require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, std::to_string(requested.period).c_str()), "period hint");
     init_sdl_audio(driver);
     struct Cleanup {
         SDL_AudioDeviceID device{};

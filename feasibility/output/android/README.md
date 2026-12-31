@@ -118,3 +118,7 @@ reviewed.
 ### r3 conventional AAudio comparison
 
 Conventional shared AAudio is selected by default. SDL uses its Android low-latency hint set to false; miniaudio uses its conservative performance profile (AAudio NONE). Uncheck conventional to repeat the original low-latency tests. Exclusive is unavailable in conventional mode. The report records the requested performance mode, not the actual platform route. Verify AudioFlinger mixer/effect chains during playback. Optional bounded background playback removes the Activity's explicit pause cancellation; SDL/Android lifecycle behavior still needs device verification. Destruction and manual cancellation remain enabled. Strict geometry checks are unchanged. Non-root effect compatibility remains unqualified.
+
+### r4 buffering diagnosis
+
+Automatic (period 0) removes the SDL sample-frames hint; explicit 128–8192 options remain. miniaudio receives zero for automatic. The APK build applies a diagnostic-only patch to pinned SDL: CT_AAUDIO logcat open geometry, close xrun count, missing frames, maximum native callback gap and first 256 underrun timestamps (SDL ticks; correlate with close_ticks_ns). Counters include startup/tail; no callback logging or allocation is added. Recovery resets are not separately instrumented; use uninterrupted sessions for comparison. No change to PCM or strict geometry. JSONL still reports application-level counters, not native underruns. Capture unfiltered logcat and export JSONL. This patch is not a production dependency decision.

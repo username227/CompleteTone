@@ -64,7 +64,7 @@ extern "C" JNIEXPORT jstring JNICALL CT_JNI(nativeRun)(JNIEnv* env,jclass,jstrin
     try {
         const auto fmt=utf(env,format);
         if((fmt!="s16" && fmt!="s32" && fmt!="f32") || rate<8000 || rate>192000 ||
-           channels<1 || channels>2 || period<32 || period>8192)
+           channels<1 || channels>2 || (period!=0 && period<32) || period>8192)
             throw std::runtime_error("unsupported Android qualification geometry");
         Spec spec{fmt,static_cast<unsigned>(rate),static_cast<unsigned>(channels),static_cast<unsigned>(period)};
         Input input;

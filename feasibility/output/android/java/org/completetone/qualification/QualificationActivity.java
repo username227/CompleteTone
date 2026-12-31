@@ -91,7 +91,7 @@ public final class QualificationActivity extends SDLActivity {
                 f.optInt("channels")+" ch · "+f.optInt("seconds")+" s";
         }
         fixture=spinner(layout,"Fixture",names);fixture.setSelection(1);
-        period=spinner(layout,"Period hint (frames)",new String[]{"128","256","512","1024"});period.setSelection(1);
+        period=spinner(layout,"Period hint (frames)",new String[]{"Automatic","128","256","512","1024","2048","4096","8192"});period.setSelection(0);
         strict=check(layout,"Require matching library format/rate/channels",true);
         exclusive=check(layout,"Request exclusive mode (miniaudio only; grant unverified)",false);
         conventional=check(layout,"Conventional shared AAudio (no low-latency request)",true);
@@ -146,7 +146,7 @@ public final class QualificationActivity extends SDLActivity {
         if(!consent.isChecked()) {state.setText("Confirm low-volume playback first.");return;}
         boolean ma=candidate.getSelectedItemPosition()==1;
         Trial t=new Trial(cases.optJSONObject(fixture.getSelectedItemPosition()),ma,strict.isChecked(),
-            ma&&exclusive.isChecked()&&!conventional.isChecked(),Integer.parseInt(period.getSelectedItem().toString()),route.getText().toString(),conventional.isChecked());
+            ma&&exclusive.isChecked()&&!conventional.isChecked(),(period.getSelectedItemPosition()==0?0:Integer.parseInt(period.getSelectedItem().toString())),route.getText().toString(),conventional.isChecked());
         if(ma)nativeArmMA();else nativeArmSDL();
         synchronized(eventLock){events=new JSONArray();busy=true;}
         state.setText("Running "+t.fixture.optString("name")+" — "+(ma?"miniaudio":"SDL3"));
