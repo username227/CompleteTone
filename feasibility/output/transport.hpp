@@ -21,6 +21,7 @@
 #endif
 #ifdef CT_SDL
 #include <SDL3/SDL.h>
+#include "sdl_driver_identity.hpp"
 #else
 #include <miniaudio.h>
 #endif
@@ -107,7 +108,7 @@ struct Spec {
     unsigned rate{}, channels{}, period{};
 };
 struct Result {
-    std::string candidate, version, backend, device, input_adaptation="none", direct_alsa_pcm;
+    std::string candidate, version, backend, native_backend_name, device, input_adaptation="none", direct_alsa_pcm;
     Spec client, negotiated;
     std::vector<int> client_channel_map, device_channel_map;
     unsigned device_count{}, internal_periods{}, removed_events{}, format_changed_events{};
@@ -189,7 +190,8 @@ inline void emit_map(const std::vector<int>& map) {
 template<class Source> void emit(const Result& r, const Source& s) {
     std::cout << std::fixed << std::setprecision(4)
         << "{\"candidate\":" << quote(r.candidate) << ",\"version\":" << quote(r.version)
-        << ",\"backend\":" << quote(r.backend) << ",\"device\":" << quote(r.device)
+        << ",\"backend\":" << quote(r.backend) << ",\"native_backend_name\":" << quote(r.native_backend_name)
+        << ",\"device\":" << quote(r.device)
         << ",\"direct_alsa_pcm\":" << quote(r.direct_alsa_pcm)
         << ",\"exclusive_requested\":" << (r.exclusive_requested ? "true":"false")
         << ",\"native_geometry_at_close\":" << (r.native_geometry_at_close ? "true":"false")
@@ -280,12 +282,43 @@ template<class Source> void SDLCALL supply_sdl(void* user, SDL_AudioStream* stre
 inline void require_sdl(bool ok, const char* what) {
     if (!ok) throw std::runtime_error(std::string(what)+": "+SDL_GetError());
 }
+inline std::string sdl_driver_details(const std::string& request) {
+    const char* current=SDL_GetCurrentAudioDriver();
+    const char* hint=SDL_GetHint(SDL_HINT_AUDIO_DRIVER);
+    std::string compiled;
+    for(int i=0;i<SDL_GetNumAudioDrivers();++i) {
+        const char* name=SDL_GetAudioDriver(i);
+        if(i) compiled+=",";
+        compiled+=name?name:"<unknown>";
+    }
+    return "requested="+request+", expected="+std::string(sdl_driver_name(request))+
+        ", selected="+(current?current:"<none>")+", hint="+(hint?hint:"<none>")+
+        ", compiled=["+compiled+"]";
+}
+inline void select_sdl_driver(const std::string& request) {
+    const std::string name(sdl_driver_name(request));
+    if(!SDL_SetHint(SDL_HINT_AUDIO_DRIVER,name.c_str())) {
+        const std::string error=SDL_GetError();
+        throw std::runtime_error("select SDL driver: "+error+"; "+sdl_driver_details(request));
+    }
+}
+inline void init_sdl_audio(const std::string& request) {
+    if(!SDL_Init(SDL_INIT_AUDIO)) {
+        const std::string error=SDL_GetError();
+        throw std::runtime_error("initialize SDL audio: "+error+"; "+sdl_driver_details(request));
+    }
+}
+inline std::string verified_sdl_driver(const std::string& request) {
+    const char* current=SDL_GetCurrentAudioDriver();
+    if(!current || !sdl_driver_matches(request,current))
+        throw std::runtime_error("unexpected SDL driver: "+sdl_driver_details(request));
+    return current;
+}
 inline void list_devices(const std::string& driver) {
-    const std::string actual=driver=="null"?"dummy":driver;
-    require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DRIVER,actual.c_str()),"select SDL driver");
-    require_sdl(SDL_Init(SDL_INIT_AUDIO),"initialize SDL audio");
+    select_sdl_driver(driver);
+    init_sdl_audio(driver);
     struct Quit {~Quit(){SDL_Quit();}} quit;
-    if(!SDL_GetCurrentAudioDriver() || actual!=SDL_GetCurrentAudioDriver()) throw std::runtime_error("unexpected SDL driver");
+    (void)verified_sdl_driver(driver);
     int count=0;
     auto* devices=SDL_GetAudioPlaybackDevices(&count);
     if(!devices) throw std::runtime_error("SDL enumeration failed");
@@ -309,17 +342,16 @@ template<class Source> Result run(const std::string& driver, const std::string& 
     const int v = SDL_GetVersion();
     r.version = std::to_string(SDL_VERSIONNUM_MAJOR(v))+"."+std::to_string(SDL_VERSIONNUM_MINOR(v))+"."+std::to_string(SDL_VERSIONNUM_MICRO(v));
     const auto begin = Clock::now();
-    const char* actual_driver = driver == "null" ? "dummy" : driver.c_str();
-    require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DRIVER, actual_driver), "select SDL driver");
+    select_sdl_driver(driver);
     require_sdl(SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, std::to_string(requested.period).c_str()), "period hint");
-    require_sdl(SDL_Init(SDL_INIT_AUDIO), "initialize SDL audio");
+    init_sdl_audio(driver);
     struct Cleanup {
         SDL_AudioDeviceID device{};
         SDL_AudioStream* stream{};
         ~Cleanup() { if(stream) SDL_DestroyAudioStream(stream); if(device) SDL_CloseAudioDevice(device); SDL_Quit(); }
     } cleanup;
-    r.backend = SDL_GetCurrentAudioDriver() ? SDL_GetCurrentAudioDriver() : "";
-    if (r.backend != actual_driver) throw std::runtime_error("unexpected SDL driver");
+    r.native_backend_name = verified_sdl_driver(driver);
+    r.backend = sdl_report_backend(r.native_backend_name);
     r.init_ms=ms(begin,Clock::now());
     int count=0;
     auto* devices=SDL_GetAudioPlaybackDevices(&count);
@@ -455,6 +487,7 @@ template<class Source> Result run(const std::string& driver,const std::string& n
     struct ContextCleanup {ma_context* ctx;~ContextCleanup(){ma_context_uninit(ctx);}} ctx_cleanup{&ctx};
     if(ctx.backend!=backend) throw std::runtime_error("unexpected miniaudio backend");
     r.backend=driver;
+    r.native_backend_name=driver;
     r.init_ms=ms(begin,Clock::now());
     ma_device_info* infos=nullptr;
     ma_uint32 count=0;

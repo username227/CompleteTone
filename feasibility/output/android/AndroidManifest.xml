@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.completetone.qualification"
-    android:versionCode="1" android:versionName="0.11.9">
+    android:versionCode="2" android:versionName="0.11.9-r2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <application android:label="CompleteTone Qualification" android:debuggable="true"
         android:allowBackup="false" android:extractNativeLibs="true"

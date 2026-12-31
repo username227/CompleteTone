@@ -215,7 +215,8 @@ public final class QualificationActivity extends SDLActivity {
         JSONObject row=new JSONObject();
         long startTime=SystemClock.elapsedRealtime();
         try {
-            row.put("schema",1).put("candidate",t.ma?"miniaudio":"SDL3").put("backend_requested","aaudio")
+            row.put("schema",1).put("app_version",getPackageManager().getPackageInfo(getPackageName(),0).versionName)
+                .put("candidate",t.ma?"miniaudio":"SDL3").put("backend_requested","aaudio")
                 .put("sdk",Build.VERSION.SDK_INT).put("model",Build.MODEL).put("android",Build.VERSION.RELEASE)
                 .put("route_note",t.route).put("fixture",t.fixture).put("period_hint",t.period)
                 .put("strict_requested",t.strict).put("exclusive_requested",t.exclusive)

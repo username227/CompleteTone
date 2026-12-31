@@ -22,7 +22,7 @@ bash feasibility/output/android/build-apk.sh build/android-qualification
 
 The existing experimental GCC CI lane builds, signs, checks APK inventory,
 alignment and signature, runs fixture assertions and uploads the
-`android-qualification-arm64` artifact. Native code targets API 26+ on arm64.
+`android-qualification-arm64` artifact. Native code targets API 26+ on arm64 (SDL AAudio itself requires API 27+).
 Dependency archives are the same hash-pinned inputs as the desktop probes.
 A fresh local/CI test keystore is generated if missing; the APK is debuggable
 for report retrieval. Build procedure/dependencies are reproducible, not a
@@ -30,6 +30,21 @@ claim of byte-identical APKs across toolchains or fresh signing keys.
 Never distribute the test key as a production key. Reinstalling an APK signed
 by a different key requires uninstalling the earlier test app; export its
 report before doing so.
+
+### Revision 2 (driver identity correction)
+
+The first owner run on Android 17 refused SDL before opening playback.
+SDL 3.4.0 advertises its AAudio driver as `AAudio`, whereas the qualification
+interface uses `aaudio`. Its selector matches without regard to case; our
+original post-init identity check incorrectly required the lowercase string.
+Revision 2 requests and validates the exact pinned bootstrap identity, reports
+both the normalized backend and raw `native_backend_name`, and reports
+requested, expected, selected, hint and compiled drivers on initialization or
+identity failures. The APK build also checks that AAudio is in SDL's build
+graph. No alternate driver is accepted and no PCM geometry check is relaxed.
+Package v2 logs its version in new report rows. A new CI test key is expected
+to require uninstall of the previous build; preserve the previous report
+before removing it.
 
 ## Owner procedure
 

@@ -17,6 +17,8 @@ cmake -S "$root/.." -B "$out/native" -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_TESTING=OFF -DCT_OUTPUT_ANDROID_APP=ON \
   -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static
+# Fail before packaging if the pinned SDL Android build omitted AAudio.
+grep -Fq '/src/audio/aaudio/SDL_aaudio.c' "$out/native/build.ninja"
 cmake --build "$out/native" --target ct_android_sdl ct_android_miniaudio --parallel "${CT_ANDROID_JOBS:-4}"
 # SDL Java files must come from the exact same hash-verified archive as SDL3.so.
 sdl="$out/native/_deps/ct_sdl-src/android-project/app/src/main/java"

@@ -80,6 +80,19 @@ def quick(candidates, use_alsa, output):
                 check(positive["returncode"] == 0 and
                       all(native_geometry(r, case) for r in positive["cycles"]),
                       "native null negotiation failed")
+                if name == "SDL3":
+                    # Explicit nonexistent driver must not silently fall back;
+                    # preserve the actual/expected/compiled identity on refusal.
+                    check(all(r["native_backend_name"] == "dummy" for r in positive["cycles"]),
+                          "SDL raw backend identity missing")
+                    invalid_driver = "ct-nonexistent-audio-driver"
+                    invalid = run(probe, invalid_driver, case, pair, env=strict)
+                    report["cases"].append({"candidate": name, "test": "unknown driver refusal with diagnostic", **invalid})
+                    check(refusal(invalid, "requested=" + invalid_driver) and
+                          "expected=" + invalid_driver in invalid["stderr"] and
+                          "selected=<none>" in invalid["stderr"] and
+                          "compiled=[" in invalid["stderr"] and "dummy" in invalid["stderr"],
+                          "SDL unknown backend not refused with identifying diagnostic")
                 # Raw hardware name cannot fall through to default; these
                 # negative controls must not attempt to open any physical PCM.
                 for device, env, diagnostic in [
