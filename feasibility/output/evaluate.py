@@ -139,9 +139,10 @@ def alsa_environment(root, filename):
     # A private config; neither candidate can reach a physical sound card.
     # 'file' captures what ALSA receives and 'null' discards it. There is no
     # real-time clock/DAC; this is a software PCM transport test only.
+    # Do not import the system ALSA config: distribution hooks can replace
+    # pcm.!default (e.g. with PipeWire), bypassing the independent capture.
     config = root / "alsa.conf"
     config.write_text(f"""
-</usr/share/alsa/alsa.conf>
 pcm.!default {{
   type file
   slave.pcm {{ type null }}

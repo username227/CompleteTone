@@ -23,6 +23,10 @@ Reports are in `build/output/evidence.json`. With ALSA tests disabled
 the harness only uses SDL dummy and miniaudio null (not a physical output).
 Do not use dummy/null timing as proof of real-time fidelity. ALSA tests
 use a fresh temporary private file/null PCM, not the user's usual device.
+Both virtual ALSA configurations are self-contained: never include the
+system ALSA configuration, whose distribution hooks can override the
+private default PCM (observed with Arch Linux's PipeWire default). This
+also applies to the deliberate plug-conversion negative control.
 The file/null PCM is not clocked like real hardware. Verify all payload
 samples and channels, not just callback submissions. Zero padding outside
 the finite source is recorded; intentional silence **inside** the source

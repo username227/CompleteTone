@@ -136,8 +136,9 @@ def quick(candidates, use_alsa, output):
                     capture = root / "forced-conversion.raw"
                     capture.unlink(missing_ok=True)
                     config = root/"forced-conversion.conf"
+                    # Self-contained like alsa_environment(): system ALSA
+                    # defaults must not override this negative control.
                     config.write_text(f"""
-</usr/share/alsa/alsa.conf>
 pcm.!default {{
   type plug
   slave {{
