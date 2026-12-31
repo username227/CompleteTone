@@ -1,0 +1,101 @@
+# Android AAudio qualification APK (0.11.9)
+
+Owner-run test application, not the production player. It uses the same pinned
+SDL3 3.4.0 and miniaudio 0.11.23 transport, deterministic synthetic PCM generator,
+callback statistics and strict library geometry validation as the desktop probes.
+Both select AAudio explicitly; there is no automatic backend fallback. SDL's
+pinned Java Activity/JNI bootstrap runs the test on its dedicated thread; native
+Android controls select one test at a time. No network, storage, media-library,
+microphone, or Bluetooth connection permissions are requested. The app does not
+change device routing, mixer settings or system volume.
+
+## Build
+
+Requires Linux, JDK (javac, jar, keytool), CMake, Ninja, Python 3, Android SDK
+platform 35, build-tools 35.0.0, and NDK 28.2.13676358. Install the SDK components
+with sdkmanager if not present; use the standard Android SDK license procedure.
+Set ANDROID_HOME, then from the repository root:
+
+```sh
+bash feasibility/output/android/build-apk.sh build/android-qualification
+```
+
+The existing experimental GCC CI lane builds, signs, checks APK inventory,
+alignment and signature, runs fixture assertions and uploads the
+`android-qualification-arm64` artifact. Native code targets API 26+ on arm64.
+Dependency archives are the same hash-pinned inputs as the desktop probes.
+A fresh local/CI test keystore is generated if missing; the APK is debuggable
+for report retrieval. Build procedure/dependencies are reproducible, not a
+claim of byte-identical APKs across toolchains or fresh signing keys.
+Never distribute the test key as a production key. Reinstalling an APK signed
+by a different key requires uninstalling the earlier test app; export its
+report before doing so.
+
+## Owner procedure
+
+Download the signed APK artifact, verify SHA256SUMS, install with
+`adb install CompleteTone-qualification-arm64.apk`, and open **CompleteTone
+Qualification**. Nothing plays until the owner confirms low-volume physical
+output and presses Run. Stop playback with Cancel; leaving the Activity pauses
+and cancels the trial. Avoid backgrounding during tests; for route transitions,
+disconnect/reconnect the peripheral while the app remains in the foreground.
+
+1. Set the Android output route to the built-in speaker, turn DSP off, stop
+   unrelated playback. Note the route/DSP condition in the app. Select 48k,
+   256 frames and strict matching. Run SDL3 then miniaudio. If strict mode
+   refuses a format, retain the refusal and separately repeat with strict
+   matching disabled (diagnostic only).
+2. Repeat CD, 96k-24, 96k-full32, 192k-full32, float48 and mono48. Each uses
+   identical SHA-256-checked low-amplitude fixtures for both candidates.
+   Full-32 vs effective-24 precision is deliberately differentiated.
+3. Repeat miniaudio 48k with exclusive requested. SDL3 has no generic
+   exclusive request; the control is unavailable for SDL. An accepted
+   request does not establish granted exclusive ownership. Repeat shared
+   mode afterward. Never silently count a refusal as a successful playback.
+4. Repeat baseline and precision cases with wired/USB and Bluetooth routes
+   as available, then with ViPER4Android enabled. Bluetooth codec/DSP/OS
+   mixing may intentionally change samples. Record audible playback,
+   interruptions, and the active codec independently.
+5. The 20-second route48 test allows an external disconnect/reconnect.
+   Run each candidate under identical conditions, preserve route events and
+   refusal/timeouts, and reopen after return to verify fresh-session recovery.
+   The 60-second sustained48 test measures callback behavior over a longer
+   workload. Repeat each measurement; use comparable period hints and
+   conditions, not single-run rankings.
+
+The report is append-only JSONL in internal app storage. Share saved report
+as text from the app, or export directly (no root needed for this debug APK):
+
+```sh
+adb shell run-as org.completetone.qualification cat files/qualification.jsonl > android-qualification.jsonl
+```
+
+For a long trial, independently capture available platform diagnostics
+while the app is playing:
+
+```sh
+adb shell dumpsys media.aaudio > aaudio-during.txt
+adb shell dumpsys media.audio_flinger > audio-flinger-during.txt
+adb shell dumpsys audio > audio-routing-during.txt
+```
+
+These commands may expose unrelated streams, so review before sharing.
+Platform dumps vary by OS/vendor; missing fields are unknown, not a pass.
+Record hearing/not hearing playback separately. Device inventory snapshots
+and Android device-added/removed events are not evidence of the specific
+stream's actual routed device. The report's exclusive-granted and actual
+AAudio xrun fields are deliberately null; only library callback timing,
+requested exclusive mode, and observed native-boundary geometry are
+available through the unmodified libraries' common probe interface.
+Platform dumps or a separately qualified native instrumentation path are
+needed to establish actual AAudio sharing/performance/device/xruns.
+The report cannot prove delivered PCM, physical rate, bit-perfect DAC output,
+or uninterrupted delivery. Process CPU/PSS include Java and Android app
+work; peak RSS is a process-lifetime high-water mark across trials, not
+per-backend memory. For a fair independent peak comparison, restart the
+app between candidate trials and retain reports. Do not treat EOF padding
+or callback gaps as measured device xruns.
+
+CI package checks are not on-device runtime qualification. Checkpoint 0.11.9
+remains open until owner results and explicit remaining platform gates are
+reviewed.

@@ -56,6 +56,26 @@ jobs:
             cmake --build build/output-android --parallel 4
             file build/output-android/ct_output_{sdl,miniaudio} | tee -a build/output/android-build.txt
           fi
+      - name: Build and verify Android qualification APK (arm64/API26+)
+        if: matrix.patches == 'ON'
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then manager="$(command -v sdkmanager)"; fi
+          if [ ! -f "$sdk/platforms/android-35/android.jar" ] || [ ! -x "$sdk/build-tools/35.0.0/apksigner" ] || [ ! -f "$sdk/ndk/28.2.13676358/source.properties" ]; then
+            "$manager" --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+          fi
+          bash feasibility/output/android/build-apk.sh build/android-qualification
+      - uses: actions/upload-artifact@v4
+        if: matrix.patches == 'ON' && success()
+        with:
+          name: android-qualification-arm64
+          path: |
+            build/android-qualification/CompleteTone-qualification-arm64.apk
+            build/android-qualification/SHA256SUMS
+            build/android-qualification/apk-info.txt
+          if-no-files-found: error
       - name: Build reference TagLib 2.0.2
         run: |
           curl --fail --location --retry 3 https://taglib.org/releases/taglib-2.0.2.tar.gz -o "$RUNNER_TEMP/taglib.tar.gz"
