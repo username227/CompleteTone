@@ -25,8 +25,8 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 /** Owner-run AAudio feasibility tool, not a music player. */
 public final class QualificationActivity extends SDLActivity {
-    private static native String nativeRunSDL(String f,int r,int c,int p,byte[] a,byte[] b,boolean strict,boolean exclusive);
-    private static native String nativeRunMA(String f,int r,int c,int p,byte[] a,byte[] b,boolean strict,boolean exclusive);
+    private static native String nativeRunSDL(String f,int r,int c,int p,byte[] a,byte[] b,boolean strict,boolean exclusive,boolean conventional);
+    private static native String nativeRunMA(String f,int r,int c,int p,byte[] a,byte[] b,boolean strict,boolean exclusive,boolean conventional);
     private static native void nativeArmSDL();
     private static native void nativeArmMA();
     private static native void nativeCancelSDL();
@@ -38,7 +38,7 @@ public final class QualificationActivity extends SDLActivity {
     private volatile boolean busy, closing, ready;
     private JSONArray cases;
     private Spinner candidate, fixture, period;
-    private CheckBox strict, exclusive, consent;
+    private CheckBox strict, exclusive, consent, conventional, background;
     private EditText route;
     private Button start, stop, share;
     private TextView result, state;
@@ -49,11 +49,11 @@ public final class QualificationActivity extends SDLActivity {
     };
     private static final class Trial {
         final JSONObject fixture;
-        final boolean ma, strict, exclusive;
+        final boolean ma, strict, exclusive, conventional;
         final int period;
         final String route;
-        Trial(JSONObject f,boolean m,boolean s,boolean e,int p,String r) {
-            fixture=f;ma=m;strict=s;exclusive=e;period=p;route=r;
+        Trial(JSONObject f,boolean m,boolean s,boolean e,int p,String r,boolean conventional) {
+            fixture=f;ma=m;strict=s;exclusive=e;period=p;route=r;this.conventional=conventional;
         }
     }
     @Override protected String[] getLibraries() {
@@ -94,9 +94,12 @@ public final class QualificationActivity extends SDLActivity {
         period=spinner(layout,"Period hint (frames)",new String[]{"128","256","512","1024"});period.setSelection(1);
         strict=check(layout,"Require matching library format/rate/channels",true);
         exclusive=check(layout,"Request exclusive mode (miniaudio only; grant unverified)",false);
+        conventional=check(layout,"Conventional shared AAudio (no low-latency request)",true);
+        background=check(layout,"Allow this bounded test to continue when switching apps",false);
+        conventional.setOnCheckedChangeListener((v,checked)->{if(checked)exclusive.setChecked(false);controls();});
         candidate.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> p,View v,int pos,long id) {
-                exclusive.setEnabled(pos==1&&!busy);if(pos==0)exclusive.setChecked(false);
+                exclusive.setEnabled(pos==1&&!busy&&!conventional.isChecked());if(pos==0)exclusive.setChecked(false);
             }
             public void onNothingSelected(AdapterView<?> p){}
         });
@@ -134,7 +137,8 @@ public final class QualificationActivity extends SDLActivity {
         if(start==null)return;
         start.setEnabled(ready&&!busy&&!closing);stop.setEnabled(busy);
         candidate.setEnabled(!busy);fixture.setEnabled(!busy);period.setEnabled(!busy);
-        strict.setEnabled(!busy);exclusive.setEnabled(!busy&&candidate.getSelectedItemPosition()==1);
+        strict.setEnabled(!busy);exclusive.setEnabled(!busy&&candidate.getSelectedItemPosition()==1&&!conventional.isChecked());
+        conventional.setEnabled(!busy);background.setEnabled(!busy);
         route.setEnabled(!busy);consent.setEnabled(!busy);share.setEnabled(!busy);
     }
     private void begin() {
@@ -142,7 +146,7 @@ public final class QualificationActivity extends SDLActivity {
         if(!consent.isChecked()) {state.setText("Confirm low-volume playback first.");return;}
         boolean ma=candidate.getSelectedItemPosition()==1;
         Trial t=new Trial(cases.optJSONObject(fixture.getSelectedItemPosition()),ma,strict.isChecked(),
-            ma&&exclusive.isChecked(),Integer.parseInt(period.getSelectedItem().toString()),route.getText().toString());
+            ma&&exclusive.isChecked()&&!conventional.isChecked(),Integer.parseInt(period.getSelectedItem().toString()),route.getText().toString(),conventional.isChecked());
         if(ma)nativeArmMA();else nativeArmSDL();
         synchronized(eventLock){events=new JSONArray();busy=true;}
         state.setText("Running "+t.fixture.optString("name")+" — "+(ma?"miniaudio":"SDL3"));
@@ -153,12 +157,12 @@ public final class QualificationActivity extends SDLActivity {
         nativeCancelSDL();nativeCancelMA();
         if(state!=null)state.setText("Cancelling…");
     }
-    @Override protected void onPause(){cancel();super.onPause();}
+    @Override protected void onPause(){if(background==null||!background.isChecked())cancel();super.onPause();}
     @Override public void onBackPressed(){if(busy)cancel();else super.onBackPressed();}
     @Override protected void onDestroy(){
         closing=true;cancel();
         if(audio!=null)audio.unregisterAudioDeviceCallback(deviceCallback);
-        queue.offer(new Trial(null,false,false,false,0,""));
+        queue.offer(new Trial(null,false,false,false,0,"",false));
         super.onDestroy();
     }
     // SDLActivity initializes the Java/JNI runtime and invokes main on SDLThread.
@@ -219,7 +223,7 @@ public final class QualificationActivity extends SDLActivity {
                 .put("candidate",t.ma?"miniaudio":"SDL3").put("backend_requested","aaudio")
                 .put("sdk",Build.VERSION.SDK_INT).put("model",Build.MODEL).put("android",Build.VERSION.RELEASE)
                 .put("route_note",t.route).put("fixture",t.fixture).put("period_hint",t.period)
-                .put("strict_requested",t.strict).put("exclusive_requested",t.exclusive)
+                .put("performance_requested",t.conventional?"none":"low_latency").put("strict_requested",t.strict).put("exclusive_requested",t.exclusive)
                 .put("exclusive_granted",JSONObject.NULL).put("actual_aaudio_xruns",JSONObject.NULL)
                 .put("physical_pcm_verified",false).put("outputs_before",devices(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)))
                 .put("music_volume",audio.getStreamVolume(AudioManager.STREAM_MUSIC))
@@ -230,8 +234,8 @@ public final class QualificationActivity extends SDLActivity {
             StringBuilder hash=new StringBuilder();for(byte x:md.digest())hash.append(String.format(java.util.Locale.ROOT,"%02x",x&255));
             if(!hash.toString().equals(t.fixture.getString("sha256")))throw new IOException("fixture SHA-256 mismatch");
             String f=t.fixture.getString("format");int r=t.fixture.getInt("rate"),c=t.fixture.getInt("channels");
-            String raw=t.ma?nativeRunMA(f,r,c,t.period,a,b,t.strict,t.exclusive):
-                nativeRunSDL(f,r,c,t.period,a,b,t.strict,t.exclusive);
+            String raw=t.ma?nativeRunMA(f,r,c,t.period,a,b,t.strict,t.exclusive,t.conventional):
+                nativeRunSDL(f,r,c,t.period,a,b,t.strict,t.exclusive,t.conventional);
             row.put("native",new JSONObject(raw));
         }catch(Exception e){try{row.put("app_error",e.toString());}catch(JSONException ignored){}}
         finally{

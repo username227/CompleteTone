@@ -29,11 +29,12 @@ struct Capture {
     ~Capture(){std::cout.rdbuf(old);}
 };
 struct Flags {
-    Flags(bool strict,bool exclusive) {
+    Flags(bool strict,bool exclusive,bool conventional) {
+        if(conventional) setenv("CT_OUTPUT_CONVENTIONAL","1",1); else unsetenv("CT_OUTPUT_CONVENTIONAL");
         setenv("CT_OUTPUT_REQUIRE_NATIVE",strict?"1":"0",1);
         setenv("CT_OUTPUT_EXCLUSIVE_REQUEST",exclusive?"1":"0",1);
     }
-    ~Flags(){unsetenv("CT_OUTPUT_REQUIRE_NATIVE");unsetenv("CT_OUTPUT_EXCLUSIVE_REQUEST");}
+    ~Flags(){unsetenv("CT_OUTPUT_CONVENTIONAL");unsetenv("CT_OUTPUT_REQUIRE_NATIVE");unsetenv("CT_OUTPUT_EXCLUSIVE_REQUEST");}
 };
 Bytes bytes(JNIEnv* env,jbyteArray array) {
     if(!array) throw std::runtime_error("missing fixture");
@@ -58,7 +59,7 @@ extern "C" JNIEXPORT void JNICALL CT_JNI(nativeCancel)(JNIEnv*,jclass) {
     std::lock_guard lock(control);cancelled=true;if(active)active->failed.store(true);
 }
 extern "C" JNIEXPORT jstring JNICALL CT_JNI(nativeRun)(JNIEnv* env,jclass,jstring format,
-        jint rate,jint channels,jint period,jbyteArray first,jbyteArray second,jboolean strict,jboolean exclusive) {
+        jint rate,jint channels,jint period,jbyteArray first,jbyteArray second,jboolean strict,jboolean exclusive,jboolean conventional) {
     std::string result;
     try {
         const auto fmt=utf(env,format);
@@ -72,7 +73,8 @@ extern "C" JNIEXPORT jstring JNICALL CT_JNI(nativeRun)(JNIEnv* env,jclass,jstrin
         if(input.first.size()%input.frame_bytes || input.second.size()%input.frame_bytes)
             throw std::runtime_error("unaligned fixture");
         Active active_input(input);
-        Flags flags(strict,exclusive);
+        if(conventional && exclusive) throw std::runtime_error("conventional mode requires shared access");
+        Flags flags(strict,exclusive,conventional);
         const auto cpu=std::clock();
         auto r=run("aaudio","default",spec,input);
         r.cpu_ms=1000.0*(std::clock()-cpu)/CLOCKS_PER_SEC;

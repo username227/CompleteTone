@@ -114,3 +114,7 @@ or callback gaps as measured device xruns.
 CI package checks are not on-device runtime qualification. Checkpoint 0.11.9
 remains open until owner results and explicit remaining platform gates are
 reviewed.
+
+### r3 conventional AAudio comparison
+
+Conventional shared AAudio is selected by default. SDL uses its Android low-latency hint set to false; miniaudio uses its conservative performance profile (AAudio NONE). Uncheck conventional to repeat the original low-latency tests. Exclusive is unavailable in conventional mode. The report records the requested performance mode, not the actual platform route. Verify AudioFlinger mixer/effect chains during playback. Optional bounded background playback removes the Activity's explicit pause cancellation; SDL/Android lifecycle behavior still needs device verification. Destruction and manual cancellation remain enabled. Strict geometry checks are unchanged. Non-root effect compatibility remains unqualified.

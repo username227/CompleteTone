@@ -297,6 +297,8 @@ inline std::string sdl_driver_details(const std::string& request) {
 }
 inline void select_sdl_driver(const std::string& request) {
     const std::string name(sdl_driver_name(request));
+    if(request=="aaudio") require_sdl(SDL_SetHint(SDL_HINT_ANDROID_LOW_LATENCY_AUDIO,
+        std::getenv("CT_OUTPUT_CONVENTIONAL")?"0":"1"),"AAudio performance hint");
     if(!SDL_SetHint(SDL_HINT_AUDIO_DRIVER,name.c_str())) {
         const std::string error=SDL_GetError();
         throw std::runtime_error("select SDL driver: "+error+"; "+sdl_driver_details(request));
@@ -500,6 +502,8 @@ template<class Source> Result run(const std::string& driver,const std::string& n
     }
     if(!direct && name!="default" && matches!=1) throw std::runtime_error("requested playback device absent or ambiguous");
     auto config=ma_device_config_init(ma_device_type_playback);
+    if(driver=="aaudio" && std::getenv("CT_OUTPUT_CONVENTIONAL"))
+        config.performanceProfile=ma_performance_profile_conservative;
     if(direct) std::memcpy(id.alsa,name.c_str(),name.size()+1);
     config.playback.pDeviceID=name=="default"?nullptr:&id;
     if(r.exclusive_requested) config.playback.shareMode=ma_share_mode_exclusive;
