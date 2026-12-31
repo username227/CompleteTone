@@ -1,0 +1,1854 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "scope": "owner reference device, library and platform observations; not physical PCM capture",
+  "device": {
+    "model": "moto g84 5G",
+    "android": "17",
+    "sdk": 37,
+    "route": "built-in speaker",
+    "sdl": "3.4.0",
+    "miniaudio": "0.11.23"
+  },
+  "source_sha256": {
+    "android-qualification-v2(2).jsonl": "75118e574f994c5d0f87dfd3c4aa69dc06d86198585b2429ba5303984e5fe122",
+    "android-qualification-r3(1).jsonl": "d57ea5a11d3301935b1f3bd699054a5f22875261b53443d9e1ce2b336ea1c927",
+    "sdl3-stutter(1).txt": "b8868090f4184a57301ba09c4f423c51a82eb990a2d56ead3b3a6ba4d19ac04a",
+    "viper-active.txt": "1374cefd811f1458f39ea7220dae65bca9bc28b2a456a367ffd79ebed52fbbd5",
+    "viper-active(1).txt": "0b7b81d059ff3b84c60f539afd754b180c31a02d87977442b5d2056298813ed7",
+    "viper-active-miniaudio-conventional.txt": "4cdef14fbf7632a0a66f783396329da9ec2a8d355cc9ecd6f4dac94366816dfe",
+    "viper-active-sdl3-conventional.txt": "4bd63a356994377d9ca88983ab02b23ed52802ae09e3028708c89d1cf4f17551",
+    "exclusive-active.txt": "6828459cbb4c084c814b1f181c44fc091352f22a519d8ee4f0defaa3ce0df120",
+    "exclusive-aaudio.txt": "ab19fec5717dca0fdcabd9ea05b6e6a6676f3e320fee0c029a807c3bb4d7f45d",
+    "android-qualification-r4.jsonl": "84202cfd7cc9792c787c164a0ffcf07049bad90f6681ba4b69a5f3da4209cfd9",
+    "sdl3-buffer-diagnostics.txt": "7cdb0dcd8ad455fa1553c01e3eb8d844ed21ae8f66ec829047d14d9b69766aa0",
+    "viper-active-sdl3-auto.txt": "e4c2d162b19dd04b296d2a1121817c57af95a1edcc0fe990f2f468e5411e7030"
+  },
+  "raw_logs": "Retained by owner; sanitized extract excludes unrelated system/app data, process IDs and device inventory.",
+  "r2": [
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "48k",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "735520aa77d6bde4738a85791d19957f99d70fdb26c6f4c77c9a3a2f7af31fb7",
+        "first": "48k-a.raw",
+        "second": "48k-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 292985391,
+      "end_elapsed_ms": 292988845,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 1.1646,
+          "open_ms": 132.0281,
+          "start_call_ms": 0.0008,
+          "elapsed_ms": 3195.8367,
+          "process_cpu_ms": 604.26,
+          "peak_rss_kib": 169420,
+          "first_callback_ms": 1.5661,
+          "last_payload_callback_ms": 2989.3414,
+          "max_inter_callback_gap_ms_before_eof": 7.3604,
+          "max_callback_work_us": 128.333,
+          "callbacks": 572,
+          "requested_client_frames": 146432,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2425,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "48k",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "735520aa77d6bde4738a85791d19957f99d70fdb26c6f4c77c9a3a2f7af31fb7",
+        "first": "48k-a.raw",
+        "second": "48k-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 292993969,
+      "end_elapsed_ms": 292997732,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1536
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.532,
+          "open_ms": 24.4763,
+          "start_call_ms": 98.4154,
+          "elapsed_ms": 3240.4055,
+          "process_cpu_ms": 635.481,
+          "peak_rss_kib": 172432,
+          "first_callback_ms": 98.4661,
+          "last_payload_callback_ms": 3085.8364,
+          "max_inter_callback_gap_ms_before_eof": 2.6381,
+          "max_callback_work_us": 145.261,
+          "callbacks": 1565,
+          "requested_client_frames": 150240,
+          "max_requested_client_frames": 96,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 6233,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "cd",
+        "format": "s16",
+        "bits": 16,
+        "rate": 44100,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 132307,
+        "split": 66153,
+        "sha256": "bc840e5b37578e60a1086bca5ad5aaa8c7dbc67c81071992b97f2547b2169e23",
+        "first": "cd-a.raw",
+        "second": "cd-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293069894,
+      "end_elapsed_ms": 293073646,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 1411
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.4894,
+          "open_ms": 26.8656,
+          "start_call_ms": 97.287,
+          "elapsed_ms": 3232.5965,
+          "process_cpu_ms": 762.679,
+          "peak_rss_kib": 172432,
+          "first_callback_ms": 97.3572,
+          "last_payload_callback_ms": 3082.772,
+          "max_inter_callback_gap_ms_before_eof": 4.3119,
+          "max_callback_work_us": 10.99,
+          "callbacks": 1548,
+          "requested_client_frames": 137772,
+          "max_requested_client_frames": 89,
+          "supplied_frames": 132307,
+          "source_frames": 132307,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 5465,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "cd",
+        "format": "s16",
+        "bits": 16,
+        "rate": 44100,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 132307,
+        "split": 66153,
+        "sha256": "bc840e5b37578e60a1086bca5ad5aaa8c7dbc67c81071992b97f2547b2169e23",
+        "first": "cd-a.raw",
+        "second": "cd-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293080808,
+      "end_elapsed_ms": 293084185,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 44100,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.9383,
+          "open_ms": 110.7405,
+          "start_call_ms": 0.0006,
+          "elapsed_ms": 3184.7858,
+          "process_cpu_ms": 791.92,
+          "peak_rss_kib": 173448,
+          "first_callback_ms": 0.7915,
+          "last_payload_callback_ms": 2980.4343,
+          "max_inter_callback_gap_ms_before_eof": 8.4734,
+          "max_callback_work_us": 315,
+          "callbacks": 525,
+          "requested_client_frames": 134400,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 132307,
+          "source_frames": 132307,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2093,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "96k-24",
+        "format": "s32",
+        "bits": 24,
+        "rate": 96000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 288007,
+        "split": 144003,
+        "sha256": "1efd1d608691fd94775e8d5aea5630497532ce4c9a2ca1cc949a29e3df1c4a4f",
+        "first": "96k-24-a.raw",
+        "second": "96k-24-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293092832,
+      "end_elapsed_ms": 293096240,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.6008,
+          "open_ms": 128.3222,
+          "start_call_ms": 0.0032,
+          "elapsed_ms": 3182.4192,
+          "process_cpu_ms": 764.966,
+          "peak_rss_kib": 180184,
+          "first_callback_ms": 0.3128,
+          "last_payload_callback_ms": 2995.8294,
+          "max_inter_callback_gap_ms_before_eof": 5.174,
+          "max_callback_work_us": 72.083,
+          "callbacks": 1145,
+          "requested_client_frames": 293120,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 288007,
+          "source_frames": 288007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 5113,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "96k-24",
+        "format": "s32",
+        "bits": 24,
+        "rate": 96000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 288007,
+        "split": 144003,
+        "sha256": "1efd1d608691fd94775e8d5aea5630497532ce4c9a2ca1cc949a29e3df1c4a4f",
+        "first": "96k-24-a.raw",
+        "second": "96k-24-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293098827,
+      "end_elapsed_ms": 293099299,
+      "native": {
+        "status": "refused_or_failed",
+        "error": "native geometry refused: requested s32/96000/2, negotiated f32/96000/2"
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "96k-full32",
+        "format": "s32",
+        "bits": 32,
+        "rate": 96000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 288007,
+        "split": 144003,
+        "sha256": "d34da4fcb8b4574c3667ff1b4185533959fc3f8d0549499c58b294b8c54187ba",
+        "first": "96k-full32-a.raw",
+        "second": "96k-full32-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293114417,
+      "end_elapsed_ms": 293114894,
+      "native": {
+        "status": "refused_or_failed",
+        "error": "native geometry refused: requested s32/96000/2, negotiated f32/96000/2"
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "96k-full32",
+        "format": "s32",
+        "bits": 32,
+        "rate": 96000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 288007,
+        "split": 144003,
+        "sha256": "d34da4fcb8b4574c3667ff1b4185533959fc3f8d0549499c58b294b8c54187ba",
+        "first": "96k-full32-a.raw",
+        "second": "96k-full32-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293118227,
+      "end_elapsed_ms": 293121620,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 96000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.5868,
+          "open_ms": 119.1348,
+          "start_call_ms": 0.0005,
+          "elapsed_ms": 3188.3949,
+          "process_cpu_ms": 992.57,
+          "peak_rss_kib": 184796,
+          "first_callback_ms": 0.7706,
+          "last_payload_callback_ms": 2995.3529,
+          "max_inter_callback_gap_ms_before_eof": 5.2535,
+          "max_callback_work_us": 111.406,
+          "callbacks": 1145,
+          "requested_client_frames": 293120,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 288007,
+          "source_frames": 288007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 5113,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "192k-full32",
+        "format": "s32",
+        "bits": 32,
+        "rate": 192000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 576007,
+        "split": 288003,
+        "sha256": "eee2fda8145aa0913b41c95ec8828be272a0e33644c9cf993470c5e09b3ce506",
+        "first": "192k-full32-a.raw",
+        "second": "192k-full32-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293128743,
+      "end_elapsed_ms": 293132184,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s32",
+            "rate": 192000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.7471,
+          "open_ms": 118.224,
+          "start_call_ms": 0.0006,
+          "elapsed_ms": 3201.36,
+          "process_cpu_ms": 1227.606,
+          "peak_rss_kib": 195308,
+          "first_callback_ms": 4.8061,
+          "last_payload_callback_ms": 3004.022,
+          "max_inter_callback_gap_ms_before_eof": 6.2255,
+          "max_callback_work_us": 4044.532,
+          "callbacks": 2289,
+          "requested_client_frames": 585984,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 576007,
+          "source_frames": 576007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 9977,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "192k-full32",
+        "format": "s32",
+        "bits": 32,
+        "rate": 192000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 576007,
+        "split": 288003,
+        "sha256": "eee2fda8145aa0913b41c95ec8828be272a0e33644c9cf993470c5e09b3ce506",
+        "first": "192k-full32-a.raw",
+        "second": "192k-full32-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293134726,
+      "end_elapsed_ms": 293135202,
+      "native": {
+        "status": "refused_or_failed",
+        "error": "native geometry refused: requested s32/192000/2, negotiated f32/192000/2"
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "float48",
+        "format": "f32",
+        "bits": 32,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "db09587931fb4b8f7dd382dc2e319802d27c2b397fe9ca7b4df7f22440866cb3",
+        "first": "float48-a.raw",
+        "second": "float48-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293141468,
+      "end_elapsed_ms": 293145206,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "f32",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "f32",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1536
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.5084,
+          "open_ms": 22.8307,
+          "start_call_ms": 96.7126,
+          "elapsed_ms": 3236.4649,
+          "process_cpu_ms": 671.456,
+          "peak_rss_kib": 195384,
+          "first_callback_ms": 96.3771,
+          "last_payload_callback_ms": 3083.2866,
+          "max_inter_callback_gap_ms_before_eof": 2.7546,
+          "max_callback_work_us": 141.354,
+          "callbacks": 1565,
+          "requested_client_frames": 150240,
+          "max_requested_client_frames": 96,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 6233,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "float48",
+        "format": "f32",
+        "bits": 32,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "db09587931fb4b8f7dd382dc2e319802d27c2b397fe9ca7b4df7f22440866cb3",
+        "first": "float48-a.raw",
+        "second": "float48-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293147788,
+      "end_elapsed_ms": 293151188,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "f32",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "f32",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.6313,
+          "open_ms": 120.0342,
+          "start_call_ms": 0.0004,
+          "elapsed_ms": 3193.7979,
+          "process_cpu_ms": 677.484,
+          "peak_rss_kib": 195384,
+          "first_callback_ms": 0.6372,
+          "last_payload_callback_ms": 2986.105,
+          "max_inter_callback_gap_ms_before_eof": 9.4601,
+          "max_callback_work_us": 217.344,
+          "callbacks": 572,
+          "requested_client_frames": 146432,
+          "max_requested_client_frames": 256,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 2425,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "mono48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 1,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "90d39b131fe918748138d1e2447cf49051dede16ec7cad06b74242be2e080337",
+        "first": "mono48-a.raw",
+        "second": "mono48-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293155823,
+      "end_elapsed_ms": 293156144,
+      "native": {
+        "status": "refused_or_failed",
+        "error": "native geometry refused: requested s16/48000/1, negotiated s16/48000/2"
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "mono48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 1,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "90d39b131fe918748138d1e2447cf49051dede16ec7cad06b74242be2e080337",
+        "first": "mono48-a.raw",
+        "second": "mono48-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "start_elapsed_ms": 293159372,
+      "end_elapsed_ms": 293163107,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 1,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 1,
+            "period_frames": 1536
+          },
+          "client_channel_map": [
+            1
+          ],
+          "device_channel_map": [
+            1
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.4831,
+          "open_ms": 28.8472,
+          "start_call_ms": 96.501,
+          "elapsed_ms": 3238.4561,
+          "process_cpu_ms": 665.049,
+          "peak_rss_kib": 195384,
+          "first_callback_ms": 96.1095,
+          "last_payload_callback_ms": 3084.5855,
+          "max_inter_callback_gap_ms_before_eof": 3.1391,
+          "max_callback_work_us": 18.438,
+          "callbacks": 1565,
+          "requested_client_frames": 150240,
+          "max_requested_client_frames": 96,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 6233,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r2",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "48k",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 3,
+        "frames": 144007,
+        "split": 72003,
+        "sha256": "735520aa77d6bde4738a85791d19957f99d70fdb26c6f4c77c9a3a2f7af31fb7",
+        "first": "48k-a.raw",
+        "second": "48k-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": true,
+      "start_elapsed_ms": 293274502,
+      "end_elapsed_ms": 293278373,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": true,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 256
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 3072
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.5226,
+          "open_ms": 24.1147,
+          "start_call_ms": 97.5414,
+          "elapsed_ms": 3375.8976,
+          "process_cpu_ms": 702.131,
+          "peak_rss_kib": 195384,
+          "first_callback_ms": 96.6861,
+          "last_payload_callback_ms": 3067.6766,
+          "max_inter_callback_gap_ms_before_eof": 2.6199,
+          "max_callback_work_us": 56.042,
+          "callbacks": 1629,
+          "requested_client_frames": 156384,
+          "max_requested_client_frames": 96,
+          "supplied_frames": 144007,
+          "source_frames": 144007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 12377,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    }
+  ],
+  "r3": [
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 256,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 294880521,
+      "end_elapsed_ms": 294945832,
+      "native": {
+        "status": "refused_or_failed",
+        "error": "payload delivery timed out"
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 294992320,
+      "end_elapsed_ms": 295053609,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.7171,
+          "open_ms": 24.8845,
+          "start_call_ms": 0.0003,
+          "elapsed_ms": 61068.504,
+          "process_cpu_ms": 4030.375,
+          "peak_rss_kib": 214508,
+          "first_callback_ms": 0.5475,
+          "last_payload_callback_ms": 60915.4757,
+          "max_inter_callback_gap_ms_before_eof": 116.9239,
+          "max_callback_work_us": 1067.604,
+          "callbacks": 2818,
+          "requested_client_frames": 2885632,
+          "max_requested_client_frames": 1024,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 5625,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295094045,
+      "end_elapsed_ms": 295117707,
+      "native": {
+        "status": "cancelled",
+        "error": "callback refused data"
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295133988,
+      "end_elapsed_ms": 295195179,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 1.1449,
+          "open_ms": 23.4435,
+          "start_call_ms": 0.0003,
+          "elapsed_ms": 60983.8926,
+          "process_cpu_ms": 3057.121,
+          "peak_rss_kib": 214508,
+          "first_callback_ms": 0.4024,
+          "last_payload_callback_ms": 60833.0857,
+          "max_inter_callback_gap_ms_before_eof": 116.0676,
+          "max_callback_work_us": 963.437,
+          "callbacks": 2817,
+          "requested_client_frames": 2884608,
+          "max_requested_client_frames": 1024,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 4601,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "miniaudio",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295203832,
+      "end_elapsed_ms": 295264612,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "miniaudio",
+          "version": "0.11.23",
+          "backend": "aaudio",
+          "native_backend_name": "aaudio",
+          "device": "Default Playback Device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 3844
+          },
+          "client_channel_map": [
+            2,
+            3
+          ],
+          "device_channel_map": [
+            2,
+            3
+          ],
+          "internal_periods": 1,
+          "initialization_ms": 0.7013,
+          "open_ms": 13.7501,
+          "start_call_ms": 132.6301,
+          "elapsed_ms": 60290.8575,
+          "process_cpu_ms": 3766.246,
+          "peak_rss_kib": 214508,
+          "first_callback_ms": 16.7742,
+          "last_payload_callback_ms": 59965.2865,
+          "max_inter_callback_gap_ms_before_eof": 115.6764,
+          "max_callback_work_us": 423.906,
+          "callbacks": 2965,
+          "requested_client_frames": 2896454,
+          "max_requested_client_frames": 1922,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 16447,
+          "started_notifications": 1,
+          "stopped_notifications": 1,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295299852,
+      "end_elapsed_ms": 295307363,
+      "native": {
+        "status": "cancelled",
+        "error": "callback refused data"
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295317186,
+      "end_elapsed_ms": 295364743,
+      "native": {
+        "status": "cancelled",
+        "error": "callback refused data"
+      }
+    },
+    {
+      "app_version": "0.11.9-r3",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 1024,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 295534784,
+      "end_elapsed_ms": 295596070,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1024
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.7579,
+          "open_ms": 21.7211,
+          "start_call_ms": 0.0003,
+          "elapsed_ms": 61064.2814,
+          "process_cpu_ms": 3301.75,
+          "peak_rss_kib": 214508,
+          "first_callback_ms": 0.3998,
+          "last_payload_callback_ms": 60909.0795,
+          "max_inter_callback_gap_ms_before_eof": 116.7021,
+          "max_callback_work_us": 330.781,
+          "callbacks": 2817,
+          "requested_client_frames": 2884608,
+          "max_requested_client_frames": 1024,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 4601,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      }
+    }
+  ],
+  "r4": [
+    {
+      "app_version": "0.11.9-r4",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 0,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 296652701,
+      "end_elapsed_ms": 296713269,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 0
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1922
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 1.2387,
+          "open_ms": 47.9107,
+          "start_call_ms": 0.0003,
+          "elapsed_ms": 60294.3787,
+          "process_cpu_ms": 3654.061,
+          "peak_rss_kib": 197404,
+          "first_callback_ms": 1.789,
+          "last_payload_callback_ms": 59958.0253,
+          "max_inter_callback_gap_ms_before_eof": 122.8922,
+          "max_callback_work_us": 116.146,
+          "callbacks": 1504,
+          "requested_client_frames": 2890688,
+          "max_requested_client_frames": 1922,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 10681,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      },
+      "sdl_native_diagnostics": {
+        "open": {
+          "capacity": 3844,
+          "size": 3844,
+          "burst": 1922,
+          "callback": 0,
+          "ticks_ns": 32546562
+        },
+        "underflows": [
+          {
+            "ticks_ns": 48815208,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 48842969,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 60326311383,
+            "frames": 1340
+          },
+          {
+            "ticks_ns": 60326325706,
+            "frames": 582
+          }
+        ],
+        "close": {
+          "missing": 5766,
+          "events": 4,
+          "max_gap_ns": 124174062,
+          "xruns": 0,
+          "close_ticks_ns": 60342183987
+        }
+      },
+      "owner_audible_stutter": false
+    },
+    {
+      "app_version": "0.11.9-r4",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 0,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 296715922,
+      "end_elapsed_ms": 296723213,
+      "native": {
+        "status": "cancelled",
+        "error": "callback refused data"
+      },
+      "sdl_native_diagnostics": {
+        "open": {
+          "capacity": 3844,
+          "size": 3844,
+          "burst": 1922,
+          "callback": 0,
+          "ticks_ns": 9421302
+        },
+        "underflows": [
+          {
+            "ticks_ns": 18036458,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 18063437,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 7127229841,
+            "frames": 1922
+          }
+        ],
+        "close": {
+          "missing": 5766,
+          "events": 3,
+          "max_gap_ns": 81338386,
+          "xruns": 0,
+          "close_ticks_ns": 7133729581
+        }
+      }
+    },
+    {
+      "app_version": "0.11.9-r4",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 8192,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 296824153,
+      "end_elapsed_ms": 296884583,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 8192
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 8192
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 1.2035,
+          "open_ms": 22.3829,
+          "start_call_ms": 0.0004,
+          "elapsed_ms": 60190.2444,
+          "process_cpu_ms": 3454.178,
+          "peak_rss_kib": 199780,
+          "first_callback_ms": 2.4586,
+          "last_payload_callback_ms": 59558.8962,
+          "max_inter_callback_gap_ms_before_eof": 201.3658,
+          "max_callback_work_us": 249.115,
+          "callbacks": 354,
+          "requested_client_frames": 2899968,
+          "max_requested_client_frames": 8192,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 19961,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      },
+      "sdl_native_diagnostics": {
+        "open": {
+          "capacity": 16384,
+          "size": 16384,
+          "burst": 8192,
+          "callback": 8192,
+          "ticks_ns": 12569167
+        },
+        "underflows": [
+          {
+            "ticks_ns": 23609063,
+            "frames": 8192
+          },
+          {
+            "ticks_ns": 23635469,
+            "frames": 8192
+          }
+        ],
+        "close": {
+          "missing": 16384,
+          "events": 2,
+          "max_gap_ns": 201012865,
+          "xruns": 0,
+          "close_ticks_ns": 60213255602
+        }
+      },
+      "owner_audible_stutter": false
+    },
+    {
+      "app_version": "0.11.9-r4",
+      "candidate": "SDL3",
+      "fixture": {
+        "name": "sustained48",
+        "format": "s16",
+        "bits": 16,
+        "rate": 48000,
+        "channels": 2,
+        "seconds": 60,
+        "frames": 2880007,
+        "split": 1440003,
+        "sha256": "2fd1ade4c836b5473d21b2739b5378d83a66ad72e2eb373477aea3dd01f33ddd",
+        "first": "sustained48-a.raw",
+        "second": "sustained48-b.raw"
+      },
+      "period_hint": 0,
+      "strict_requested": true,
+      "exclusive_requested": false,
+      "performance_requested": "none",
+      "start_elapsed_ms": 296962374,
+      "end_elapsed_ms": 297022888,
+      "native": {
+        "status": "submitted",
+        "library": {
+          "candidate": "SDL3",
+          "version": "3.4.0",
+          "backend": "aaudio",
+          "native_backend_name": "AAudio",
+          "device": "System audio playback device",
+          "direct_alsa_pcm": "",
+          "exclusive_requested": false,
+          "native_geometry_at_close": true,
+          "input_adaptation": "none",
+          "enumeration_ok": true,
+          "device_count": 1,
+          "client": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 0
+          },
+          "negotiated": {
+            "format": "s16",
+            "rate": 48000,
+            "channels": 2,
+            "period_frames": 1922
+          },
+          "client_channel_map": [],
+          "device_channel_map": [],
+          "internal_periods": 0,
+          "initialization_ms": 0.5206,
+          "open_ms": 23.6348,
+          "start_call_ms": 0.0002,
+          "elapsed_ms": 60294.5955,
+          "process_cpu_ms": 3802.063,
+          "peak_rss_kib": 206524,
+          "first_callback_ms": 1.0221,
+          "last_payload_callback_ms": 59958.9077,
+          "max_inter_callback_gap_ms_before_eof": 124.6729,
+          "max_callback_work_us": 115.208,
+          "callbacks": 1504,
+          "requested_client_frames": 2890688,
+          "max_requested_client_frames": 1922,
+          "supplied_frames": 2880007,
+          "source_frames": 2880007,
+          "track_boundary_in_callback": 1,
+          "requested_tail_frames": 10681,
+          "started_notifications": 0,
+          "stopped_notifications": 0,
+          "rerouted_notifications": 0,
+          "format_changed_events": 0,
+          "removed_events": 0
+        }
+      },
+      "sdl_native_diagnostics": {
+        "open": {
+          "capacity": 3844,
+          "size": 3844,
+          "burst": 1922,
+          "callback": 0,
+          "ticks_ns": 10738281
+        },
+        "underflows": [
+          {
+            "ticks_ns": 23822136,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 23847813,
+            "frames": 1922
+          },
+          {
+            "ticks_ns": 60303584925,
+            "frames": 1340
+          },
+          {
+            "ticks_ns": 60303595758,
+            "frames": 582
+          }
+        ],
+        "close": {
+          "missing": 5766,
+          "events": 4,
+          "max_gap_ns": 125614479,
+          "xruns": 0,
+          "close_ticks_ns": 60316457790
+        }
+      },
+      "owner_audible_stutter": false
+    }
+  ],
+  "platform_observations": {
+    "r2_exclusive_miniaudio": {
+      "exclusive_mmap_endpoints": 1,
+      "shared_endpoints": 0,
+      "active_client_correlated": true,
+      "rate": 48000,
+      "format": "s16",
+      "channels": 2,
+      "burst": 48,
+      "capacity": 3072,
+      "physical_pcm_verified": false
+    },
+    "r3_conventional_both": {
+      "io_handle": 21,
+      "rate": 48000,
+      "format": "s16",
+      "channels": 2,
+      "track_frames": 3844,
+      "mixer_frames": 1920,
+      "viper_enabled": true,
+      "viper_suspended": false,
+      "track_underruns_at_snapshot": 0,
+      "mixer_partial_underruns_at_snapshot": 0,
+      "mixer_empty_underruns_at_snapshot": 0
+    },
+    "r4_automatic_snapshot": {
+      "io_handle": 21,
+      "rate": 48000,
+      "format": "s16",
+      "channels": 2,
+      "track_frames": 3844,
+      "mixer_frames": 1920,
+      "viper_enabled": true,
+      "viper_suspended": false,
+      "track_underruns_at_snapshot": 0,
+      "mixer_partial_underruns_at_snapshot": 0,
+      "mixer_empty_underruns_at_snapshot": 0
+    },
+    "r3_frame_counter_comparison": {
+      "SDL3_marked_complete": {
+        "requested_client_frames": 2884608,
+        "audio_track_delivered": 2931844,
+        "difference": 47236
+      },
+      "miniaudio_complete": {
+        "requested_client_frames": 2896454,
+        "audio_track_delivered": 2896454,
+        "difference": 0
+      },
+      "interpretation": "Counter scope differs; includes startup/tail and possible internal padding, not a count of confirmed lost payload."
+    }
+  },
+  "ci": {
+    "run": 24,
+    "run_id": 52894155370,
+    "commit": "6728e0eaf38857b56b2f6098c1d7c89987577414",
+    "jobs": {
+      "gcc-reference": "success",
+      "clang-reference": "success",
+      "gcc-experimental-integrity-android-apk": "success",
+      "ubuntu-system-ffmpeg": "success"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # CompleteTone — Part I: Engine development roadmap
 
 **Date:** December 24, 2026; revised December 29, 2026  
-**Status:** Planning roadmap with approved checkpoints 0.3–0.10 API, toolchain, dependency-shortlist, module architecture, public-contract, common track/metadata/identity, portable playback-group and benchmark/qualification decisions; targeted 0.11.1–0.11.8 feasibility work completed and 0.11.9 comparative device/output qualification in progress on the feasibility branch; further high-risk qualification pending; not blanket authorization to implement.  
+**Status:** Planning roadmap with approved checkpoints 0.3–0.10 API, toolchain, dependency-shortlist, module architecture, public-contract, common track/metadata/identity, portable playback-group and benchmark/qualification decisions; targeted 0.11.1–0.11.9 feasibility work completed on the feasibility branch (SDL3 intended output backend, consolidated adoption pending); further high-risk qualification pending; not blanket authorization to implement.  
 **Scope:** Engine only. Parts II (Linux application) and III (Android application) remain pending separate review.
 
 Read alongside `Music_Player_Project_Specification.md` and `TonePoem_API_Design_and_Validation.md` (original filename; pre-rename API supplement). This document supersedes the provisional engine checkpoint schedule where they differ, not the underlying requirements. Repository: `username227/CompleteTone`; engine license: MIT. C++20 and initial toolchain policy are selected at 0.4; public API conventions are agreed at 0.7, the common track/metadata/identity model at 0.8, the portable playback-group convention at 0.9, and qualification methodology/refined architecture policies at 0.10. Production backend dependencies and concrete module API signatures/implementations remain undecided.
@@ -404,3 +404,50 @@ Use CI evidence and owner reference tests separately; do not treat
 a discovery harness passing as qualification of every observed mode.
 No change to the remaining 0.11 storage/recovery/independent-consumer
 requirements, main branch, or original media.
+
+### 0.11.9 completion — comparative output recommendation
+
+The [completion record](checkpoints/0.11.9-comparative-device-output-qualification.md#completion-record--december-30-2026)
+closes the targeted comparison on December 30, 2026. CI #24 passed all
+four configurations including Android cross-link and verified APK.
+Owner-host Linux virtual captures passed after isolation of distro ALSA
+configuration; physical/direct 48 kHz and ViPER4Linux tests supported both
+candidates. Android r2 strict boundary tests favored SDL3's S32 support
+and miniaudio's native mono/exclusive capability. Both low-latency MMAP
+paths bypassed the observed conventional ViPER chain; conventional
+shared AAudio restored ViPER coexistence. SDL3 fixed 256/1024-frame
+tests timed out/stuttered; r4 automatic and 8192-frame settings resolved
+audible stuttering on the owner phone. Two complete automatic trials
+and one 8192 trial delivered all source frames, with zero native AAudio
+xruns at pre-close and logged SDL internal underruns confined to startup
+or shutdown. Preserve the cancelled trial, refusals and source hashes in
+the evidence; external effects and hardware fidelity are not equivalent.
+
+Owner-approved recommendation: SDL3 3.4.0 is the intended portable output
+backend for consolidated adoption; miniaudio 0.11.23 remains the reference/
+reserve, not a required second production dependency. Default conventional
+Android buffering should be device-selected, not a universal fixed size;
+no general low-latency/exclusive or non-root equalizer compatibility
+claim. Non-root equalizer testing is deferred to relevant Android
+integration, not a backend-selection blocker. No automatic resampling,
+DSP, loss of precision or implicit adaptation approved. Native hardware
+PCM, startup/EOF and mixed-format gapless delivery, physical hotplug,
+Android lifecycle/background, routing and other devices/platforms,
+resource/stress and release qualification remain mandatory as applicable;
+the completion record assigns explicit gates. No production diagnostic
+SDL fork requirement. The decoder production gate register is unchanged.
+
+Remaining agreed 0.11 scope, with proposed subcheckpoint numbering to be
+confirmed in sequence:
+
+| Proposed checkpoint | Targeted remaining scope |
+|---|---|
+| 0.11.10 | Storage/access feasibility: local, QNAP/NAS, Android storage/provider, metadata access/write safety and representative buffering |
+| 0.11.11 | Playback interruption, source failure, device/format transitions and recovery feasibility |
+| 0.11.12 | Independent and selected-combined module consumer/dependency integration feasibility |
+| 0.11.13 | Consolidated backend selection, outstanding mandatory risk register and feasibility audit |
+
+Thereafter 0.12 remains the Mp3tag selected-backend gap analysis and
+consolidated architecture/scope approval. Phase 1 is not yet authorized.
+This closes only the targeted comparative 0.11.9 scope and does not
+authorize starting the next prototype or merging to main.

@@ -111,9 +111,9 @@ per-backend memory. For a fair independent peak comparison, restart the
 app between candidate trials and retain reports. Do not treat EOF padding
 or callback gaps as measured device xruns.
 
-CI package checks are not on-device runtime qualification. Checkpoint 0.11.9
-remains open until owner results and explicit remaining platform gates are
-reviewed.
+CI package checks are not on-device runtime qualification. The [0.11.9
+completion record](../../../docs/checkpoints/0.11.9-comparative-device-output-qualification.md)
+records the owner results, selected recommendation and remaining gates.
 
 ### r3 conventional AAudio comparison
 
@@ -122,3 +122,27 @@ Conventional shared AAudio is selected by default. SDL uses its Android low-late
 ### r4 buffering diagnosis
 
 Automatic (period 0) removes the SDL sample-frames hint; explicit 128–8192 options remain. miniaudio receives zero for automatic. The APK build applies a diagnostic-only patch to pinned SDL: CT_AAUDIO logcat open geometry, close xrun count, missing frames, maximum native callback gap and first 256 underrun timestamps (SDL ticks; correlate with close_ticks_ns). Counters include startup/tail; no callback logging or allocation is added. Recovery resets are not separately instrumented; use uninterrupted sessions for comparison. No change to PCM or strict geometry. JSONL still reports application-level counters, not native underruns. Capture unfiltered logcat and export JSONL. This patch is not a production dependency decision.
+
+### r4 owner completion
+
+CI #24 built and verified the r4 APK. On the owner's Moto g84 5G /
+Android 17 speaker, conventional SDL3 automatic buffering selected
+1922-frame SDL periods and 3844-frame AAudio capacity; two full
+sustained48 runs and one explicit 8192 run were audibly smooth.
+The internal logs located all recorded SDL missing frames at startup/
+shutdown; AAudio xruns at close were zero. ViPERDSP was active in the
+automatic mixer snapshot. These do not demonstrate exact DAC samples
+or universal device behavior. The completed comparative feasibility
+scope recommends SDL3 for consolidated adoption; no further comparative
+listening trial is required by 0.11.9. The remaining production gates
+are recorded in the completion record, including background and
+device/format transitions, actual capture and other routes.
+
+To retrieve diagnostic evidence, run after a trial:
+```sh
+adb logcat -d -v threadtime | grep 'CT_AAUDIO' > sdl3-buffer-diagnostics.txt
+adb shell run-as org.completetone.qualification cat files/qualification.jsonl > android-qualification-r4.jsonl
+```
+The JSONL xrun field remains null; native measurements are in the
+CT_AAUDIO log. Avoid comparing partial logs or cancelled rows as full
+successes. Retain only necessary sanitized evidence when sharing.
