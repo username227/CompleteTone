@@ -109,6 +109,12 @@ jobs:
         run: cmake -S feasibility -B build/feasibility -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCMAKE_C_COMPILER=${{ matrix.cc }} -DCT_FEASIBILITY_DECODER=ON -DCT_DECODER_AAC_FFMPEG="$CT_AAC_FIXTURE_FFMPEG" -DCT_DECODER_RUNTIME_DIR="$RUNNER_TEMP/ffmpeg-pinned/install/lib" -DCT_FEASIBILITY_SQLITE=ON -DCT_FEASIBILITY_ARTWORK=ON -DCT_FEASIBILITY_TAGLIB=ON -DCT_FEASIBILITY_EXPECT_EMPTY_PATCH=${{ matrix.patches }} -DCT_FEASIBILITY_EXPECT_CHECKED_IO=${{ matrix.patches }}
       - name: Build
         run: cmake --build build/feasibility --parallel
+      - name: Storage and native descriptor qualification
+        run: |
+          cmake -S feasibility/storage -B build/storage -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DCT_STORAGE_NATIVE=ON
+          cmake --build build/storage --parallel 2
+          ctest --test-dir build/storage --output-on-failure
+          LD_LIBRARY_PATH="$RUNNER_TEMP/ffmpeg-pinned/install/lib:$LD_LIBRARY_PATH" python3 feasibility/storage/qualify.py --parent "$RUNNER_TEMP" --access runner-local --mib 8 --files 200 --ffmpeg ffmpeg --taglib build/feasibility/ct_taglib_probe --native build/feasibility/ct_taglib_native_probe --provider build/storage/ct_storage_provider --output build/storage/evidence.json
       - name: Verify fixtures and reporting
         run: ctest --test-dir build/feasibility --output-on-failure
       - name: Generate baseline smoke report
@@ -186,6 +192,7 @@ jobs:
         with:
           name: feasibility-${{ matrix.compiler }}-${{ matrix.variant }}
           path: |
+            build/storage/evidence.json
             build/feasibility/smoke.json
             build/feasibility/corpus/manifest.json
             build/feasibility/taglib-evidence/
@@ -252,3 +259,29 @@ jobs:
             build/output/device-qualification.json
             build/output/integrated-evidence.json
             build/output/integrated-*-ldd.txt
+
+  storage-android:
+    name: Android storage transport APK / Python portable harness
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portable storage harness self-test
+        run: python3 feasibility/storage/test_qualify.py
+      - name: Build and verify storage APK
+        run: |
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then manager="$(command -v sdkmanager)"; fi
+          if [ ! -f "$sdk/platforms/android-35/android.jar" ] || [ ! -x "$sdk/build-tools/35.0.0/apksigner" ]; then
+            "$manager" --install "platforms;android-35" "build-tools;35.0.0"
+          fi
+          bash feasibility/storage/android/build-apk.sh build/storage-android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-storage-qualification
+          path: |
+            build/storage-android/CompleteTone-storage-qualification.apk
+            build/storage-android/SHA256SUMS
+            build/storage-android/apk-info.txt
+          if-no-files-found: error

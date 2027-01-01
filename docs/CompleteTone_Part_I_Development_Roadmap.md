@@ -451,3 +451,7 @@ Thereafter 0.12 remains the Mp3tag selected-backend gap analysis and
 consolidated architecture/scope approval. Phase 1 is not yet authorized.
 This closes only the targeted comparative 0.11.9 scope and does not
 authorize starting the next prototype or merging to main.
+
+### 0.11.10 initial storage/access feasibility
+
+The [storage/access record](checkpoints/0.11.10-storage-access-feasibility.md) records the initial synthetic portable filesystem, optional native descriptor/metadata/decoder, and Android non-root storage transport infrastructure. Owner local/NAS/Android evidence, CI and native Android/provider metadata qualification remain open. Do not infer physical device performance or transactional durability from cached runner reads and accepted sync/rename calls. No original media, production core, output backend or main branch changes. The checkpoint remains in progress.
